@@ -1,4 +1,4 @@
-"""MamaG Grocery Bot v4.0.
+"""MamaG Grocery Bot v4.1 candidate.
 Stdout is JSON; logs go to stderr.
 
 v4.0: multi-bot coordination rewrite.
@@ -82,9 +82,22 @@ def bfs_all(starts, blocked, width, height):
     return dist, came_from
 
 
+class DistanceMap(dict):
+    """Reverse distances plus the entry tolls needed to follow their routes."""
+
+    def __init__(self, extra):
+        super().__init__()
+        self.extra = extra
+
+
+def route_cost(dmap, cell):
+    """Cost of entering cell, then continuing to the goal."""
+    return dmap.get(cell, INF) + getattr(dmap, "extra", {}).get(cell, 0) + 1
+
+
 def dijkstra(starts, blocked, width, height, extra):
     """Distance map from a goal set where entering cell c costs 1 + extra.get(c, 0)."""
-    dist = {}
+    dist = DistanceMap(extra)
     heap = []
     for s in starts:
         if s not in blocked:
@@ -117,7 +130,9 @@ def step_toward(bot_id, path):
 
 def get_static_data(state):
     w, h = state["grid"]["width"], state["grid"]["height"]
-    key = (w, h, len(state["items"]), len(state["trucks"]))
+    key = (w, h, frozenset(map(tuple, state["grid"]["walls"])),
+           tuple((i["id"], i["type"], tuple(i["position"])) for i in state["items"]),
+           tuple((t["id"], tuple(map(tuple, t["load_cells"]))) for t in state["trucks"]))
     if STATIC_CACHE.get("key") == key:
         return STATIC_CACHE
     blocked = {(x, y) for x, y in state["grid"]["walls"]}
@@ -174,7 +189,7 @@ def nearest_spot(start, dmap):
         return None
     while d > 0:
         x, y = cur
-        n = min(((x + dx, y + dy) for dx, dy in MOVES), key=lambda c: dmap.get(c, INF))
+        n = min(((x + dx, y + dy) for dx, dy in MOVES), key=lambda c: route_cost(dmap, c))
         nd = dmap.get(n, INF)
         if nd >= d:
             return None
@@ -193,7 +208,11 @@ def decide_actions(state):
     spot_items = static["spot_items"]
     type_dist = static["type_dist"]
     rnd = state.get("round", 0)
+    rounds_left = state.get("max_rounds", INF) - rnd
     if rnd == 0:
+        LAST_POS.clear()
+        LAST_ACT.clear()
+        STUCK_COUNT.clear()
         PREV_TARGET.clear()
         PREV_COMMIT.clear()
         TABU.clear()
@@ -210,7 +229,7 @@ def decide_actions(state):
             else:
                 STUCK_COUNT[bid] = STUCK_COUNT.get(bid, 0) + 1
 
-    trucks = [t for t in state["trucks"] if t.get("order")]
+    trucks = [t for t in state["trucks"] if t.get("order") and not t["order"].get("complete", False)]
     docked = {t["id"]: t for t in trucks if t["state"] == "docked"}
     coming = {t["id"]: t for t in trucks if t["state"] != "docked"}
     eta = {tid: (t.get("rounds_until_back") or 0) for tid, t in coming.items()}
@@ -253,7 +272,7 @@ def decide_actions(state):
         # Carrying the last pieces of a docked order: go finish it, no detours.
         if any(t in docked and left_total[t] == 0 for t in commit[bid]):
             slots = 0
-        agents[bid] = {"vpos": position[bid], "vcost": 0, "slots": slots,
+        agents[bid] = {"vpos": position[bid], "vcost": 0, "vsteps": 0, "slots": slots,
                        "penalty": CARRY_PENALTY * carried_docked, "plan": []}
 
     spot_cache = {}
@@ -273,6 +292,16 @@ def decide_actions(state):
                     spot = spot_cache[key]
                     if spot is None or spot not in tdist:
                         continue
+                    # A lower bound in real rounds (tolls are not elapsed time).
+                    # Do not fetch goods that cannot possibly reach this truck
+                    # before the cap; prefer delivering what is already carried.
+                    sx, sy = spot
+                    px, py = ag["vpos"]
+                    steps = ag["vsteps"] + abs(sx - px) + abs(sy - py) + 1
+                    return_steps = min(abs(sx - x) + abs(sy - y) for x, y in truck_cells[tid])
+                    earliest_load = max(steps + return_steps, eta.get(tid, 0)) + 1
+                    if earliest_load > rounds_left:
+                        continue
                     reach = ag["vcost"] + type_dist[typ][ag["vpos"]] + 1
                     arrive = reach + tdist[spot]
                     if tid in coming:
@@ -281,13 +310,14 @@ def decide_actions(state):
                     if not ag["plan"] and PREV_TARGET.get(bid) == (tid, typ):
                         cost -= STICKY_BONUS
                     if best is None or cost < best[0]:
-                        best = (cost, bid, tid, typ, spot, reach)
+                        best = (cost, bid, tid, typ, spot, reach, steps)
         if best is None:
             break
-        _, bid, tid, typ, spot, reach = best
+        _, bid, tid, typ, spot, reach, steps = best
         ag = agents[bid]
         ag["plan"].append((tid, typ, spot))
         ag["vpos"], ag["vcost"], ag["slots"] = spot, reach, ag["slots"] - 1
+        ag["vsteps"] = steps
         remaining[tid][typ] -= 1
 
     PREV_TARGET.clear()
@@ -341,6 +371,7 @@ def decide_actions(state):
     # 4. Resolve moves. Bots are applied in id order by the server, so a bot may
     # step into a cell that a lower-id bot is leaving this same round.
     occupant = {pos: bid for bid, pos in position.items()}
+    spawn = (width - 2, height - 2)  # protocol: collision-exempt, may contain several bots
     next_cell = {}
     actions = {}
     reserved = set()
@@ -353,7 +384,11 @@ def decide_actions(state):
             reserved.add(position[bid])
 
     def free(bid, n):
-        if n in blocked or not (0 <= n[0] < width and 0 <= n[1] < height) or n in reserved:
+        if n in blocked or not (0 <= n[0] < width and 0 <= n[1] < height):
+            return False
+        if n == spawn:
+            return True
+        if n in reserved:
             return False
         tabu = TABU.get(bid)
         if tabu and tabu[0] == n and rnd <= tabu[1]:
@@ -525,3 +560,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+

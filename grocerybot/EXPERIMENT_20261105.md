@@ -21,15 +21,15 @@ Tallene er avrundede gjennomsnittsdifferanser over fire frø per butikk.
 | Simulator | Butikk | Dynamic | Prefetch | Combo |
 |---|---|---:|---:|---:|
 | minisim | Easy | +0,0 | −5,8 | −4,0 |
-| minisim | Medium | −8,5 | −6,5 | −12,5 |
+| minisim | Medium | −8,6 | −6,6 | −12,6 |
 | minisim | Hard | −5,8 | −8,5 | −4,0 |
-| minisim | Expert | +11,5 | +8,2 | +10,5 |
-| minisim | Nightmare | −6,8 | +0,0 | −9,2 |
+| minisim | Expert | +11,4 | +8,2 | +10,4 |
+| minisim | Nightmare | −6,7 | +0,0 | −9,2 |
 | minisim_protocol | Easy | +0,0 | −0,8 | −1,8 |
-| minisim_protocol | Medium | −1,8 | +2,7 | −1,8 |
+| minisim_protocol | Medium | −1,7 | +2,7 | −1,7 |
 | minisim_protocol | Hard | +0,3 | −5,0 | −1,3 |
 | minisim_protocol | Expert | +7,8 | +2,5 | +7,0 |
-| minisim_protocol | Nightmare | −6,8 | −1,2 | +11,3 |
+| minisim_protocol | Nightmare | −6,7 | −1,2 | +11,3 |
 
 *Merk: Differanser i tabellen er basert på GitHub-jobbens rapporterte avrundede gjennomsnitt, så små avrundingsavvik kan forekomme.*
 

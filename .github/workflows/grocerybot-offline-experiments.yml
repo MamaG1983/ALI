@@ -1,0 +1,35 @@
+name: Grocery Bot offline candidate comparisons
+on:
+  push:
+    branches:
+      - experiment/assignment-prefetch-20261105
+    paths:
+      - .github/workflows/grocerybot-offline-experiments.yml
+      - grocerybot/bot_*.py
+      - grocerybot/benchmark.py
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Regression tests
+        run: python3 -m unittest discover -s grocerybot -v
+      - name: Paired deterministic offline simulations
+        working-directory: grocerybot
+        shell: bash
+        run: |
+          set -euo pipefail
+          for variant in dynamic prefetch combo; do
+            python3 benchmark.py --old bot --new "bot_${variant}" --engines minisim minisim_protocol --start 1200 --seeds 4 --null-countdown --output "results/experiment-${variant}.json"
+          done
+      - name: Upload test evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: grocerybot-offline-candidate-results
+          path: grocerybot/results/experiment-*.json
+          if-no-files-found: ignore

@@ -1,0 +1,9010 @@
+{
+  "ruleset": "trucks-5249cb9ed78446a2",
+  "cases": [
+    {
+      "score": 7,
+      "rounds_used": 300,
+      "items_delivered": 7,
+      "orders_completed": 0,
+      "end_reason": "completed",
+      "store": "hard",
+      "map_seed": 991,
+      "order_seed": 1991,
+      "bot": "bot_v40.py",
+      "source_sha256": "e37b7d1426e6f5531a86eab2b80eba80c596f0385c4a54e1fcdc3f1bc020992c",
+      "failed_actions": {
+        "move": 0,
+        "pick_up": 0,
+        "load": 0
+      },
+      "action_counts": {
+        "move_left": 102,
+        "wait": 976,
+        "move_up": 200,
+        "pick_up": 12,
+        "move_down": 158,
+        "move_right": 46,
+        "load": 6
+      },
+      "last_score_round": 54,
+      "final_score_stagnation_rounds": 246,
+      "longest_all_wait_streak": 2,
+      "longest_stationary_by_bot": {
+        "0": 242,
+        "1": 252,
+        "2": 4,
+        "3": 3,
+        "4": 2
+      },
+      "response_p95_ms": 2.2658220000266738,
+      "response_max_ms": 7.768200000100478,
+      "bot_stderr": "end: {\"score\": 7, \"rounds_used\": 300, \"items_delivered\": 7, \"orders_completed\": 0, \"end_reason\": \"completed\", \"type\": \"game_over\"} | not_ok=0 errors=0 slowest=0.005s\n",
+      "snapshots": [
+        {
+          "round": 50,
+          "score": 6,
+          "bots": [
+            {
+              "id": 0,
+              "pos": [
+                15,
+                1
+              ],
+              "inventory": [
+                "cereal"
+              ]
+            },
+            {
+              "id": 1,
+              "pos": [
+                15,
+                2
+              ],
+              "inventory": []
+            },
+            {
+              "id": 2,
+              "pos": [
+                5,
+                4
+              ],
+              "inventory": []
+            },
+            {
+              "id": 3,
+              "pos": [
+                5,
+                5
+              ],
+              "inventory": [
+                "oats",
+                "yogurt"
+              ]
+            },
+            {
+              "id": 4,
+              "pos": [
+                5,
+                6
+              ],
+              "inventory": [
+                "bread",
+                "rice",
+                "flour"
+              ]
+            }
+          ]
+        },
+        {
+          "round": 100,
+          "score": 7,
+          "bots": [
+            {
+              "id": 0,
+              "pos": [
+                14,
+                1
+              ],
+              "inventory": []
+            },
+            {
+              "id": 1,
+              "pos": [
+                15,
+                2
+              ],
+              "inventory": []
+            },
+            {
+              "id": 2,
+              "pos": [
+                5,
+                4
+              ],
+              "inventory": []
+            },
+            {
+              "id": 3,
+              "pos": [
+                5,
+                5
+              ],
+              "inventory": [
+                "oats",
+                "yogurt"
+              ]
+            },
+            {
+              "id": 4,
+              "pos": [
+                5,
+                6
+              ],
+              "inventory": [
+                "bread",
+                "rice",
+                "flour"
+              ]
+            }
+          ]
+        },
+        {
+          "round": 150,
+          "score": 7,
+          "bots": [
+            {
+              "id": 0,
+              "pos": [
+                14,
+                1
+              ],
+              "inventory": []
+            },
+            {
+              "id": 1,
+              "pos": [
+                15,
+                2
+              ],
+              "inventory": []
+            },
+            {
+              "id": 2,
+              "pos": [
+                5,
+                3
+              ],
+              "inventory": []
+            },
+            {
+              "id": 3,
+              "pos": [
+                5,
+                6
+              ],
+              "inventory": [
+                "oats",
+                "yogurt"
+              ]
+            },
+            {
+              "id": 4,
+              "pos": [
+                5,
+                7
+              ],
+              "inventory": [
+                "bread",
+                "rice",
+                "flour"
+              ]
+            }
+          ]
+        },
+        {
+          "round": 200,
+          "score": 7,
+          "bots": [
+            {
+              "id": 0,
+              "pos": [
+                14,
+                1
+              ],
+              "inventory": []
+            },
+            {
+              "id": 1,
+              "pos": [
+                15,
+                2
+              ],
+              "inventory": []
+            },
+            {
+              "id": 2,
+              "pos": [
+                5,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 3,
+              "pos": [
+                5,
+                6
+              ],
+              "inventory": [
+                "oats",
+                "yogurt"
+              ]
+            },
+            {
+              "id": 4,
+              "pos": [
+                4,
+                7
+              ],
+              "inventory": [
+                "bread",
+                "rice",
+                "flour"
+              ]
+            }
+          ]
+        },
+        {
+          "round": 250,
+          "score": 7,
+          "bots": [
+            {
+              "id": 0,
+              "pos": [
+                14,
+                1
+              ],
+              "inventory": []
+            },
+            {
+              "id": 1,
+              "pos": [
+                15,
+                2
+              ],
+              "inventory": []
+            },
+            {
+              "id": 2,
+              "pos": [
+                5,
+                4
+              ],
+              "inventory": []
+            },
+            {
+              "id": 3,
+              "pos": [
+                5,
+                5
+              ],
+              "inventory": [
+                "oats",
+                "yogurt"
+              ]
+            },
+            {
+              "id": 4,
+              "pos": [
+                5,
+                6
+              ],
+              "inventory": [
+                "bread",
+                "rice",
+                "flour"
+              ]
+            }
+          ]
+        },
+        {
+          "round": 300,
+          "score": 7,
+          "bots": [
+            {
+              "id": 0,
+              "pos": [
+                14,
+                1
+              ],
+              "inventory": []
+            },
+            {
+              "id": 1,
+              "pos": [
+                15,
+                2
+              ],
+              "inventory": []
+            },
+            {
+              "id": 2,
+              "pos": [
+                5,
+                4
+              ],
+              "inventory": []
+            },
+            {
+              "id": 3,
+              "pos": [
+                5,
+                5
+              ],
+              "inventory": [
+                "oats",
+                "yogurt"
+              ]
+            },
+            {
+              "id": 4,
+              "pos": [
+                5,
+                6
+              ],
+              "inventory": [
+                "bread",
+                "rice",
+                "flour"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "score": 7,
+      "rounds_used": 300,
+      "items_delivered": 7,
+      "orders_completed": 0,
+      "end_reason": "completed",
+      "store": "hard",
+      "map_seed": 991,
+      "order_seed": 1991,
+      "bot": "bot.py",
+      "source_sha256": "1bbcfdfddb48a8f209805438126f426623b1a7030eedfce001447bb89a878551",
+      "failed_actions": {
+        "move": 0,
+        "pick_up": 0,
+        "load": 0
+      },
+      "action_counts": {
+        "move_left": 102,
+        "wait": 976,
+        "move_up": 200,
+        "pick_up": 12,
+        "move_down": 158,
+        "move_right": 46,
+        "load": 6
+      },
+      "last_score_round": 54,
+      "final_score_stagnation_rounds": 246,
+      "longest_all_wait_streak": 2,
+      "longest_stationary_by_bot": {
+        "0": 242,
+        "1": 252,
+        "2": 4,
+        "3": 3,
+        "4": 2
+      },
+      "response_p95_ms": 1.8357349999860162,
+      "response_max_ms": 8.114524999882633,
+      "bot_stderr": "end: {\"score\": 7, \"rounds_used\": 300, \"items_delivered\": 7, \"orders_completed\": 0, \"end_reason\": \"completed\", \"type\": \"game_over\"} | not_ok=0 errors=0 slowest=0.008s\n",
+      "snapshots": [
+        {
+          "round": 50,
+          "score": 6,
+          "bots": [
+            {
+              "id": 0,
+              "pos": [
+                15,
+                1
+              ],
+              "inventory": [
+                "cereal"
+              ]
+            },
+            {
+              "id": 1,
+              "pos": [
+                15,
+                2
+              ],
+              "inventory": []
+            },
+            {
+              "id": 2,
+              "pos": [
+                5,
+                4
+              ],
+              "inventory": []
+            },
+            {
+              "id": 3,
+              "pos": [
+                5,
+                5
+              ],
+              "inventory": [
+                "oats",
+                "yogurt"
+              ]
+            },
+            {
+              "id": 4,
+              "pos": [
+                5,
+                6
+              ],
+              "inventory": [
+                "bread",
+                "rice",
+                "flour"
+              ]
+            }
+          ]
+        },
+        {
+          "round": 100,
+          "score": 7,
+          "bots": [
+            {
+              "id": 0,
+              "pos": [
+                14,
+                1
+              ],
+              "inventory": []
+            },
+            {
+              "id": 1,
+              "pos": [
+                15,
+                2
+              ],
+              "inventory": []
+            },
+            {
+              "id": 2,
+              "pos": [
+                5,
+                4
+              ],
+              "inventory": []
+            },
+            {
+              "id": 3,
+              "pos": [
+                5,
+                5
+              ],
+              "inventory": [
+                "oats",
+                "yogurt"
+              ]
+            },
+            {
+              "id": 4,
+              "pos": [
+                5,
+                6
+              ],
+              "inventory": [
+                "bread",
+                "rice",
+                "flour"
+              ]
+            }
+          ]
+        },
+        {
+          "round": 150,
+          "score": 7,
+          "bots": [
+            {
+              "id": 0,
+              "pos": [
+                14,
+                1
+              ],
+              "inventory": []
+            },
+            {
+              "id": 1,
+              "pos": [
+                15,
+                2
+              ],
+              "inventory": []
+            },
+            {
+              "id": 2,
+              "pos": [
+                5,
+                3
+              ],
+              "inventory": []
+            },
+            {
+              "id": 3,
+              "pos": [
+                5,
+                6
+              ],
+              "inventory": [
+                "oats",
+                "yogurt"
+              ]
+            },
+            {
+              "id": 4,
+              "pos": [
+                5,
+                7
+              ],
+              "inventory": [
+                "bread",
+                "rice",
+                "flour"
+              ]
+            }
+          ]
+        },
+        {
+          "round": 200,
+          "score": 7,
+          "bots": [
+            {
+              "id": 0,
+              "pos": [
+                14,
+                1
+              ],
+              "inventory": []
+            },
+            {
+              "id": 1,
+              "pos": [
+                15,
+                2
+              ],
+              "inventory": []
+            },
+            {
+              "id": 2,
+              "pos": [
+                5,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 3,
+              "pos": [
+                5,
+                6
+              ],
+              "inventory": [
+                "oats",
+                "yogurt"
+              ]
+            },
+            {
+              "id": 4,
+              "pos": [
+                4,
+                7
+              ],
+              "inventory": [
+                "bread",
+                "rice",
+                "flour"
+              ]
+            }
+          ]
+        },
+        {
+          "round": 250,
+          "score": 7,
+          "bots": [
+            {
+              "id": 0,
+              "pos": [
+                14,
+                1
+              ],
+              "inventory": []
+            },
+            {
+              "id": 1,
+              "pos": [
+                15,
+                2
+              ],
+              "inventory": []
+            },
+            {
+              "id": 2,
+              "pos": [
+                5,
+                4
+              ],
+              "inventory": []
+            },
+            {
+              "id": 3,
+              "pos": [
+                5,
+                5
+              ],
+              "inventory": [
+                "oats",
+                "yogurt"
+              ]
+            },
+            {
+              "id": 4,
+              "pos": [
+                5,
+                6
+              ],
+              "inventory": [
+                "bread",
+                "rice",
+                "flour"
+              ]
+            }
+          ]
+        },
+        {
+          "round": 300,
+          "score": 7,
+          "bots": [
+            {
+              "id": 0,
+              "pos": [
+                14,
+                1
+              ],
+              "inventory": []
+            },
+            {
+              "id": 1,
+              "pos": [
+                15,
+                2
+              ],
+              "inventory": []
+            },
+            {
+              "id": 2,
+              "pos": [
+                5,
+                4
+              ],
+              "inventory": []
+            },
+            {
+              "id": 3,
+              "pos": [
+                5,
+                5
+              ],
+              "inventory": [
+                "oats",
+                "yogurt"
+              ]
+            },
+            {
+              "id": 4,
+              "pos": [
+                5,
+                6
+              ],
+              "inventory": [
+                "bread",
+                "rice",
+                "flour"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "score": 7,
+      "rounds_used": 300,
+      "items_delivered": 7,
+      "orders_completed": 0,
+      "end_reason": "completed",
+      "store": "hard",
+      "map_seed": 991,
+      "order_seed": 1991,
+      "bot": "bot_v41_no_endgame.py",
+      "source_sha256": "19d244f89bb99a6fc834efce35bcf40a9754e5233b7d0b5cde7c41e7809da556",
+      "failed_actions": {
+        "move": 0,
+        "pick_up": 0,
+        "load": 0
+      },
+      "action_counts": {
+        "move_left": 102,
+        "wait": 976,
+        "move_up": 200,
+        "pick_up": 12,
+        "move_down": 158,
+        "move_right": 46,
+        "load": 6
+      },
+      "last_score_round": 54,
+      "final_score_stagnation_rounds": 246,
+      "longest_all_wait_streak": 2,
+      "longest_stationary_by_bot": {
+        "0": 242,
+        "1": 252,
+        "2": 4,
+        "3": 3,
+        "4": 2
+      },
+      "response_p95_ms": 3.2839010000316193,
+      "response_max_ms": 9.01457100007974,
+      "bot_stderr": "end: {\"score\": 7, \"rounds_used\": 300, \"items_delivered\": 7, \"orders_completed\": 0, \"end_reason\": \"completed\", \"type\": \"game_over\"} | not_ok=0 errors=0 slowest=0.007s\n",
+      "snapshots": [
+        {
+          "round": 50,
+          "score": 6,
+          "bots": [
+            {
+              "id": 0,
+              "pos": [
+                15,
+                1
+              ],
+              "inventory": [
+                "cereal"
+              ]
+            },
+            {
+              "id": 1,
+              "pos": [
+                15,
+                2
+              ],
+              "inventory": []
+            },
+            {
+              "id": 2,
+              "pos": [
+                5,
+                4
+              ],
+              "inventory": []
+            },
+            {
+              "id": 3,
+              "pos": [
+                5,
+                5
+              ],
+              "inventory": [
+                "oats",
+                "yogurt"
+              ]
+            },
+            {
+              "id": 4,
+              "pos": [
+                5,
+                6
+              ],
+              "inventory": [
+                "bread",
+                "rice",
+                "flour"
+              ]
+            }
+          ]
+        },
+        {
+          "round": 100,
+          "score": 7,
+          "bots": [
+            {
+              "id": 0,
+              "pos": [
+                14,
+                1
+              ],
+              "inventory": []
+            },
+            {
+              "id": 1,
+              "pos": [
+                15,
+                2
+              ],
+              "inventory": []
+            },
+            {
+              "id": 2,
+              "pos": [
+                5,
+                4
+              ],
+              "inventory": []
+            },
+            {
+              "id": 3,
+              "pos": [
+                5,
+                5
+              ],
+              "inventory": [
+                "oats",
+                "yogurt"
+              ]
+            },
+            {
+              "id": 4,
+              "pos": [
+                5,
+                6
+              ],
+              "inventory": [
+                "bread",
+                "rice",
+                "flour"
+              ]
+            }
+          ]
+        },
+        {
+          "round": 150,
+          "score": 7,
+          "bots": [
+            {
+              "id": 0,
+              "pos": [
+                14,
+                1
+              ],
+              "inventory": []
+            },
+            {
+              "id": 1,
+              "pos": [
+                15,
+                2
+              ],
+              "inventory": []
+            },
+            {
+              "id": 2,
+              "pos": [
+                5,
+                3
+              ],
+              "inventory": []
+            },
+            {
+              "id": 3,
+              "pos": [
+                5,
+                6
+              ],
+              "inventory": [
+                "oats",
+                "yogurt"
+              ]
+            },
+            {
+              "id": 4,
+              "pos": [
+                5,
+                7
+              ],
+              "inventory": [
+                "bread",
+                "rice",
+                "flour"
+              ]
+            }
+          ]
+        },
+        {
+          "round": 200,
+          "score": 7,
+          "bots": [
+            {
+              "id": 0,
+              "pos": [
+                14,
+                1
+              ],
+              "inventory": []
+            },
+            {
+              "id": 1,
+              "pos": [
+                15,
+                2
+              ],
+              "inventory": []
+            },
+            {
+              "id": 2,
+              "pos": [
+                5,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 3,
+              "pos": [
+                5,
+                6
+              ],
+              "inventory": [
+                "oats",
+                "yogurt"
+              ]
+            },
+            {
+              "id": 4,
+              "pos": [
+                4,
+                7
+              ],
+              "inventory": [
+                "bread",
+                "rice",
+                "flour"
+              ]
+            }
+          ]
+        },
+        {
+          "round": 250,
+          "score": 7,
+          "bots": [
+            {
+              "id": 0,
+              "pos": [
+                14,
+                1
+              ],
+              "inventory": []
+            },
+            {
+              "id": 1,
+              "pos": [
+                15,
+                2
+              ],
+              "inventory": []
+            },
+            {
+              "id": 2,
+              "pos": [
+                5,
+                4
+              ],
+              "inventory": []
+            },
+            {
+              "id": 3,
+              "pos": [
+                5,
+                5
+              ],
+              "inventory": [
+                "oats",
+                "yogurt"
+              ]
+            },
+            {
+              "id": 4,
+              "pos": [
+                5,
+                6
+              ],
+              "inventory": [
+                "bread",
+                "rice",
+                "flour"
+              ]
+            }
+          ]
+        },
+        {
+          "round": 300,
+          "score": 7,
+          "bots": [
+            {
+              "id": 0,
+              "pos": [
+                14,
+                1
+              ],
+              "inventory": []
+            },
+            {
+              "id": 1,
+              "pos": [
+                15,
+                2
+              ],
+              "inventory": []
+            },
+            {
+              "id": 2,
+              "pos": [
+                5,
+                4
+              ],
+              "inventory": []
+            },
+            {
+              "id": 3,
+              "pos": [
+                5,
+                5
+              ],
+              "inventory": [
+                "oats",
+                "yogurt"
+              ]
+            },
+            {
+              "id": 4,
+              "pos": [
+                5,
+                6
+              ],
+              "inventory": [
+                "bread",
+                "rice",
+                "flour"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "score": 24,
+      "rounds_used": 300,
+      "items_delivered": 19,
+      "orders_completed": 1,
+      "end_reason": "completed",
+      "store": "expert",
+      "map_seed": 317,
+      "order_seed": 1317,
+      "bot": "bot_v40.py",
+      "source_sha256": "e37b7d1426e6f5531a86eab2b80eba80c596f0385c4a54e1fcdc3f1bc020992c",
+      "failed_actions": {
+        "move": 0,
+        "pick_up": 0,
+        "load": 0
+      },
+      "action_counts": {
+        "move_left": 314,
+        "move_up": 267,
+        "wait": 2027,
+        "pick_up": 26,
+        "move_right": 170,
+        "move_down": 179,
+        "load": 17
+      },
+      "last_score_round": 121,
+      "final_score_stagnation_rounds": 179,
+      "longest_all_wait_streak": 1,
+      "longest_stationary_by_bot": {
+        "0": 175,
+        "1": 216,
+        "2": 4,
+        "3": 6,
+        "4": 235,
+        "5": 6,
+        "6": 6,
+        "7": 230,
+        "8": 174,
+        "9": 218
+      },
+      "response_p95_ms": 6.0079590000441385,
+      "response_max_ms": 38.98983299995962,
+      "bot_stderr": "end: {\"score\": 24, \"rounds_used\": 300, \"items_delivered\": 19, \"orders_completed\": 1, \"end_reason\": \"completed\", \"type\": \"game_over\"} | not_ok=0 errors=0 slowest=0.019s\n",
+      "snapshots": [
+        {
+          "round": 50,
+          "score": 8,
+          "bots": [
+            {
+              "id": 0,
+              "pos": [
+                11,
+                2
+              ],
+              "inventory": []
+            },
+            {
+              "id": 1,
+              "pos": [
+                9,
+                9
+              ],
+              "inventory": [
+                "bread",
+                "juice"
+              ]
+            },
+            {
+              "id": 2,
+              "pos": [
+                10,
+                9
+              ],
+              "inventory": [
+                "apples"
+              ]
+            },
+            {
+              "id": 3,
+              "pos": [
+                6,
+                3
+              ],
+              "inventory": [
+                "juice"
+              ]
+            },
+            {
+              "id": 4,
+              "pos": [
+                5,
+                2
+              ],
+              "inventory": [
+                "milk"
+              ]
+            },
+            {
+              "id": 5,
+              "pos": [
+                5,
+                5
+              ],
+              "inventory": [
+                "tomatoes",
+                "milk"
+              ]
+            },
+            {
+              "id": 6,
+              "pos": [
+                6,
+                1
+              ],
+              "inventory": []
+            },
+            {
+              "id": 7,
+              "pos": [
+                19,
+                1
+              ],
+              "inventory": [
+                "juice",
+                "cereal",
+                "cereal"
+              ]
+            },
+            {
+              "id": 8,
+              "pos": [
+                6,
+                9
+              ],
+              "inventory": [
+                "bananas",
+                "flour",
+                "yogurt"
+              ]
+            },
+            {
+              "id": 9,
+              "pos": [
+                24,
+                9
+              ],
+              "inventory": [
+                "apples"
+              ]
+            }
+          ]
+        },
+        {
+          "round": 100,
+          "score": 23,
+          "bots": [
+            {
+              "id": 0,
+              "pos": [
+                11,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 1,
+              "pos": [
+                26,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 2,
+              "pos": [
+                10,
+                9
+              ],
+              "inventory": [
+                "apples"
+              ]
+            },
+            {
+              "id": 3,
+              "pos": [
+                5,
+                9
+              ],
+              "inventory": [
+                "yogurt"
+              ]
+            },
+            {
+              "id": 4,
+              "pos": [
+                7,
+                9
+              ],
+              "inventory": [
+                "milk"
+              ]
+            },
+            {
+              "id": 5,
+              "pos": [
+                8,
+                9
+              ],
+              "inventory": [
+                "tomatoes",
+                "milk"
+              ]
+            },
+            {
+              "id": 6,
+              "pos": [
+                6,
+                9
+              ],
+              "inventory": [
+                "butter",
+                "milk"
+              ]
+            },
+            {
+              "id": 7,
+              "pos": [
+                6,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 8,
+              "pos": [
+                23,
+                9
+              ],
+              "inventory": [
+                "yogurt"
+              ]
+            },
+            {
+              "id": 9,
+              "pos": [
+                26,
+                6
+              ],
+              "inventory": []
+            }
+          ]
+        },
+        {
+          "round": 150,
+          "score": 24,
+          "bots": [
+            {
+              "id": 0,
+              "pos": [
+                11,
+                6
+              ],
+              "inventory": []
+            },
+            {
+              "id": 1,
+              "pos": [
+                26,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 2,
+              "pos": [
+                10,
+                9
+              ],
+              "inventory": [
+                "apples"
+              ]
+            },
+            {
+              "id": 3,
+              "pos": [
+                4,
+                9
+              ],
+              "inventory": [
+                "yogurt"
+              ]
+            },
+            {
+              "id": 4,
+              "pos": [
+                7,
+                9
+              ],
+              "inventory": [
+                "milk"
+              ]
+            },
+            {
+              "id": 5,
+              "pos": [
+                8,
+                9
+              ],
+              "inventory": [
+                "tomatoes",
+                "milk"
+              ]
+            },
+            {
+              "id": 6,
+              "pos": [
+                6,
+                9
+              ],
+              "inventory": [
+                "butter",
+                "milk"
+              ]
+            },
+            {
+              "id": 7,
+              "pos": [
+                6,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 8,
+              "pos": [
+                11,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 9,
+              "pos": [
+                26,
+                6
+              ],
+              "inventory": []
+            }
+          ]
+        },
+        {
+          "round": 200,
+          "score": 24,
+          "bots": [
+            {
+              "id": 0,
+              "pos": [
+                11,
+                6
+              ],
+              "inventory": []
+            },
+            {
+              "id": 1,
+              "pos": [
+                26,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 2,
+              "pos": [
+                9,
+                9
+              ],
+              "inventory": [
+                "apples"
+              ]
+            },
+            {
+              "id": 3,
+              "pos": [
+                5,
+                9
+              ],
+              "inventory": [
+                "yogurt"
+              ]
+            },
+            {
+              "id": 4,
+              "pos": [
+                7,
+                9
+              ],
+              "inventory": [
+                "milk"
+              ]
+            },
+            {
+              "id": 5,
+              "pos": [
+                8,
+                9
+              ],
+              "inventory": [
+                "tomatoes",
+                "milk"
+              ]
+            },
+            {
+              "id": 6,
+              "pos": [
+                6,
+                9
+              ],
+              "inventory": [
+                "butter",
+                "milk"
+              ]
+            },
+            {
+              "id": 7,
+              "pos": [
+                6,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 8,
+              "pos": [
+                11,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 9,
+              "pos": [
+                26,
+                6
+              ],
+              "inventory": []
+            }
+          ]
+        },
+        {
+          "round": 250,
+          "score": 24,
+          "bots": [
+            {
+              "id": 0,
+              "pos": [
+                11,
+                6
+              ],
+              "inventory": []
+            },
+            {
+              "id": 1,
+              "pos": [
+                26,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 2,
+              "pos": [
+                9,
+                9
+              ],
+              "inventory": [
+                "apples"
+              ]
+            },
+            {
+              "id": 3,
+              "pos": [
+                4,
+                9
+              ],
+              "inventory": [
+                "yogurt"
+              ]
+            },
+            {
+              "id": 4,
+              "pos": [
+                7,
+                9
+              ],
+              "inventory": [
+                "milk"
+              ]
+            },
+            {
+              "id": 5,
+              "pos": [
+                8,
+                9
+              ],
+              "inventory": [
+                "tomatoes",
+                "milk"
+              ]
+            },
+            {
+              "id": 6,
+              "pos": [
+                6,
+                9
+              ],
+              "inventory": [
+                "butter",
+                "milk"
+              ]
+            },
+            {
+              "id": 7,
+              "pos": [
+                6,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 8,
+              "pos": [
+                11,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 9,
+              "pos": [
+                26,
+                6
+              ],
+              "inventory": []
+            }
+          ]
+        },
+        {
+          "round": 300,
+          "score": 24,
+          "bots": [
+            {
+              "id": 0,
+              "pos": [
+                11,
+                6
+              ],
+              "inventory": []
+            },
+            {
+              "id": 1,
+              "pos": [
+                26,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 2,
+              "pos": [
+                10,
+                9
+              ],
+              "inventory": [
+                "apples"
+              ]
+            },
+            {
+              "id": 3,
+              "pos": [
+                5,
+                9
+              ],
+              "inventory": [
+                "yogurt"
+              ]
+            },
+            {
+              "id": 4,
+              "pos": [
+                7,
+                9
+              ],
+              "inventory": [
+                "milk"
+              ]
+            },
+            {
+              "id": 5,
+              "pos": [
+                8,
+                9
+              ],
+              "inventory": [
+                "tomatoes",
+                "milk"
+              ]
+            },
+            {
+              "id": 6,
+              "pos": [
+                6,
+                9
+              ],
+              "inventory": [
+                "butter",
+                "milk"
+              ]
+            },
+            {
+              "id": 7,
+              "pos": [
+                6,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 8,
+              "pos": [
+                11,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 9,
+              "pos": [
+                26,
+                6
+              ],
+              "inventory": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "score": 153,
+      "rounds_used": 300,
+      "items_delivered": 83,
+      "orders_completed": 14,
+      "end_reason": "completed",
+      "store": "expert",
+      "map_seed": 317,
+      "order_seed": 1317,
+      "bot": "bot.py",
+      "source_sha256": "1bbcfdfddb48a8f209805438126f426623b1a7030eedfce001447bb89a878551",
+      "failed_actions": {
+        "move": 0,
+        "pick_up": 0,
+        "load": 0
+      },
+      "action_counts": {
+        "move_left": 509,
+        "move_up": 568,
+        "wait": 911,
+        "pick_up": 85,
+        "move_right": 416,
+        "move_down": 450,
+        "load": 61
+      },
+      "last_score_round": 289,
+      "final_score_stagnation_rounds": 11,
+      "longest_all_wait_streak": 0,
+      "longest_stationary_by_bot": {
+        "0": 21,
+        "1": 38,
+        "2": 16,
+        "3": 22,
+        "4": 32,
+        "5": 71,
+        "6": 7,
+        "7": 17,
+        "8": 86,
+        "9": 39
+      },
+      "response_p95_ms": 13.248447000023589,
+      "response_max_ms": 68.00670500001615,
+      "bot_stderr": "end: {\"score\": 153, \"rounds_used\": 300, \"items_delivered\": 83, \"orders_completed\": 14, \"end_reason\": \"completed\", \"type\": \"game_over\"} | not_ok=0 errors=0 slowest=0.023s\n",
+      "snapshots": [
+        {
+          "round": 50,
+          "score": 8,
+          "bots": [
+            {
+              "id": 0,
+              "pos": [
+                11,
+                2
+              ],
+              "inventory": []
+            },
+            {
+              "id": 1,
+              "pos": [
+                11,
+                9
+              ],
+              "inventory": [
+                "bread",
+                "juice"
+              ]
+            },
+            {
+              "id": 2,
+              "pos": [
+                10,
+                8
+              ],
+              "inventory": [
+                "apples"
+              ]
+            },
+            {
+              "id": 3,
+              "pos": [
+                6,
+                2
+              ],
+              "inventory": [
+                "juice"
+              ]
+            },
+            {
+              "id": 4,
+              "pos": [
+                5,
+                3
+              ],
+              "inventory": [
+                "milk"
+              ]
+            },
+            {
+              "id": 5,
+              "pos": [
+                5,
+                5
+              ],
+              "inventory": [
+                "tomatoes",
+                "milk"
+              ]
+            },
+            {
+              "id": 6,
+              "pos": [
+                6,
+                1
+              ],
+              "inventory": []
+            },
+            {
+              "id": 7,
+              "pos": [
+                19,
+                1
+              ],
+              "inventory": [
+                "juice",
+                "cereal",
+                "cereal"
+              ]
+            },
+            {
+              "id": 8,
+              "pos": [
+                6,
+                9
+              ],
+              "inventory": [
+                "bananas",
+                "flour",
+                "yogurt"
+              ]
+            },
+            {
+              "id": 9,
+              "pos": [
+                24,
+                9
+              ],
+              "inventory": [
+                "apples"
+              ]
+            }
+          ]
+        },
+        {
+          "round": 100,
+          "score": 46,
+          "bots": [
+            {
+              "id": 0,
+              "pos": [
+                12,
+                9
+              ],
+              "inventory": [
+                "apples",
+                "apples"
+              ]
+            },
+            {
+              "id": 1,
+              "pos": [
+                25,
+                9
+              ],
+              "inventory": [
+                "bread",
+                "bread"
+              ]
+            },
+            {
+              "id": 2,
+              "pos": [
+                7,
+                1
+              ],
+              "inventory": [
+                "yogurt"
+              ]
+            },
+            {
+              "id": 3,
+              "pos": [
+                15,
+                1
+              ],
+              "inventory": []
+            },
+            {
+              "id": 4,
+              "pos": [
+                20,
+                6
+              ],
+              "inventory": [
+                "tomatoes"
+              ]
+            },
+            {
+              "id": 5,
+              "pos": [
+                25,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 6,
+              "pos": [
+                11,
+                9
+              ],
+              "inventory": [
+                "flour"
+              ]
+            },
+            {
+              "id": 7,
+              "pos": [
+                6,
+                5
+              ],
+              "inventory": [
+                "cereal",
+                "rice",
+                "rice"
+              ]
+            },
+            {
+              "id": 8,
+              "pos": [
+                16,
+                5
+              ],
+              "inventory": [
+                "bananas",
+                "flour"
+              ]
+            },
+            {
+              "id": 9,
+              "pos": [
+                25,
+                10
+              ],
+              "inventory": []
+            }
+          ]
+        },
+        {
+          "round": 150,
+          "score": 80,
+          "bots": [
+            {
+              "id": 0,
+              "pos": [
+                6,
+                9
+              ],
+              "inventory": [
+                "eggs"
+              ]
+            },
+            {
+              "id": 1,
+              "pos": [
+                9,
+                9
+              ],
+              "inventory": [
+                "tomatoes",
+                "flour"
+              ]
+            },
+            {
+              "id": 2,
+              "pos": [
+                10,
+                8
+              ],
+              "inventory": [
+                "rice",
+                "rice"
+              ]
+            },
+            {
+              "id": 3,
+              "pos": [
+                11,
+                1
+              ],
+              "inventory": [
+                "apples",
+                "oats",
+                "juice"
+              ]
+            },
+            {
+              "id": 4,
+              "pos": [
+                12,
+                9
+              ],
+              "inventory": [
+                "carrots",
+                "carrots"
+              ]
+            },
+            {
+              "id": 5,
+              "pos": [
+                25,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 6,
+              "pos": [
+                11,
+                8
+              ],
+              "inventory": []
+            },
+            {
+              "id": 7,
+              "pos": [
+                7,
+                9
+              ],
+              "inventory": [
+                "yogurt",
+                "yogurt"
+              ]
+            },
+            {
+              "id": 8,
+              "pos": [
+                26,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 9,
+              "pos": [
+                10,
+                9
+              ],
+              "inventory": []
+            }
+          ]
+        },
+        {
+          "round": 200,
+          "score": 93,
+          "bots": [
+            {
+              "id": 0,
+              "pos": [
+                10,
+                2
+              ],
+              "inventory": []
+            },
+            {
+              "id": 1,
+              "pos": [
+                14,
+                9
+              ],
+              "inventory": [
+                "tomatoes",
+                "flour",
+                "yogurt"
+              ]
+            },
+            {
+              "id": 2,
+              "pos": [
+                11,
+                9
+              ],
+              "inventory": [
+                "butter"
+              ]
+            },
+            {
+              "id": 3,
+              "pos": [
+                16,
+                7
+              ],
+              "inventory": [
+                "juice",
+                "milk",
+                "milk"
+              ]
+            },
+            {
+              "id": 4,
+              "pos": [
+                10,
+                8
+              ],
+              "inventory": [
+                "carrots",
+                "carrots"
+              ]
+            },
+            {
+              "id": 5,
+              "pos": [
+                25,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 6,
+              "pos": [
+                13,
+                9
+              ],
+              "inventory": [
+                "eggs"
+              ]
+            },
+            {
+              "id": 7,
+              "pos": [
+                15,
+                1
+              ],
+              "inventory": []
+            },
+            {
+              "id": 8,
+              "pos": [
+                26,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 9,
+              "pos": [
+                10,
+                9
+              ],
+              "inventory": [
+                "cheese"
+              ]
+            }
+          ]
+        },
+        {
+          "round": 250,
+          "score": 128,
+          "bots": [
+            {
+              "id": 0,
+              "pos": [
+                6,
+                7
+              ],
+              "inventory": [
+                "pasta"
+              ]
+            },
+            {
+              "id": 1,
+              "pos": [
+                20,
+                7
+              ],
+              "inventory": [
+                "bread",
+                "carrots"
+              ]
+            },
+            {
+              "id": 2,
+              "pos": [
+                20,
+                5
+              ],
+              "inventory": [
+                "bananas"
+              ]
+            },
+            {
+              "id": 3,
+              "pos": [
+                16,
+                9
+              ],
+              "inventory": []
+            },
+            {
+              "id": 4,
+              "pos": [
+                16,
+                7
+              ],
+              "inventory": [
+                "bananas",
+                "juice"
+              ]
+            },
+            {
+              "id": 5,
+              "pos": [
+                16,
+                5
+              ],
+              "inventory": [
+                "bread",
+                "tomatoes",
+                "bread"
+              ]
+            },
+            {
+              "id": 6,
+              "pos": [
+                5,
+                10
+              ],
+              "inventory": [
+                "cheese",
+                "cheese",
+                "eggs"
+              ]
+            },
+            {
+              "id": 7,
+              "pos": [
+                10,
+                7
+              ],
+              "inventory": [
+                "flour"
+              ]
+            },
+            {
+              "id": 8,
+              "pos": [
+                9,
+                9
+              ],
+              "inventory": [
+                "cheese",
+                "yogurt",
+                "yogurt"
+              ]
+            },
+            {
+              "id": 9,
+              "pos": [
+                25,
+                7
+              ],
+              "inventory": []
+            }
+          ]
+        },
+        {
+          "round": 300,
+          "score": 153,
+          "bots": [
+            {
+              "id": 0,
+              "pos": [
+                16,
+                3
+              ],
+              "inventory": []
+            },
+            {
+              "id": 1,
+              "pos": [
+                20,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 2,
+              "pos": [
+                15,
+                2
+              ],
+              "inventory": []
+            },
+            {
+              "id": 3,
+              "pos": [
+                10,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 4,
+              "pos": [
+                11,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 5,
+              "pos": [
+                24,
+                9
+              ],
+              "inventory": [
+                "bread"
+              ]
+            },
+            {
+              "id": 6,
+              "pos": [
+                26,
+                2
+              ],
+              "inventory": [
+                "milk"
+              ]
+            },
+            {
+              "id": 7,
+              "pos": [
+                5,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 8,
+              "pos": [
+                25,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 9,
+              "pos": [
+                15,
+                1
+              ],
+              "inventory": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "score": 153,
+      "rounds_used": 300,
+      "items_delivered": 83,
+      "orders_completed": 14,
+      "end_reason": "completed",
+      "store": "expert",
+      "map_seed": 317,
+      "order_seed": 1317,
+      "bot": "bot_v41_no_endgame.py",
+      "source_sha256": "19d244f89bb99a6fc834efce35bcf40a9754e5233b7d0b5cde7c41e7809da556",
+      "failed_actions": {
+        "move": 0,
+        "pick_up": 0,
+        "load": 0
+      },
+      "action_counts": {
+        "move_left": 520,
+        "move_up": 575,
+        "wait": 845,
+        "pick_up": 90,
+        "move_right": 420,
+        "move_down": 489,
+        "load": 61
+      },
+      "last_score_round": 289,
+      "final_score_stagnation_rounds": 11,
+      "longest_all_wait_streak": 0,
+      "longest_stationary_by_bot": {
+        "0": 21,
+        "1": 26,
+        "2": 16,
+        "3": 18,
+        "4": 11,
+        "5": 71,
+        "6": 7,
+        "7": 6,
+        "8": 86,
+        "9": 39
+      },
+      "response_p95_ms": 9.429846999864822,
+      "response_max_ms": 18.612392000022737,
+      "bot_stderr": "end: {\"score\": 153, \"rounds_used\": 300, \"items_delivered\": 83, \"orders_completed\": 14, \"end_reason\": \"completed\", \"type\": \"game_over\"} | not_ok=0 errors=0 slowest=0.017s\n",
+      "snapshots": [
+        {
+          "round": 50,
+          "score": 8,
+          "bots": [
+            {
+              "id": 0,
+              "pos": [
+                11,
+                2
+              ],
+              "inventory": []
+            },
+            {
+              "id": 1,
+              "pos": [
+                11,
+                9
+              ],
+              "inventory": [
+                "bread",
+                "juice"
+              ]
+            },
+            {
+              "id": 2,
+              "pos": [
+                10,
+                8
+              ],
+              "inventory": [
+                "apples"
+              ]
+            },
+            {
+              "id": 3,
+              "pos": [
+                6,
+                2
+              ],
+              "inventory": [
+                "juice"
+              ]
+            },
+            {
+              "id": 4,
+              "pos": [
+                5,
+                3
+              ],
+              "inventory": [
+                "milk"
+              ]
+            },
+            {
+              "id": 5,
+              "pos": [
+                5,
+                5
+              ],
+              "inventory": [
+                "tomatoes",
+                "milk"
+              ]
+            },
+            {
+              "id": 6,
+              "pos": [
+                6,
+                1
+              ],
+              "inventory": []
+            },
+            {
+              "id": 7,
+              "pos": [
+                19,
+                1
+              ],
+              "inventory": [
+                "juice",
+                "cereal",
+                "cereal"
+              ]
+            },
+            {
+              "id": 8,
+              "pos": [
+                6,
+                9
+              ],
+              "inventory": [
+                "bananas",
+                "flour",
+                "yogurt"
+              ]
+            },
+            {
+              "id": 9,
+              "pos": [
+                24,
+                9
+              ],
+              "inventory": [
+                "apples"
+              ]
+            }
+          ]
+        },
+        {
+          "round": 100,
+          "score": 46,
+          "bots": [
+            {
+              "id": 0,
+              "pos": [
+                12,
+                9
+              ],
+              "inventory": [
+                "apples",
+                "apples"
+              ]
+            },
+            {
+              "id": 1,
+              "pos": [
+                25,
+                9
+              ],
+              "inventory": [
+                "bread",
+                "bread"
+              ]
+            },
+            {
+              "id": 2,
+              "pos": [
+                7,
+                1
+              ],
+              "inventory": [
+                "yogurt"
+              ]
+            },
+            {
+              "id": 3,
+              "pos": [
+                15,
+                1
+              ],
+              "inventory": []
+            },
+            {
+              "id": 4,
+              "pos": [
+                20,
+                6
+              ],
+              "inventory": [
+                "tomatoes"
+              ]
+            },
+            {
+              "id": 5,
+              "pos": [
+                25,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 6,
+              "pos": [
+                11,
+                9
+              ],
+              "inventory": [
+                "flour"
+              ]
+            },
+            {
+              "id": 7,
+              "pos": [
+                6,
+                5
+              ],
+              "inventory": [
+                "cereal",
+                "rice",
+                "rice"
+              ]
+            },
+            {
+              "id": 8,
+              "pos": [
+                16,
+                5
+              ],
+              "inventory": [
+                "bananas",
+                "flour"
+              ]
+            },
+            {
+              "id": 9,
+              "pos": [
+                25,
+                10
+              ],
+              "inventory": []
+            }
+          ]
+        },
+        {
+          "round": 150,
+          "score": 80,
+          "bots": [
+            {
+              "id": 0,
+              "pos": [
+                6,
+                9
+              ],
+              "inventory": [
+                "eggs"
+              ]
+            },
+            {
+              "id": 1,
+              "pos": [
+                9,
+                9
+              ],
+              "inventory": [
+                "tomatoes",
+                "flour"
+              ]
+            },
+            {
+              "id": 2,
+              "pos": [
+                10,
+                8
+              ],
+              "inventory": [
+                "rice",
+                "rice"
+              ]
+            },
+            {
+              "id": 3,
+              "pos": [
+                11,
+                1
+              ],
+              "inventory": [
+                "apples",
+                "oats",
+                "juice"
+              ]
+            },
+            {
+              "id": 4,
+              "pos": [
+                12,
+                9
+              ],
+              "inventory": [
+                "carrots",
+                "carrots"
+              ]
+            },
+            {
+              "id": 5,
+              "pos": [
+                25,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 6,
+              "pos": [
+                11,
+                8
+              ],
+              "inventory": []
+            },
+            {
+              "id": 7,
+              "pos": [
+                7,
+                9
+              ],
+              "inventory": [
+                "yogurt",
+                "yogurt"
+              ]
+            },
+            {
+              "id": 8,
+              "pos": [
+                26,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 9,
+              "pos": [
+                10,
+                9
+              ],
+              "inventory": []
+            }
+          ]
+        },
+        {
+          "round": 200,
+          "score": 93,
+          "bots": [
+            {
+              "id": 0,
+              "pos": [
+                10,
+                2
+              ],
+              "inventory": []
+            },
+            {
+              "id": 1,
+              "pos": [
+                14,
+                9
+              ],
+              "inventory": [
+                "tomatoes",
+                "flour",
+                "yogurt"
+              ]
+            },
+            {
+              "id": 2,
+              "pos": [
+                11,
+                9
+              ],
+              "inventory": [
+                "butter"
+              ]
+            },
+            {
+              "id": 3,
+              "pos": [
+                16,
+                7
+              ],
+              "inventory": [
+                "juice",
+                "milk",
+                "milk"
+              ]
+            },
+            {
+              "id": 4,
+              "pos": [
+                10,
+                8
+              ],
+              "inventory": [
+                "carrots",
+                "carrots"
+              ]
+            },
+            {
+              "id": 5,
+              "pos": [
+                25,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 6,
+              "pos": [
+                13,
+                9
+              ],
+              "inventory": [
+                "eggs"
+              ]
+            },
+            {
+              "id": 7,
+              "pos": [
+                15,
+                1
+              ],
+              "inventory": []
+            },
+            {
+              "id": 8,
+              "pos": [
+                26,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 9,
+              "pos": [
+                10,
+                9
+              ],
+              "inventory": [
+                "cheese"
+              ]
+            }
+          ]
+        },
+        {
+          "round": 250,
+          "score": 128,
+          "bots": [
+            {
+              "id": 0,
+              "pos": [
+                6,
+                7
+              ],
+              "inventory": [
+                "pasta"
+              ]
+            },
+            {
+              "id": 1,
+              "pos": [
+                20,
+                7
+              ],
+              "inventory": [
+                "bread",
+                "carrots"
+              ]
+            },
+            {
+              "id": 2,
+              "pos": [
+                20,
+                5
+              ],
+              "inventory": [
+                "bananas"
+              ]
+            },
+            {
+              "id": 3,
+              "pos": [
+                16,
+                9
+              ],
+              "inventory": []
+            },
+            {
+              "id": 4,
+              "pos": [
+                16,
+                7
+              ],
+              "inventory": [
+                "bananas",
+                "juice"
+              ]
+            },
+            {
+              "id": 5,
+              "pos": [
+                16,
+                5
+              ],
+              "inventory": [
+                "bread",
+                "tomatoes",
+                "bread"
+              ]
+            },
+            {
+              "id": 6,
+              "pos": [
+                5,
+                10
+              ],
+              "inventory": [
+                "cheese",
+                "cheese",
+                "eggs"
+              ]
+            },
+            {
+              "id": 7,
+              "pos": [
+                10,
+                7
+              ],
+              "inventory": [
+                "flour"
+              ]
+            },
+            {
+              "id": 8,
+              "pos": [
+                9,
+                9
+              ],
+              "inventory": [
+                "cheese",
+                "yogurt",
+                "yogurt"
+              ]
+            },
+            {
+              "id": 9,
+              "pos": [
+                25,
+                7
+              ],
+              "inventory": []
+            }
+          ]
+        },
+        {
+          "round": 300,
+          "score": 153,
+          "bots": [
+            {
+              "id": 0,
+              "pos": [
+                16,
+                2
+              ],
+              "inventory": [
+                "apples"
+              ]
+            },
+            {
+              "id": 1,
+              "pos": [
+                20,
+                8
+              ],
+              "inventory": [
+                "carrots"
+              ]
+            },
+            {
+              "id": 2,
+              "pos": [
+                15,
+                11
+              ],
+              "inventory": []
+            },
+            {
+              "id": 3,
+              "pos": [
+                12,
+                9
+              ],
+              "inventory": [
+                "rice"
+              ]
+            },
+            {
+              "id": 4,
+              "pos": [
+                10,
+                7
+              ],
+              "inventory": [
+                "eggs"
+              ]
+            },
+            {
+              "id": 5,
+              "pos": [
+                22,
+                9
+              ],
+              "inventory": [
+                "bread"
+              ]
+            },
+            {
+              "id": 6,
+              "pos": [
+                19,
+                9
+              ],
+              "inventory": [
+                "milk"
+              ]
+            },
+            {
+              "id": 7,
+              "pos": [
+                5,
+                13
+              ],
+              "inventory": [
+                "cheese"
+              ]
+            },
+            {
+              "id": 8,
+              "pos": [
+                26,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 9,
+              "pos": [
+                15,
+                1
+              ],
+              "inventory": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "score": 12,
+      "rounds_used": 500,
+      "items_delivered": 12,
+      "orders_completed": 0,
+      "end_reason": "completed",
+      "store": "nightmare",
+      "map_seed": 101,
+      "order_seed": 1101,
+      "bot": "bot_v40.py",
+      "source_sha256": "e37b7d1426e6f5531a86eab2b80eba80c596f0385c4a54e1fcdc3f1bc020992c",
+      "failed_actions": {
+        "move": 0,
+        "pick_up": 0,
+        "load": 0
+      },
+      "action_counts": {
+        "wait": 6966,
+        "move_up": 1289,
+        "move_left": 408,
+        "pick_up": 29,
+        "move_down": 1133,
+        "move_right": 164,
+        "load": 11
+      },
+      "last_score_round": 67,
+      "final_score_stagnation_rounds": 433,
+      "longest_all_wait_streak": 0,
+      "longest_stationary_by_bot": {
+        "0": 450,
+        "1": 451,
+        "2": 2,
+        "3": 433,
+        "4": 481,
+        "5": 13,
+        "6": 14,
+        "7": 15,
+        "8": 429,
+        "9": 16,
+        "10": 4,
+        "11": 460,
+        "12": 480,
+        "13": 15,
+        "14": 16,
+        "15": 481,
+        "16": 6,
+        "17": 438,
+        "18": 8,
+        "19": 2
+      },
+      "response_p95_ms": 9.113168999874688,
+      "response_max_ms": 21.331279999913022,
+      "bot_stderr": "end: {\"score\": 12, \"rounds_used\": 500, \"items_delivered\": 12, \"orders_completed\": 0, \"end_reason\": \"completed\", \"type\": \"game_over\"} | not_ok=0 errors=0 slowest=0.020s\n",
+      "snapshots": [
+        {
+          "round": 50,
+          "score": 7,
+          "bots": [
+            {
+              "id": 0,
+              "pos": [
+                16,
+                9
+              ],
+              "inventory": [
+                "cereal",
+                "cereal"
+              ]
+            },
+            {
+              "id": 1,
+              "pos": [
+                15,
+                9
+              ],
+              "inventory": []
+            },
+            {
+              "id": 2,
+              "pos": [
+                8,
+                1
+              ],
+              "inventory": [
+                "tomatoes",
+                "sugar"
+              ]
+            },
+            {
+              "id": 3,
+              "pos": [
+                16,
+                1
+              ],
+              "inventory": [
+                "tomatoes",
+                "pasta"
+              ]
+            },
+            {
+              "id": 4,
+              "pos": [
+                28,
+                15
+              ],
+              "inventory": []
+            },
+            {
+              "id": 5,
+              "pos": [
+                10,
+                9
+              ],
+              "inventory": [
+                "cereal"
+              ]
+            },
+            {
+              "id": 6,
+              "pos": [
+                8,
+                15
+              ],
+              "inventory": [
+                "yogurt",
+                "yogurt"
+              ]
+            },
+            {
+              "id": 7,
+              "pos": [
+                5,
+                10
+              ],
+              "inventory": [
+                "yogurt"
+              ]
+            },
+            {
+              "id": 8,
+              "pos": [
+                19,
+                9
+              ],
+              "inventory": [
+                "cereal"
+              ]
+            },
+            {
+              "id": 9,
+              "pos": [
+                5,
+                9
+              ],
+              "inventory": []
+            },
+            {
+              "id": 10,
+              "pos": [
+                14,
+                9
+              ],
+              "inventory": [
+                "bananas",
+                "juice"
+              ]
+            },
+            {
+              "id": 11,
+              "pos": [
+                18,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 12,
+              "pos": [
+                27,
+                16
+              ],
+              "inventory": []
+            },
+            {
+              "id": 13,
+              "pos": [
+                12,
+                1
+              ],
+              "inventory": [
+                "oats"
+              ]
+            },
+            {
+              "id": 14,
+              "pos": [
+                9,
+                6
+              ],
+              "inventory": [
+                "cream"
+              ]
+            },
+            {
+              "id": 15,
+              "pos": [
+                27,
+                15
+              ],
+              "inventory": []
+            },
+            {
+              "id": 16,
+              "pos": [
+                5,
+                8
+              ],
+              "inventory": [
+                "rice",
+                "cream"
+              ]
+            },
+            {
+              "id": 17,
+              "pos": [
+                17,
+                9
+              ],
+              "inventory": [
+                "bread"
+              ]
+            },
+            {
+              "id": 18,
+              "pos": [
+                21,
+                9
+              ],
+              "inventory": [
+                "lettuce"
+              ]
+            },
+            {
+              "id": 19,
+              "pos": [
+                22,
+                9
+              ],
+              "inventory": [
+                "lettuce",
+                "carrots",
+                "carrots"
+              ]
+            }
+          ]
+        },
+        {
+          "round": 100,
+          "score": 12,
+          "bots": [
+            {
+              "id": 0,
+              "pos": [
+                16,
+                9
+              ],
+              "inventory": [
+                "cereal",
+                "cereal"
+              ]
+            },
+            {
+              "id": 1,
+              "pos": [
+                15,
+                9
+              ],
+              "inventory": []
+            },
+            {
+              "id": 2,
+              "pos": [
+                5,
+                4
+              ],
+              "inventory": [
+                "tomatoes"
+              ]
+            },
+            {
+              "id": 3,
+              "pos": [
+                27,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 4,
+              "pos": [
+                28,
+                15
+              ],
+              "inventory": []
+            },
+            {
+              "id": 5,
+              "pos": [
+                9,
+                7
+              ],
+              "inventory": [
+                "cereal"
+              ]
+            },
+            {
+              "id": 6,
+              "pos": [
+                14,
+                11
+              ],
+              "inventory": [
+                "yogurt",
+                "yogurt"
+              ]
+            },
+            {
+              "id": 7,
+              "pos": [
+                13,
+                9
+              ],
+              "inventory": [
+                "yogurt"
+              ]
+            },
+            {
+              "id": 8,
+              "pos": [
+                22,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 9,
+              "pos": [
+                5,
+                6
+              ],
+              "inventory": []
+            },
+            {
+              "id": 10,
+              "pos": [
+                14,
+                8
+              ],
+              "inventory": [
+                "bananas",
+                "juice"
+              ]
+            },
+            {
+              "id": 11,
+              "pos": [
+                18,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 12,
+              "pos": [
+                27,
+                16
+              ],
+              "inventory": []
+            },
+            {
+              "id": 13,
+              "pos": [
+                9,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 14,
+              "pos": [
+                9,
+                6
+              ],
+              "inventory": [
+                "cream"
+              ]
+            },
+            {
+              "id": 15,
+              "pos": [
+                27,
+                15
+              ],
+              "inventory": []
+            },
+            {
+              "id": 16,
+              "pos": [
+                5,
+                5
+              ],
+              "inventory": [
+                "rice",
+                "cream"
+              ]
+            },
+            {
+              "id": 17,
+              "pos": [
+                17,
+                9
+              ],
+              "inventory": [
+                "bread"
+              ]
+            },
+            {
+              "id": 18,
+              "pos": [
+                18,
+                8
+              ],
+              "inventory": [
+                "lettuce"
+              ]
+            },
+            {
+              "id": 19,
+              "pos": [
+                18,
+                9
+              ],
+              "inventory": [
+                "lettuce",
+                "carrots",
+                "carrots"
+              ]
+            }
+          ]
+        },
+        {
+          "round": 150,
+          "score": 12,
+          "bots": [
+            {
+              "id": 0,
+              "pos": [
+                16,
+                9
+              ],
+              "inventory": [
+                "cereal",
+                "cereal"
+              ]
+            },
+            {
+              "id": 1,
+              "pos": [
+                15,
+                9
+              ],
+              "inventory": []
+            },
+            {
+              "id": 2,
+              "pos": [
+                5,
+                4
+              ],
+              "inventory": [
+                "tomatoes"
+              ]
+            },
+            {
+              "id": 3,
+              "pos": [
+                27,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 4,
+              "pos": [
+                28,
+                15
+              ],
+              "inventory": []
+            },
+            {
+              "id": 5,
+              "pos": [
+                9,
+                8
+              ],
+              "inventory": [
+                "cereal"
+              ]
+            },
+            {
+              "id": 6,
+              "pos": [
+                14,
+                10
+              ],
+              "inventory": [
+                "yogurt",
+                "yogurt"
+              ]
+            },
+            {
+              "id": 7,
+              "pos": [
+                13,
+                9
+              ],
+              "inventory": [
+                "yogurt"
+              ]
+            },
+            {
+              "id": 8,
+              "pos": [
+                22,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 9,
+              "pos": [
+                5,
+                7
+              ],
+              "inventory": []
+            },
+            {
+              "id": 10,
+              "pos": [
+                14,
+                9
+              ],
+              "inventory": [
+                "bananas",
+                "juice"
+              ]
+            },
+            {
+              "id": 11,
+              "pos": [
+                18,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 12,
+              "pos": [
+                27,
+                16
+              ],
+              "inventory": []
+            },
+            {
+              "id": 13,
+              "pos": [
+                9,
+                4
+              ],
+              "inventory": []
+            },
+            {
+              "id": 14,
+              "pos": [
+                9,
+                5
+              ],
+              "inventory": [
+                "cream"
+              ]
+            },
+            {
+              "id": 15,
+              "pos": [
+                27,
+                15
+              ],
+              "inventory": []
+            },
+            {
+              "id": 16,
+              "pos": [
+                5,
+                6
+              ],
+              "inventory": [
+                "rice",
+                "cream"
+              ]
+            },
+            {
+              "id": 17,
+              "pos": [
+                17,
+                9
+              ],
+              "inventory": [
+                "bread"
+              ]
+            },
+            {
+              "id": 18,
+              "pos": [
+                18,
+                7
+              ],
+              "inventory": [
+                "lettuce"
+              ]
+            },
+            {
+              "id": 19,
+              "pos": [
+                18,
+                10
+              ],
+              "inventory": [
+                "lettuce",
+                "carrots",
+                "carrots"
+              ]
+            }
+          ]
+        },
+        {
+          "round": 200,
+          "score": 12,
+          "bots": [
+            {
+              "id": 0,
+              "pos": [
+                16,
+                9
+              ],
+              "inventory": [
+                "cereal",
+                "cereal"
+              ]
+            },
+            {
+              "id": 1,
+              "pos": [
+                15,
+                9
+              ],
+              "inventory": []
+            },
+            {
+              "id": 2,
+              "pos": [
+                5,
+                3
+              ],
+              "inventory": [
+                "tomatoes"
+              ]
+            },
+            {
+              "id": 3,
+              "pos": [
+                27,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 4,
+              "pos": [
+                28,
+                15
+              ],
+              "inventory": []
+            },
+            {
+              "id": 5,
+              "pos": [
+                9,
+                7
+              ],
+              "inventory": [
+                "cereal"
+              ]
+            },
+            {
+              "id": 6,
+              "pos": [
+                14,
+                11
+              ],
+              "inventory": [
+                "yogurt",
+                "yogurt"
+              ]
+            },
+            {
+              "id": 7,
+              "pos": [
+                13,
+                9
+              ],
+              "inventory": [
+                "yogurt"
+              ]
+            },
+            {
+              "id": 8,
+              "pos": [
+                22,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 9,
+              "pos": [
+                5,
+                6
+              ],
+              "inventory": []
+            },
+            {
+              "id": 10,
+              "pos": [
+                14,
+                8
+              ],
+              "inventory": [
+                "bananas",
+                "juice"
+              ]
+            },
+            {
+              "id": 11,
+              "pos": [
+                18,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 12,
+              "pos": [
+                27,
+                16
+              ],
+              "inventory": []
+            },
+            {
+              "id": 13,
+              "pos": [
+                9,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 14,
+              "pos": [
+                9,
+                6
+              ],
+              "inventory": [
+                "cream"
+              ]
+            },
+            {
+              "id": 15,
+              "pos": [
+                27,
+                15
+              ],
+              "inventory": []
+            },
+            {
+              "id": 16,
+              "pos": [
+                5,
+                4
+              ],
+              "inventory": [
+                "rice",
+                "cream"
+              ]
+            },
+            {
+              "id": 17,
+              "pos": [
+                17,
+                9
+              ],
+              "inventory": [
+                "bread"
+              ]
+            },
+            {
+              "id": 18,
+              "pos": [
+                18,
+                8
+              ],
+              "inventory": [
+                "lettuce"
+              ]
+            },
+            {
+              "id": 19,
+              "pos": [
+                18,
+                9
+              ],
+              "inventory": [
+                "lettuce",
+                "carrots",
+                "carrots"
+              ]
+            }
+          ]
+        },
+        {
+          "round": 250,
+          "score": 12,
+          "bots": [
+            {
+              "id": 0,
+              "pos": [
+                16,
+                9
+              ],
+              "inventory": [
+                "cereal",
+                "cereal"
+              ]
+            },
+            {
+              "id": 1,
+              "pos": [
+                15,
+                9
+              ],
+              "inventory": []
+            },
+            {
+              "id": 2,
+              "pos": [
+                5,
+                4
+              ],
+              "inventory": [
+                "tomatoes"
+              ]
+            },
+            {
+              "id": 3,
+              "pos": [
+                27,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 4,
+              "pos": [
+                28,
+                15
+              ],
+              "inventory": []
+            },
+            {
+              "id": 5,
+              "pos": [
+                9,
+                8
+              ],
+              "inventory": [
+                "cereal"
+              ]
+            },
+            {
+              "id": 6,
+              "pos": [
+                14,
+                10
+              ],
+              "inventory": [
+                "yogurt",
+                "yogurt"
+              ]
+            },
+            {
+              "id": 7,
+              "pos": [
+                13,
+                9
+              ],
+              "inventory": [
+                "yogurt"
+              ]
+            },
+            {
+              "id": 8,
+              "pos": [
+                22,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 9,
+              "pos": [
+                5,
+                6
+              ],
+              "inventory": []
+            },
+            {
+              "id": 10,
+              "pos": [
+                14,
+                9
+              ],
+              "inventory": [
+                "bananas",
+                "juice"
+              ]
+            },
+            {
+              "id": 11,
+              "pos": [
+                18,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 12,
+              "pos": [
+                27,
+                16
+              ],
+              "inventory": []
+            },
+            {
+              "id": 13,
+              "pos": [
+                9,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 14,
+              "pos": [
+                9,
+                6
+              ],
+              "inventory": [
+                "cream"
+              ]
+            },
+            {
+              "id": 15,
+              "pos": [
+                27,
+                15
+              ],
+              "inventory": []
+            },
+            {
+              "id": 16,
+              "pos": [
+                5,
+                5
+              ],
+              "inventory": [
+                "rice",
+                "cream"
+              ]
+            },
+            {
+              "id": 17,
+              "pos": [
+                17,
+                9
+              ],
+              "inventory": [
+                "bread"
+              ]
+            },
+            {
+              "id": 18,
+              "pos": [
+                18,
+                7
+              ],
+              "inventory": [
+                "lettuce"
+              ]
+            },
+            {
+              "id": 19,
+              "pos": [
+                18,
+                10
+              ],
+              "inventory": [
+                "lettuce",
+                "carrots",
+                "carrots"
+              ]
+            }
+          ]
+        },
+        {
+          "round": 300,
+          "score": 12,
+          "bots": [
+            {
+              "id": 0,
+              "pos": [
+                16,
+                9
+              ],
+              "inventory": [
+                "cereal",
+                "cereal"
+              ]
+            },
+            {
+              "id": 1,
+              "pos": [
+                15,
+                9
+              ],
+              "inventory": []
+            },
+            {
+              "id": 2,
+              "pos": [
+                5,
+                4
+              ],
+              "inventory": [
+                "tomatoes"
+              ]
+            },
+            {
+              "id": 3,
+              "pos": [
+                27,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 4,
+              "pos": [
+                28,
+                15
+              ],
+              "inventory": []
+            },
+            {
+              "id": 5,
+              "pos": [
+                9,
+                7
+              ],
+              "inventory": [
+                "cereal"
+              ]
+            },
+            {
+              "id": 6,
+              "pos": [
+                14,
+                11
+              ],
+              "inventory": [
+                "yogurt",
+                "yogurt"
+              ]
+            },
+            {
+              "id": 7,
+              "pos": [
+                13,
+                9
+              ],
+              "inventory": [
+                "yogurt"
+              ]
+            },
+            {
+              "id": 8,
+              "pos": [
+                22,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 9,
+              "pos": [
+                5,
+                7
+              ],
+              "inventory": []
+            },
+            {
+              "id": 10,
+              "pos": [
+                14,
+                8
+              ],
+              "inventory": [
+                "bananas",
+                "juice"
+              ]
+            },
+            {
+              "id": 11,
+              "pos": [
+                18,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 12,
+              "pos": [
+                27,
+                16
+              ],
+              "inventory": []
+            },
+            {
+              "id": 13,
+              "pos": [
+                9,
+                4
+              ],
+              "inventory": []
+            },
+            {
+              "id": 14,
+              "pos": [
+                9,
+                5
+              ],
+              "inventory": [
+                "cream"
+              ]
+            },
+            {
+              "id": 15,
+              "pos": [
+                27,
+                15
+              ],
+              "inventory": []
+            },
+            {
+              "id": 16,
+              "pos": [
+                5,
+                6
+              ],
+              "inventory": [
+                "rice",
+                "cream"
+              ]
+            },
+            {
+              "id": 17,
+              "pos": [
+                17,
+                9
+              ],
+              "inventory": [
+                "bread"
+              ]
+            },
+            {
+              "id": 18,
+              "pos": [
+                18,
+                8
+              ],
+              "inventory": [
+                "lettuce"
+              ]
+            },
+            {
+              "id": 19,
+              "pos": [
+                18,
+                9
+              ],
+              "inventory": [
+                "lettuce",
+                "carrots",
+                "carrots"
+              ]
+            }
+          ]
+        },
+        {
+          "round": 350,
+          "score": 12,
+          "bots": [
+            {
+              "id": 0,
+              "pos": [
+                16,
+                9
+              ],
+              "inventory": [
+                "cereal",
+                "cereal"
+              ]
+            },
+            {
+              "id": 1,
+              "pos": [
+                15,
+                9
+              ],
+              "inventory": []
+            },
+            {
+              "id": 2,
+              "pos": [
+                5,
+                3
+              ],
+              "inventory": [
+                "tomatoes"
+              ]
+            },
+            {
+              "id": 3,
+              "pos": [
+                27,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 4,
+              "pos": [
+                28,
+                15
+              ],
+              "inventory": []
+            },
+            {
+              "id": 5,
+              "pos": [
+                9,
+                8
+              ],
+              "inventory": [
+                "cereal"
+              ]
+            },
+            {
+              "id": 6,
+              "pos": [
+                14,
+                10
+              ],
+              "inventory": [
+                "yogurt",
+                "yogurt"
+              ]
+            },
+            {
+              "id": 7,
+              "pos": [
+                13,
+                9
+              ],
+              "inventory": [
+                "yogurt"
+              ]
+            },
+            {
+              "id": 8,
+              "pos": [
+                22,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 9,
+              "pos": [
+                5,
+                6
+              ],
+              "inventory": []
+            },
+            {
+              "id": 10,
+              "pos": [
+                14,
+                9
+              ],
+              "inventory": [
+                "bananas",
+                "juice"
+              ]
+            },
+            {
+              "id": 11,
+              "pos": [
+                18,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 12,
+              "pos": [
+                27,
+                16
+              ],
+              "inventory": []
+            },
+            {
+              "id": 13,
+              "pos": [
+                9,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 14,
+              "pos": [
+                9,
+                6
+              ],
+              "inventory": [
+                "cream"
+              ]
+            },
+            {
+              "id": 15,
+              "pos": [
+                27,
+                15
+              ],
+              "inventory": []
+            },
+            {
+              "id": 16,
+              "pos": [
+                5,
+                4
+              ],
+              "inventory": [
+                "rice",
+                "cream"
+              ]
+            },
+            {
+              "id": 17,
+              "pos": [
+                17,
+                9
+              ],
+              "inventory": [
+                "bread"
+              ]
+            },
+            {
+              "id": 18,
+              "pos": [
+                18,
+                7
+              ],
+              "inventory": [
+                "lettuce"
+              ]
+            },
+            {
+              "id": 19,
+              "pos": [
+                19,
+                9
+              ],
+              "inventory": [
+                "lettuce",
+                "carrots",
+                "carrots"
+              ]
+            }
+          ]
+        },
+        {
+          "round": 400,
+          "score": 12,
+          "bots": [
+            {
+              "id": 0,
+              "pos": [
+                16,
+                9
+              ],
+              "inventory": [
+                "cereal",
+                "cereal"
+              ]
+            },
+            {
+              "id": 1,
+              "pos": [
+                15,
+                9
+              ],
+              "inventory": []
+            },
+            {
+              "id": 2,
+              "pos": [
+                5,
+                4
+              ],
+              "inventory": [
+                "tomatoes"
+              ]
+            },
+            {
+              "id": 3,
+              "pos": [
+                27,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 4,
+              "pos": [
+                28,
+                15
+              ],
+              "inventory": []
+            },
+            {
+              "id": 5,
+              "pos": [
+                9,
+                7
+              ],
+              "inventory": [
+                "cereal"
+              ]
+            },
+            {
+              "id": 6,
+              "pos": [
+                14,
+                11
+              ],
+              "inventory": [
+                "yogurt",
+                "yogurt"
+              ]
+            },
+            {
+              "id": 7,
+              "pos": [
+                13,
+                9
+              ],
+              "inventory": [
+                "yogurt"
+              ]
+            },
+            {
+              "id": 8,
+              "pos": [
+                22,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 9,
+              "pos": [
+                5,
+                6
+              ],
+              "inventory": []
+            },
+            {
+              "id": 10,
+              "pos": [
+                14,
+                8
+              ],
+              "inventory": [
+                "bananas",
+                "juice"
+              ]
+            },
+            {
+              "id": 11,
+              "pos": [
+                18,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 12,
+              "pos": [
+                27,
+                16
+              ],
+              "inventory": []
+            },
+            {
+              "id": 13,
+              "pos": [
+                9,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 14,
+              "pos": [
+                9,
+                6
+              ],
+              "inventory": [
+                "cream"
+              ]
+            },
+            {
+              "id": 15,
+              "pos": [
+                27,
+                15
+              ],
+              "inventory": []
+            },
+            {
+              "id": 16,
+              "pos": [
+                5,
+                5
+              ],
+              "inventory": [
+                "rice",
+                "cream"
+              ]
+            },
+            {
+              "id": 17,
+              "pos": [
+                17,
+                9
+              ],
+              "inventory": [
+                "bread"
+              ]
+            },
+            {
+              "id": 18,
+              "pos": [
+                18,
+                8
+              ],
+              "inventory": [
+                "lettuce"
+              ]
+            },
+            {
+              "id": 19,
+              "pos": [
+                18,
+                9
+              ],
+              "inventory": [
+                "lettuce",
+                "carrots",
+                "carrots"
+              ]
+            }
+          ]
+        },
+        {
+          "round": 450,
+          "score": 12,
+          "bots": [
+            {
+              "id": 0,
+              "pos": [
+                16,
+                9
+              ],
+              "inventory": [
+                "cereal",
+                "cereal"
+              ]
+            },
+            {
+              "id": 1,
+              "pos": [
+                15,
+                9
+              ],
+              "inventory": []
+            },
+            {
+              "id": 2,
+              "pos": [
+                5,
+                4
+              ],
+              "inventory": [
+                "tomatoes"
+              ]
+            },
+            {
+              "id": 3,
+              "pos": [
+                27,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 4,
+              "pos": [
+                28,
+                15
+              ],
+              "inventory": []
+            },
+            {
+              "id": 5,
+              "pos": [
+                9,
+                8
+              ],
+              "inventory": [
+                "cereal"
+              ]
+            },
+            {
+              "id": 6,
+              "pos": [
+                14,
+                10
+              ],
+              "inventory": [
+                "yogurt",
+                "yogurt"
+              ]
+            },
+            {
+              "id": 7,
+              "pos": [
+                13,
+                9
+              ],
+              "inventory": [
+                "yogurt"
+              ]
+            },
+            {
+              "id": 8,
+              "pos": [
+                22,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 9,
+              "pos": [
+                5,
+                7
+              ],
+              "inventory": []
+            },
+            {
+              "id": 10,
+              "pos": [
+                14,
+                9
+              ],
+              "inventory": [
+                "bananas",
+                "juice"
+              ]
+            },
+            {
+              "id": 11,
+              "pos": [
+                18,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 12,
+              "pos": [
+                27,
+                16
+              ],
+              "inventory": []
+            },
+            {
+              "id": 13,
+              "pos": [
+                9,
+                4
+              ],
+              "inventory": []
+            },
+            {
+              "id": 14,
+              "pos": [
+                9,
+                5
+              ],
+              "inventory": [
+                "cream"
+              ]
+            },
+            {
+              "id": 15,
+              "pos": [
+                27,
+                15
+              ],
+              "inventory": []
+            },
+            {
+              "id": 16,
+              "pos": [
+                5,
+                6
+              ],
+              "inventory": [
+                "rice",
+                "cream"
+              ]
+            },
+            {
+              "id": 17,
+              "pos": [
+                17,
+                9
+              ],
+              "inventory": [
+                "bread"
+              ]
+            },
+            {
+              "id": 18,
+              "pos": [
+                18,
+                7
+              ],
+              "inventory": [
+                "lettuce"
+              ]
+            },
+            {
+              "id": 19,
+              "pos": [
+                18,
+                10
+              ],
+              "inventory": [
+                "lettuce",
+                "carrots",
+                "carrots"
+              ]
+            }
+          ]
+        },
+        {
+          "round": 500,
+          "score": 12,
+          "bots": [
+            {
+              "id": 0,
+              "pos": [
+                16,
+                9
+              ],
+              "inventory": [
+                "cereal",
+                "cereal"
+              ]
+            },
+            {
+              "id": 1,
+              "pos": [
+                15,
+                9
+              ],
+              "inventory": []
+            },
+            {
+              "id": 2,
+              "pos": [
+                5,
+                3
+              ],
+              "inventory": [
+                "tomatoes"
+              ]
+            },
+            {
+              "id": 3,
+              "pos": [
+                27,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 4,
+              "pos": [
+                28,
+                15
+              ],
+              "inventory": []
+            },
+            {
+              "id": 5,
+              "pos": [
+                9,
+                7
+              ],
+              "inventory": [
+                "cereal"
+              ]
+            },
+            {
+              "id": 6,
+              "pos": [
+                14,
+                11
+              ],
+              "inventory": [
+                "yogurt",
+                "yogurt"
+              ]
+            },
+            {
+              "id": 7,
+              "pos": [
+                13,
+                9
+              ],
+              "inventory": [
+                "yogurt"
+              ]
+            },
+            {
+              "id": 8,
+              "pos": [
+                22,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 9,
+              "pos": [
+                5,
+                6
+              ],
+              "inventory": []
+            },
+            {
+              "id": 10,
+              "pos": [
+                14,
+                8
+              ],
+              "inventory": [
+                "bananas",
+                "juice"
+              ]
+            },
+            {
+              "id": 11,
+              "pos": [
+                18,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 12,
+              "pos": [
+                27,
+                16
+              ],
+              "inventory": []
+            },
+            {
+              "id": 13,
+              "pos": [
+                9,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 14,
+              "pos": [
+                9,
+                6
+              ],
+              "inventory": [
+                "cream"
+              ]
+            },
+            {
+              "id": 15,
+              "pos": [
+                27,
+                15
+              ],
+              "inventory": []
+            },
+            {
+              "id": 16,
+              "pos": [
+                5,
+                4
+              ],
+              "inventory": [
+                "rice",
+                "cream"
+              ]
+            },
+            {
+              "id": 17,
+              "pos": [
+                17,
+                9
+              ],
+              "inventory": [
+                "bread"
+              ]
+            },
+            {
+              "id": 18,
+              "pos": [
+                18,
+                8
+              ],
+              "inventory": [
+                "lettuce"
+              ]
+            },
+            {
+              "id": 19,
+              "pos": [
+                18,
+                9
+              ],
+              "inventory": [
+                "lettuce",
+                "carrots",
+                "carrots"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "score": 80,
+      "rounds_used": 500,
+      "items_delivered": 50,
+      "orders_completed": 6,
+      "end_reason": "completed",
+      "store": "nightmare",
+      "map_seed": 101,
+      "order_seed": 1101,
+      "bot": "bot.py",
+      "source_sha256": "1bbcfdfddb48a8f209805438126f426623b1a7030eedfce001447bb89a878551",
+      "failed_actions": {
+        "move": 0,
+        "pick_up": 0,
+        "load": 0
+      },
+      "action_counts": {
+        "wait": 7341,
+        "move_up": 955,
+        "move_left": 544,
+        "pick_up": 62,
+        "move_down": 758,
+        "move_right": 301,
+        "load": 39
+      },
+      "last_score_round": 306,
+      "final_score_stagnation_rounds": 194,
+      "longest_all_wait_streak": 0,
+      "longest_stationary_by_bot": {
+        "0": 10,
+        "1": 189,
+        "2": 277,
+        "3": 209,
+        "4": 228,
+        "5": 14,
+        "6": 29,
+        "7": 190,
+        "8": 201,
+        "9": 418,
+        "10": 64,
+        "11": 15,
+        "12": 483,
+        "13": 202,
+        "14": 16,
+        "15": 485,
+        "16": 152,
+        "17": 197,
+        "18": 8,
+        "19": 229
+      },
+      "response_p95_ms": 13.473130999955174,
+      "response_max_ms": 40.82768199987186,
+      "bot_stderr": "end: {\"score\": 80, \"rounds_used\": 500, \"items_delivered\": 50, \"orders_completed\": 6, \"end_reason\": \"completed\", \"type\": \"game_over\"} | not_ok=0 errors=0 slowest=0.040s\n",
+      "snapshots": [
+        {
+          "round": 50,
+          "score": 6,
+          "bots": [
+            {
+              "id": 0,
+              "pos": [
+                18,
+                9
+              ],
+              "inventory": [
+                "cereal",
+                "cereal",
+                "cereal"
+              ]
+            },
+            {
+              "id": 1,
+              "pos": [
+                14,
+                9
+              ],
+              "inventory": []
+            },
+            {
+              "id": 2,
+              "pos": [
+                9,
+                5
+              ],
+              "inventory": [
+                "tomatoes"
+              ]
+            },
+            {
+              "id": 3,
+              "pos": [
+                5,
+                7
+              ],
+              "inventory": [
+                "tomatoes",
+                "flour",
+                "milk"
+              ]
+            },
+            {
+              "id": 4,
+              "pos": [
+                28,
+                16
+              ],
+              "inventory": []
+            },
+            {
+              "id": 5,
+              "pos": [
+                20,
+                9
+              ],
+              "inventory": [
+                "carrots"
+              ]
+            },
+            {
+              "id": 6,
+              "pos": [
+                12,
+                9
+              ],
+              "inventory": []
+            },
+            {
+              "id": 7,
+              "pos": [
+                5,
+                11
+              ],
+              "inventory": []
+            },
+            {
+              "id": 8,
+              "pos": [
+                14,
+                7
+              ],
+              "inventory": []
+            },
+            {
+              "id": 9,
+              "pos": [
+                27,
+                16
+              ],
+              "inventory": []
+            },
+            {
+              "id": 10,
+              "pos": [
+                13,
+                9
+              ],
+              "inventory": [
+                "bananas",
+                "bananas",
+                "juice"
+              ]
+            },
+            {
+              "id": 11,
+              "pos": [
+                19,
+                9
+              ],
+              "inventory": [
+                "peppers",
+                "carrots"
+              ]
+            },
+            {
+              "id": 12,
+              "pos": [
+                28,
+                15
+              ],
+              "inventory": []
+            },
+            {
+              "id": 13,
+              "pos": [
+                9,
+                9
+              ],
+              "inventory": [
+                "rice",
+                "yogurt",
+                "yogurt"
+              ]
+            },
+            {
+              "id": 14,
+              "pos": [
+                14,
+                4
+              ],
+              "inventory": []
+            },
+            {
+              "id": 15,
+              "pos": [
+                28,
+                16
+              ],
+              "inventory": []
+            },
+            {
+              "id": 16,
+              "pos": [
+                8,
+                1
+              ],
+              "inventory": [
+                "sugar"
+              ]
+            },
+            {
+              "id": 17,
+              "pos": [
+                18,
+                8
+              ],
+              "inventory": [
+                "bread"
+              ]
+            },
+            {
+              "id": 18,
+              "pos": [
+                22,
+                9
+              ],
+              "inventory": [
+                "lettuce"
+              ]
+            },
+            {
+              "id": 19,
+              "pos": [
+                15,
+                9
+              ],
+              "inventory": [
+                "lettuce"
+              ]
+            }
+          ]
+        },
+        {
+          "round": 100,
+          "score": 29,
+          "bots": [
+            {
+              "id": 0,
+              "pos": [
+                14,
+                9
+              ],
+              "inventory": [
+                "cereal",
+                "cereal"
+              ]
+            },
+            {
+              "id": 1,
+              "pos": [
+                18,
+                7
+              ],
+              "inventory": [
+                "lettuce"
+              ]
+            },
+            {
+              "id": 2,
+              "pos": [
+                8,
+                9
+              ],
+              "inventory": [
+                "tomatoes"
+              ]
+            },
+            {
+              "id": 3,
+              "pos": [
+                14,
+                8
+              ],
+              "inventory": [
+                "tomatoes"
+              ]
+            },
+            {
+              "id": 4,
+              "pos": [
+                27,
+                16
+              ],
+              "inventory": []
+            },
+            {
+              "id": 5,
+              "pos": [
+                13,
+                9
+              ],
+              "inventory": [
+                "carrots"
+              ]
+            },
+            {
+              "id": 6,
+              "pos": [
+                9,
+                9
+              ],
+              "inventory": [
+                "cream",
+                "cream",
+                "cream"
+              ]
+            },
+            {
+              "id": 7,
+              "pos": [
+                18,
+                6
+              ],
+              "inventory": [
+                "yogurt"
+              ]
+            },
+            {
+              "id": 8,
+              "pos": [
+                9,
+                7
+              ],
+              "inventory": [
+                "cereal"
+              ]
+            },
+            {
+              "id": 9,
+              "pos": [
+                27,
+                14
+              ],
+              "inventory": []
+            },
+            {
+              "id": 10,
+              "pos": [
+                22,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 11,
+              "pos": [
+                10,
+                9
+              ],
+              "inventory": [
+                "juice"
+              ]
+            },
+            {
+              "id": 12,
+              "pos": [
+                28,
+                15
+              ],
+              "inventory": []
+            },
+            {
+              "id": 13,
+              "pos": [
+                9,
+                8
+              ],
+              "inventory": [
+                "rice",
+                "yogurt",
+                "yogurt"
+              ]
+            },
+            {
+              "id": 14,
+              "pos": [
+                9,
+                4
+              ],
+              "inventory": []
+            },
+            {
+              "id": 15,
+              "pos": [
+                28,
+                16
+              ],
+              "inventory": []
+            },
+            {
+              "id": 16,
+              "pos": [
+                9,
+                5
+              ],
+              "inventory": [
+                "milk"
+              ]
+            },
+            {
+              "id": 17,
+              "pos": [
+                6,
+                9
+              ],
+              "inventory": [
+                "milk",
+                "butter",
+                "butter"
+              ]
+            },
+            {
+              "id": 18,
+              "pos": [
+                11,
+                9
+              ],
+              "inventory": [
+                "lettuce"
+              ]
+            },
+            {
+              "id": 19,
+              "pos": [
+                14,
+                5
+              ],
+              "inventory": []
+            }
+          ]
+        },
+        {
+          "round": 150,
+          "score": 37,
+          "bots": [
+            {
+              "id": 0,
+              "pos": [
+                5,
+                8
+              ],
+              "inventory": []
+            },
+            {
+              "id": 1,
+              "pos": [
+                18,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 2,
+              "pos": [
+                22,
+                2
+              ],
+              "inventory": [
+                "tomatoes",
+                "yogurt"
+              ]
+            },
+            {
+              "id": 3,
+              "pos": [
+                27,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 4,
+              "pos": [
+                27,
+                16
+              ],
+              "inventory": []
+            },
+            {
+              "id": 5,
+              "pos": [
+                9,
+                7
+              ],
+              "inventory": [
+                "carrots"
+              ]
+            },
+            {
+              "id": 6,
+              "pos": [
+                18,
+                7
+              ],
+              "inventory": [
+                "cream",
+                "cream",
+                "cream"
+              ]
+            },
+            {
+              "id": 7,
+              "pos": [
+                23,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 8,
+              "pos": [
+                9,
+                4
+              ],
+              "inventory": [
+                "cereal"
+              ]
+            },
+            {
+              "id": 9,
+              "pos": [
+                27,
+                14
+              ],
+              "inventory": []
+            },
+            {
+              "id": 10,
+              "pos": [
+                23,
+                6
+              ],
+              "inventory": []
+            },
+            {
+              "id": 11,
+              "pos": [
+                9,
+                6
+              ],
+              "inventory": [
+                "juice"
+              ]
+            },
+            {
+              "id": 12,
+              "pos": [
+                28,
+                15
+              ],
+              "inventory": []
+            },
+            {
+              "id": 13,
+              "pos": [
+                9,
+                5
+              ],
+              "inventory": [
+                "rice",
+                "yogurt",
+                "yogurt"
+              ]
+            },
+            {
+              "id": 14,
+              "pos": [
+                9,
+                2
+              ],
+              "inventory": []
+            },
+            {
+              "id": 15,
+              "pos": [
+                28,
+                16
+              ],
+              "inventory": []
+            },
+            {
+              "id": 16,
+              "pos": [
+                9,
+                3
+              ],
+              "inventory": [
+                "milk"
+              ]
+            },
+            {
+              "id": 17,
+              "pos": [
+                18,
+                3
+              ],
+              "inventory": []
+            },
+            {
+              "id": 18,
+              "pos": [
+                5,
+                9
+              ],
+              "inventory": [
+                "lettuce"
+              ]
+            },
+            {
+              "id": 19,
+              "pos": [
+                14,
+                6
+              ],
+              "inventory": []
+            }
+          ]
+        },
+        {
+          "round": 200,
+          "score": 53,
+          "bots": [
+            {
+              "id": 0,
+              "pos": [
+                27,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 1,
+              "pos": [
+                5,
+                11
+              ],
+              "inventory": [
+                "apples",
+                "butter",
+                "cream"
+              ]
+            },
+            {
+              "id": 2,
+              "pos": [
+                28,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 3,
+              "pos": [
+                28,
+                6
+              ],
+              "inventory": []
+            },
+            {
+              "id": 4,
+              "pos": [
+                27,
+                16
+              ],
+              "inventory": []
+            },
+            {
+              "id": 5,
+              "pos": [
+                9,
+                7
+              ],
+              "inventory": [
+                "carrots"
+              ]
+            },
+            {
+              "id": 6,
+              "pos": [
+                18,
+                3
+              ],
+              "inventory": [
+                "cream",
+                "cream",
+                "cream"
+              ]
+            },
+            {
+              "id": 7,
+              "pos": [
+                20,
+                9
+              ],
+              "inventory": [
+                "apples"
+              ]
+            },
+            {
+              "id": 8,
+              "pos": [
+                9,
+                4
+              ],
+              "inventory": [
+                "cereal"
+              ]
+            },
+            {
+              "id": 9,
+              "pos": [
+                27,
+                14
+              ],
+              "inventory": []
+            },
+            {
+              "id": 10,
+              "pos": [
+                23,
+                6
+              ],
+              "inventory": []
+            },
+            {
+              "id": 11,
+              "pos": [
+                9,
+                6
+              ],
+              "inventory": [
+                "juice"
+              ]
+            },
+            {
+              "id": 12,
+              "pos": [
+                28,
+                15
+              ],
+              "inventory": []
+            },
+            {
+              "id": 13,
+              "pos": [
+                9,
+                5
+              ],
+              "inventory": [
+                "rice",
+                "yogurt",
+                "yogurt"
+              ]
+            },
+            {
+              "id": 14,
+              "pos": [
+                9,
+                1
+              ],
+              "inventory": []
+            },
+            {
+              "id": 15,
+              "pos": [
+                28,
+                16
+              ],
+              "inventory": []
+            },
+            {
+              "id": 16,
+              "pos": [
+                9,
+                3
+              ],
+              "inventory": [
+                "milk"
+              ]
+            },
+            {
+              "id": 17,
+              "pos": [
+                18,
+                1
+              ],
+              "inventory": [
+                "oats"
+              ]
+            },
+            {
+              "id": 18,
+              "pos": [
+                5,
+                4
+              ],
+              "inventory": []
+            },
+            {
+              "id": 19,
+              "pos": [
+                5,
+                5
+              ],
+              "inventory": [
+                "sugar"
+              ]
+            }
+          ]
+        },
+        {
+          "round": 250,
+          "score": 74,
+          "bots": [
+            {
+              "id": 0,
+              "pos": [
+                18,
+                7
+              ],
+              "inventory": [
+                "apples"
+              ]
+            },
+            {
+              "id": 1,
+              "pos": [
+                15,
+                9
+              ],
+              "inventory": [
+                "butter"
+              ]
+            },
+            {
+              "id": 2,
+              "pos": [
+                28,
+                6
+              ],
+              "inventory": []
+            },
+            {
+              "id": 3,
+              "pos": [
+                17,
+                9
+              ],
+              "inventory": [
+                "bread"
+              ]
+            },
+            {
+              "id": 4,
+              "pos": [
+                12,
+                15
+              ],
+              "inventory": [
+                "sugar"
+              ]
+            },
+            {
+              "id": 5,
+              "pos": [
+                9,
+                7
+              ],
+              "inventory": [
+                "carrots"
+              ]
+            },
+            {
+              "id": 6,
+              "pos": [
+                18,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 7,
+              "pos": [
+                28,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 8,
+              "pos": [
+                9,
+                4
+              ],
+              "inventory": [
+                "cereal"
+              ]
+            },
+            {
+              "id": 9,
+              "pos": [
+                27,
+                14
+              ],
+              "inventory": []
+            },
+            {
+              "id": 10,
+              "pos": [
+                18,
+                8
+              ],
+              "inventory": [
+                "flour"
+              ]
+            },
+            {
+              "id": 11,
+              "pos": [
+                9,
+                6
+              ],
+              "inventory": [
+                "juice"
+              ]
+            },
+            {
+              "id": 12,
+              "pos": [
+                28,
+                15
+              ],
+              "inventory": []
+            },
+            {
+              "id": 13,
+              "pos": [
+                9,
+                5
+              ],
+              "inventory": [
+                "rice",
+                "yogurt",
+                "yogurt"
+              ]
+            },
+            {
+              "id": 14,
+              "pos": [
+                9,
+                2
+              ],
+              "inventory": [
+                "pasta"
+              ]
+            },
+            {
+              "id": 15,
+              "pos": [
+                28,
+                16
+              ],
+              "inventory": []
+            },
+            {
+              "id": 16,
+              "pos": [
+                9,
+                3
+              ],
+              "inventory": [
+                "milk"
+              ]
+            },
+            {
+              "id": 17,
+              "pos": [
+                27,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 18,
+              "pos": [
+                18,
+                10
+              ],
+              "inventory": [
+                "milk",
+                "milk",
+                "cream"
+              ]
+            },
+            {
+              "id": 19,
+              "pos": [
+                5,
+                5
+              ],
+              "inventory": [
+                "butter"
+              ]
+            }
+          ]
+        },
+        {
+          "round": 300,
+          "score": 78,
+          "bots": [
+            {
+              "id": 0,
+              "pos": [
+                5,
+                7
+              ],
+              "inventory": [
+                "apples"
+              ]
+            },
+            {
+              "id": 1,
+              "pos": [
+                27,
+                5
+              ],
+              "inventory": [
+                "butter",
+                "eggs"
+              ]
+            },
+            {
+              "id": 2,
+              "pos": [
+                28,
+                6
+              ],
+              "inventory": []
+            },
+            {
+              "id": 3,
+              "pos": [
+                5,
+                5
+              ],
+              "inventory": [
+                "bread"
+              ]
+            },
+            {
+              "id": 4,
+              "pos": [
+                5,
+                4
+              ],
+              "inventory": [
+                "sugar"
+              ]
+            },
+            {
+              "id": 5,
+              "pos": [
+                9,
+                6
+              ],
+              "inventory": [
+                "carrots"
+              ]
+            },
+            {
+              "id": 6,
+              "pos": [
+                18,
+                4
+              ],
+              "inventory": []
+            },
+            {
+              "id": 7,
+              "pos": [
+                28,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 8,
+              "pos": [
+                9,
+                3
+              ],
+              "inventory": []
+            },
+            {
+              "id": 9,
+              "pos": [
+                27,
+                14
+              ],
+              "inventory": []
+            },
+            {
+              "id": 10,
+              "pos": [
+                18,
+                5
+              ],
+              "inventory": [
+                "flour"
+              ]
+            },
+            {
+              "id": 11,
+              "pos": [
+                9,
+                5
+              ],
+              "inventory": [
+                "juice"
+              ]
+            },
+            {
+              "id": 12,
+              "pos": [
+                28,
+                15
+              ],
+              "inventory": []
+            },
+            {
+              "id": 13,
+              "pos": [
+                9,
+                4
+              ],
+              "inventory": [
+                "yogurt",
+                "yogurt"
+              ]
+            },
+            {
+              "id": 14,
+              "pos": [
+                5,
+                2
+              ],
+              "inventory": []
+            },
+            {
+              "id": 15,
+              "pos": [
+                28,
+                16
+              ],
+              "inventory": []
+            },
+            {
+              "id": 16,
+              "pos": [
+                9,
+                2
+              ],
+              "inventory": [
+                "milk"
+              ]
+            },
+            {
+              "id": 17,
+              "pos": [
+                27,
+                4
+              ],
+              "inventory": []
+            },
+            {
+              "id": 18,
+              "pos": [
+                18,
+                6
+              ],
+              "inventory": [
+                "milk",
+                "milk",
+                "cream"
+              ]
+            },
+            {
+              "id": 19,
+              "pos": [
+                5,
+                3
+              ],
+              "inventory": []
+            }
+          ]
+        },
+        {
+          "round": 350,
+          "score": 80,
+          "bots": [
+            {
+              "id": 0,
+              "pos": [
+                5,
+                6
+              ],
+              "inventory": [
+                "apples"
+              ]
+            },
+            {
+              "id": 1,
+              "pos": [
+                27,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 2,
+              "pos": [
+                28,
+                6
+              ],
+              "inventory": []
+            },
+            {
+              "id": 3,
+              "pos": [
+                5,
+                5
+              ],
+              "inventory": [
+                "bread"
+              ]
+            },
+            {
+              "id": 4,
+              "pos": [
+                5,
+                4
+              ],
+              "inventory": [
+                "sugar"
+              ]
+            },
+            {
+              "id": 5,
+              "pos": [
+                9,
+                6
+              ],
+              "inventory": [
+                "carrots"
+              ]
+            },
+            {
+              "id": 6,
+              "pos": [
+                18,
+                3
+              ],
+              "inventory": []
+            },
+            {
+              "id": 7,
+              "pos": [
+                27,
+                6
+              ],
+              "inventory": []
+            },
+            {
+              "id": 8,
+              "pos": [
+                9,
+                3
+              ],
+              "inventory": []
+            },
+            {
+              "id": 9,
+              "pos": [
+                27,
+                14
+              ],
+              "inventory": []
+            },
+            {
+              "id": 10,
+              "pos": [
+                18,
+                6
+              ],
+              "inventory": [
+                "flour"
+              ]
+            },
+            {
+              "id": 11,
+              "pos": [
+                9,
+                5
+              ],
+              "inventory": [
+                "juice"
+              ]
+            },
+            {
+              "id": 12,
+              "pos": [
+                28,
+                15
+              ],
+              "inventory": []
+            },
+            {
+              "id": 13,
+              "pos": [
+                9,
+                4
+              ],
+              "inventory": [
+                "yogurt",
+                "yogurt"
+              ]
+            },
+            {
+              "id": 14,
+              "pos": [
+                5,
+                2
+              ],
+              "inventory": []
+            },
+            {
+              "id": 15,
+              "pos": [
+                28,
+                16
+              ],
+              "inventory": []
+            },
+            {
+              "id": 16,
+              "pos": [
+                9,
+                2
+              ],
+              "inventory": [
+                "milk"
+              ]
+            },
+            {
+              "id": 17,
+              "pos": [
+                28,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 18,
+              "pos": [
+                18,
+                7
+              ],
+              "inventory": [
+                "milk",
+                "milk",
+                "cream"
+              ]
+            },
+            {
+              "id": 19,
+              "pos": [
+                5,
+                3
+              ],
+              "inventory": []
+            }
+          ]
+        },
+        {
+          "round": 400,
+          "score": 80,
+          "bots": [
+            {
+              "id": 0,
+              "pos": [
+                5,
+                7
+              ],
+              "inventory": [
+                "apples"
+              ]
+            },
+            {
+              "id": 1,
+              "pos": [
+                27,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 2,
+              "pos": [
+                28,
+                6
+              ],
+              "inventory": []
+            },
+            {
+              "id": 3,
+              "pos": [
+                5,
+                5
+              ],
+              "inventory": [
+                "bread"
+              ]
+            },
+            {
+              "id": 4,
+              "pos": [
+                5,
+                4
+              ],
+              "inventory": [
+                "sugar"
+              ]
+            },
+            {
+              "id": 5,
+              "pos": [
+                9,
+                7
+              ],
+              "inventory": [
+                "carrots"
+              ]
+            },
+            {
+              "id": 6,
+              "pos": [
+                18,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 7,
+              "pos": [
+                27,
+                6
+              ],
+              "inventory": []
+            },
+            {
+              "id": 8,
+              "pos": [
+                9,
+                3
+              ],
+              "inventory": []
+            },
+            {
+              "id": 9,
+              "pos": [
+                27,
+                14
+              ],
+              "inventory": []
+            },
+            {
+              "id": 10,
+              "pos": [
+                18,
+                6
+              ],
+              "inventory": [
+                "flour"
+              ]
+            },
+            {
+              "id": 11,
+              "pos": [
+                9,
+                6
+              ],
+              "inventory": [
+                "juice"
+              ]
+            },
+            {
+              "id": 12,
+              "pos": [
+                28,
+                15
+              ],
+              "inventory": []
+            },
+            {
+              "id": 13,
+              "pos": [
+                9,
+                4
+              ],
+              "inventory": [
+                "yogurt",
+                "yogurt"
+              ]
+            },
+            {
+              "id": 14,
+              "pos": [
+                5,
+                2
+              ],
+              "inventory": []
+            },
+            {
+              "id": 15,
+              "pos": [
+                28,
+                16
+              ],
+              "inventory": []
+            },
+            {
+              "id": 16,
+              "pos": [
+                9,
+                2
+              ],
+              "inventory": [
+                "milk"
+              ]
+            },
+            {
+              "id": 17,
+              "pos": [
+                28,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 18,
+              "pos": [
+                18,
+                8
+              ],
+              "inventory": [
+                "milk",
+                "milk",
+                "cream"
+              ]
+            },
+            {
+              "id": 19,
+              "pos": [
+                5,
+                3
+              ],
+              "inventory": []
+            }
+          ]
+        },
+        {
+          "round": 450,
+          "score": 80,
+          "bots": [
+            {
+              "id": 0,
+              "pos": [
+                5,
+                6
+              ],
+              "inventory": [
+                "apples"
+              ]
+            },
+            {
+              "id": 1,
+              "pos": [
+                27,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 2,
+              "pos": [
+                28,
+                6
+              ],
+              "inventory": []
+            },
+            {
+              "id": 3,
+              "pos": [
+                5,
+                5
+              ],
+              "inventory": [
+                "bread"
+              ]
+            },
+            {
+              "id": 4,
+              "pos": [
+                5,
+                4
+              ],
+              "inventory": [
+                "sugar"
+              ]
+            },
+            {
+              "id": 5,
+              "pos": [
+                9,
+                7
+              ],
+              "inventory": [
+                "carrots"
+              ]
+            },
+            {
+              "id": 6,
+              "pos": [
+                18,
+                4
+              ],
+              "inventory": []
+            },
+            {
+              "id": 7,
+              "pos": [
+                27,
+                6
+              ],
+              "inventory": []
+            },
+            {
+              "id": 8,
+              "pos": [
+                9,
+                3
+              ],
+              "inventory": []
+            },
+            {
+              "id": 9,
+              "pos": [
+                27,
+                14
+              ],
+              "inventory": []
+            },
+            {
+              "id": 10,
+              "pos": [
+                18,
+                5
+              ],
+              "inventory": [
+                "flour"
+              ]
+            },
+            {
+              "id": 11,
+              "pos": [
+                9,
+                5
+              ],
+              "inventory": [
+                "juice"
+              ]
+            },
+            {
+              "id": 12,
+              "pos": [
+                28,
+                15
+              ],
+              "inventory": []
+            },
+            {
+              "id": 13,
+              "pos": [
+                9,
+                4
+              ],
+              "inventory": [
+                "yogurt",
+                "yogurt"
+              ]
+            },
+            {
+              "id": 14,
+              "pos": [
+                5,
+                2
+              ],
+              "inventory": []
+            },
+            {
+              "id": 15,
+              "pos": [
+                28,
+                16
+              ],
+              "inventory": []
+            },
+            {
+              "id": 16,
+              "pos": [
+                9,
+                1
+              ],
+              "inventory": [
+                "milk"
+              ]
+            },
+            {
+              "id": 17,
+              "pos": [
+                28,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 18,
+              "pos": [
+                18,
+                6
+              ],
+              "inventory": [
+                "milk",
+                "milk",
+                "cream"
+              ]
+            },
+            {
+              "id": 19,
+              "pos": [
+                5,
+                3
+              ],
+              "inventory": []
+            }
+          ]
+        },
+        {
+          "round": 500,
+          "score": 80,
+          "bots": [
+            {
+              "id": 0,
+              "pos": [
+                5,
+                7
+              ],
+              "inventory": [
+                "apples"
+              ]
+            },
+            {
+              "id": 1,
+              "pos": [
+                27,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 2,
+              "pos": [
+                28,
+                6
+              ],
+              "inventory": []
+            },
+            {
+              "id": 3,
+              "pos": [
+                5,
+                5
+              ],
+              "inventory": [
+                "bread"
+              ]
+            },
+            {
+              "id": 4,
+              "pos": [
+                5,
+                4
+              ],
+              "inventory": [
+                "sugar"
+              ]
+            },
+            {
+              "id": 5,
+              "pos": [
+                9,
+                6
+              ],
+              "inventory": [
+                "carrots"
+              ]
+            },
+            {
+              "id": 6,
+              "pos": [
+                18,
+                4
+              ],
+              "inventory": []
+            },
+            {
+              "id": 7,
+              "pos": [
+                27,
+                6
+              ],
+              "inventory": []
+            },
+            {
+              "id": 8,
+              "pos": [
+                9,
+                3
+              ],
+              "inventory": []
+            },
+            {
+              "id": 9,
+              "pos": [
+                27,
+                14
+              ],
+              "inventory": []
+            },
+            {
+              "id": 10,
+              "pos": [
+                18,
+                5
+              ],
+              "inventory": [
+                "flour"
+              ]
+            },
+            {
+              "id": 11,
+              "pos": [
+                9,
+                5
+              ],
+              "inventory": [
+                "juice"
+              ]
+            },
+            {
+              "id": 12,
+              "pos": [
+                28,
+                15
+              ],
+              "inventory": []
+            },
+            {
+              "id": 13,
+              "pos": [
+                9,
+                4
+              ],
+              "inventory": [
+                "yogurt",
+                "yogurt"
+              ]
+            },
+            {
+              "id": 14,
+              "pos": [
+                5,
+                2
+              ],
+              "inventory": []
+            },
+            {
+              "id": 15,
+              "pos": [
+                28,
+                16
+              ],
+              "inventory": []
+            },
+            {
+              "id": 16,
+              "pos": [
+                9,
+                2
+              ],
+              "inventory": [
+                "milk"
+              ]
+            },
+            {
+              "id": 17,
+              "pos": [
+                28,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 18,
+              "pos": [
+                18,
+                6
+              ],
+              "inventory": [
+                "milk",
+                "milk",
+                "cream"
+              ]
+            },
+            {
+              "id": 19,
+              "pos": [
+                5,
+                3
+              ],
+              "inventory": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "score": 80,
+      "rounds_used": 500,
+      "items_delivered": 50,
+      "orders_completed": 6,
+      "end_reason": "completed",
+      "store": "nightmare",
+      "map_seed": 101,
+      "order_seed": 1101,
+      "bot": "bot_v41_no_endgame.py",
+      "source_sha256": "19d244f89bb99a6fc834efce35bcf40a9754e5233b7d0b5cde7c41e7809da556",
+      "failed_actions": {
+        "move": 0,
+        "pick_up": 0,
+        "load": 0
+      },
+      "action_counts": {
+        "wait": 7341,
+        "move_up": 955,
+        "move_left": 544,
+        "pick_up": 62,
+        "move_down": 758,
+        "move_right": 301,
+        "load": 39
+      },
+      "last_score_round": 306,
+      "final_score_stagnation_rounds": 194,
+      "longest_all_wait_streak": 0,
+      "longest_stationary_by_bot": {
+        "0": 10,
+        "1": 189,
+        "2": 277,
+        "3": 209,
+        "4": 228,
+        "5": 14,
+        "6": 29,
+        "7": 190,
+        "8": 201,
+        "9": 418,
+        "10": 64,
+        "11": 15,
+        "12": 483,
+        "13": 202,
+        "14": 16,
+        "15": 485,
+        "16": 152,
+        "17": 197,
+        "18": 8,
+        "19": 229
+      },
+      "response_p95_ms": 14.096771999902558,
+      "response_max_ms": 34.31949499986331,
+      "bot_stderr": "end: {\"score\": 80, \"rounds_used\": 500, \"items_delivered\": 50, \"orders_completed\": 6, \"end_reason\": \"completed\", \"type\": \"game_over\"} | not_ok=0 errors=0 slowest=0.033s\n",
+      "snapshots": [
+        {
+          "round": 50,
+          "score": 6,
+          "bots": [
+            {
+              "id": 0,
+              "pos": [
+                18,
+                9
+              ],
+              "inventory": [
+                "cereal",
+                "cereal",
+                "cereal"
+              ]
+            },
+            {
+              "id": 1,
+              "pos": [
+                14,
+                9
+              ],
+              "inventory": []
+            },
+            {
+              "id": 2,
+              "pos": [
+                9,
+                5
+              ],
+              "inventory": [
+                "tomatoes"
+              ]
+            },
+            {
+              "id": 3,
+              "pos": [
+                5,
+                7
+              ],
+              "inventory": [
+                "tomatoes",
+                "flour",
+                "milk"
+              ]
+            },
+            {
+              "id": 4,
+              "pos": [
+                28,
+                16
+              ],
+              "inventory": []
+            },
+            {
+              "id": 5,
+              "pos": [
+                20,
+                9
+              ],
+              "inventory": [
+                "carrots"
+              ]
+            },
+            {
+              "id": 6,
+              "pos": [
+                12,
+                9
+              ],
+              "inventory": []
+            },
+            {
+              "id": 7,
+              "pos": [
+                5,
+                11
+              ],
+              "inventory": []
+            },
+            {
+              "id": 8,
+              "pos": [
+                14,
+                7
+              ],
+              "inventory": []
+            },
+            {
+              "id": 9,
+              "pos": [
+                27,
+                16
+              ],
+              "inventory": []
+            },
+            {
+              "id": 10,
+              "pos": [
+                13,
+                9
+              ],
+              "inventory": [
+                "bananas",
+                "bananas",
+                "juice"
+              ]
+            },
+            {
+              "id": 11,
+              "pos": [
+                19,
+                9
+              ],
+              "inventory": [
+                "peppers",
+                "carrots"
+              ]
+            },
+            {
+              "id": 12,
+              "pos": [
+                28,
+                15
+              ],
+              "inventory": []
+            },
+            {
+              "id": 13,
+              "pos": [
+                9,
+                9
+              ],
+              "inventory": [
+                "rice",
+                "yogurt",
+                "yogurt"
+              ]
+            },
+            {
+              "id": 14,
+              "pos": [
+                14,
+                4
+              ],
+              "inventory": []
+            },
+            {
+              "id": 15,
+              "pos": [
+                28,
+                16
+              ],
+              "inventory": []
+            },
+            {
+              "id": 16,
+              "pos": [
+                8,
+                1
+              ],
+              "inventory": [
+                "sugar"
+              ]
+            },
+            {
+              "id": 17,
+              "pos": [
+                18,
+                8
+              ],
+              "inventory": [
+                "bread"
+              ]
+            },
+            {
+              "id": 18,
+              "pos": [
+                22,
+                9
+              ],
+              "inventory": [
+                "lettuce"
+              ]
+            },
+            {
+              "id": 19,
+              "pos": [
+                15,
+                9
+              ],
+              "inventory": [
+                "lettuce"
+              ]
+            }
+          ]
+        },
+        {
+          "round": 100,
+          "score": 29,
+          "bots": [
+            {
+              "id": 0,
+              "pos": [
+                14,
+                9
+              ],
+              "inventory": [
+                "cereal",
+                "cereal"
+              ]
+            },
+            {
+              "id": 1,
+              "pos": [
+                18,
+                7
+              ],
+              "inventory": [
+                "lettuce"
+              ]
+            },
+            {
+              "id": 2,
+              "pos": [
+                8,
+                9
+              ],
+              "inventory": [
+                "tomatoes"
+              ]
+            },
+            {
+              "id": 3,
+              "pos": [
+                14,
+                8
+              ],
+              "inventory": [
+                "tomatoes"
+              ]
+            },
+            {
+              "id": 4,
+              "pos": [
+                27,
+                16
+              ],
+              "inventory": []
+            },
+            {
+              "id": 5,
+              "pos": [
+                13,
+                9
+              ],
+              "inventory": [
+                "carrots"
+              ]
+            },
+            {
+              "id": 6,
+              "pos": [
+                9,
+                9
+              ],
+              "inventory": [
+                "cream",
+                "cream",
+                "cream"
+              ]
+            },
+            {
+              "id": 7,
+              "pos": [
+                18,
+                6
+              ],
+              "inventory": [
+                "yogurt"
+              ]
+            },
+            {
+              "id": 8,
+              "pos": [
+                9,
+                7
+              ],
+              "inventory": [
+                "cereal"
+              ]
+            },
+            {
+              "id": 9,
+              "pos": [
+                27,
+                14
+              ],
+              "inventory": []
+            },
+            {
+              "id": 10,
+              "pos": [
+                22,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 11,
+              "pos": [
+                10,
+                9
+              ],
+              "inventory": [
+                "juice"
+              ]
+            },
+            {
+              "id": 12,
+              "pos": [
+                28,
+                15
+              ],
+              "inventory": []
+            },
+            {
+              "id": 13,
+              "pos": [
+                9,
+                8
+              ],
+              "inventory": [
+                "rice",
+                "yogurt",
+                "yogurt"
+              ]
+            },
+            {
+              "id": 14,
+              "pos": [
+                9,
+                4
+              ],
+              "inventory": []
+            },
+            {
+              "id": 15,
+              "pos": [
+                28,
+                16
+              ],
+              "inventory": []
+            },
+            {
+              "id": 16,
+              "pos": [
+                9,
+                5
+              ],
+              "inventory": [
+                "milk"
+              ]
+            },
+            {
+              "id": 17,
+              "pos": [
+                6,
+                9
+              ],
+              "inventory": [
+                "milk",
+                "butter",
+                "butter"
+              ]
+            },
+            {
+              "id": 18,
+              "pos": [
+                11,
+                9
+              ],
+              "inventory": [
+                "lettuce"
+              ]
+            },
+            {
+              "id": 19,
+              "pos": [
+                14,
+                5
+              ],
+              "inventory": []
+            }
+          ]
+        },
+        {
+          "round": 150,
+          "score": 37,
+          "bots": [
+            {
+              "id": 0,
+              "pos": [
+                5,
+                8
+              ],
+              "inventory": []
+            },
+            {
+              "id": 1,
+              "pos": [
+                18,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 2,
+              "pos": [
+                22,
+                2
+              ],
+              "inventory": [
+                "tomatoes",
+                "yogurt"
+              ]
+            },
+            {
+              "id": 3,
+              "pos": [
+                27,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 4,
+              "pos": [
+                27,
+                16
+              ],
+              "inventory": []
+            },
+            {
+              "id": 5,
+              "pos": [
+                9,
+                7
+              ],
+              "inventory": [
+                "carrots"
+              ]
+            },
+            {
+              "id": 6,
+              "pos": [
+                18,
+                7
+              ],
+              "inventory": [
+                "cream",
+                "cream",
+                "cream"
+              ]
+            },
+            {
+              "id": 7,
+              "pos": [
+                23,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 8,
+              "pos": [
+                9,
+                4
+              ],
+              "inventory": [
+                "cereal"
+              ]
+            },
+            {
+              "id": 9,
+              "pos": [
+                27,
+                14
+              ],
+              "inventory": []
+            },
+            {
+              "id": 10,
+              "pos": [
+                23,
+                6
+              ],
+              "inventory": []
+            },
+            {
+              "id": 11,
+              "pos": [
+                9,
+                6
+              ],
+              "inventory": [
+                "juice"
+              ]
+            },
+            {
+              "id": 12,
+              "pos": [
+                28,
+                15
+              ],
+              "inventory": []
+            },
+            {
+              "id": 13,
+              "pos": [
+                9,
+                5
+              ],
+              "inventory": [
+                "rice",
+                "yogurt",
+                "yogurt"
+              ]
+            },
+            {
+              "id": 14,
+              "pos": [
+                9,
+                2
+              ],
+              "inventory": []
+            },
+            {
+              "id": 15,
+              "pos": [
+                28,
+                16
+              ],
+              "inventory": []
+            },
+            {
+              "id": 16,
+              "pos": [
+                9,
+                3
+              ],
+              "inventory": [
+                "milk"
+              ]
+            },
+            {
+              "id": 17,
+              "pos": [
+                18,
+                3
+              ],
+              "inventory": []
+            },
+            {
+              "id": 18,
+              "pos": [
+                5,
+                9
+              ],
+              "inventory": [
+                "lettuce"
+              ]
+            },
+            {
+              "id": 19,
+              "pos": [
+                14,
+                6
+              ],
+              "inventory": []
+            }
+          ]
+        },
+        {
+          "round": 200,
+          "score": 53,
+          "bots": [
+            {
+              "id": 0,
+              "pos": [
+                27,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 1,
+              "pos": [
+                5,
+                11
+              ],
+              "inventory": [
+                "apples",
+                "butter",
+                "cream"
+              ]
+            },
+            {
+              "id": 2,
+              "pos": [
+                28,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 3,
+              "pos": [
+                28,
+                6
+              ],
+              "inventory": []
+            },
+            {
+              "id": 4,
+              "pos": [
+                27,
+                16
+              ],
+              "inventory": []
+            },
+            {
+              "id": 5,
+              "pos": [
+                9,
+                7
+              ],
+              "inventory": [
+                "carrots"
+              ]
+            },
+            {
+              "id": 6,
+              "pos": [
+                18,
+                3
+              ],
+              "inventory": [
+                "cream",
+                "cream",
+                "cream"
+              ]
+            },
+            {
+              "id": 7,
+              "pos": [
+                20,
+                9
+              ],
+              "inventory": [
+                "apples"
+              ]
+            },
+            {
+              "id": 8,
+              "pos": [
+                9,
+                4
+              ],
+              "inventory": [
+                "cereal"
+              ]
+            },
+            {
+              "id": 9,
+              "pos": [
+                27,
+                14
+              ],
+              "inventory": []
+            },
+            {
+              "id": 10,
+              "pos": [
+                23,
+                6
+              ],
+              "inventory": []
+            },
+            {
+              "id": 11,
+              "pos": [
+                9,
+                6
+              ],
+              "inventory": [
+                "juice"
+              ]
+            },
+            {
+              "id": 12,
+              "pos": [
+                28,
+                15
+              ],
+              "inventory": []
+            },
+            {
+              "id": 13,
+              "pos": [
+                9,
+                5
+              ],
+              "inventory": [
+                "rice",
+                "yogurt",
+                "yogurt"
+              ]
+            },
+            {
+              "id": 14,
+              "pos": [
+                9,
+                1
+              ],
+              "inventory": []
+            },
+            {
+              "id": 15,
+              "pos": [
+                28,
+                16
+              ],
+              "inventory": []
+            },
+            {
+              "id": 16,
+              "pos": [
+                9,
+                3
+              ],
+              "inventory": [
+                "milk"
+              ]
+            },
+            {
+              "id": 17,
+              "pos": [
+                18,
+                1
+              ],
+              "inventory": [
+                "oats"
+              ]
+            },
+            {
+              "id": 18,
+              "pos": [
+                5,
+                4
+              ],
+              "inventory": []
+            },
+            {
+              "id": 19,
+              "pos": [
+                5,
+                5
+              ],
+              "inventory": [
+                "sugar"
+              ]
+            }
+          ]
+        },
+        {
+          "round": 250,
+          "score": 74,
+          "bots": [
+            {
+              "id": 0,
+              "pos": [
+                18,
+                7
+              ],
+              "inventory": [
+                "apples"
+              ]
+            },
+            {
+              "id": 1,
+              "pos": [
+                15,
+                9
+              ],
+              "inventory": [
+                "butter"
+              ]
+            },
+            {
+              "id": 2,
+              "pos": [
+                28,
+                6
+              ],
+              "inventory": []
+            },
+            {
+              "id": 3,
+              "pos": [
+                17,
+                9
+              ],
+              "inventory": [
+                "bread"
+              ]
+            },
+            {
+              "id": 4,
+              "pos": [
+                12,
+                15
+              ],
+              "inventory": [
+                "sugar"
+              ]
+            },
+            {
+              "id": 5,
+              "pos": [
+                9,
+                7
+              ],
+              "inventory": [
+                "carrots"
+              ]
+            },
+            {
+              "id": 6,
+              "pos": [
+                18,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 7,
+              "pos": [
+                28,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 8,
+              "pos": [
+                9,
+                4
+              ],
+              "inventory": [
+                "cereal"
+              ]
+            },
+            {
+              "id": 9,
+              "pos": [
+                27,
+                14
+              ],
+              "inventory": []
+            },
+            {
+              "id": 10,
+              "pos": [
+                18,
+                8
+              ],
+              "inventory": [
+                "flour"
+              ]
+            },
+            {
+              "id": 11,
+              "pos": [
+                9,
+                6
+              ],
+              "inventory": [
+                "juice"
+              ]
+            },
+            {
+              "id": 12,
+              "pos": [
+                28,
+                15
+              ],
+              "inventory": []
+            },
+            {
+              "id": 13,
+              "pos": [
+                9,
+                5
+              ],
+              "inventory": [
+                "rice",
+                "yogurt",
+                "yogurt"
+              ]
+            },
+            {
+              "id": 14,
+              "pos": [
+                9,
+                2
+              ],
+              "inventory": [
+                "pasta"
+              ]
+            },
+            {
+              "id": 15,
+              "pos": [
+                28,
+                16
+              ],
+              "inventory": []
+            },
+            {
+              "id": 16,
+              "pos": [
+                9,
+                3
+              ],
+              "inventory": [
+                "milk"
+              ]
+            },
+            {
+              "id": 17,
+              "pos": [
+                27,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 18,
+              "pos": [
+                18,
+                10
+              ],
+              "inventory": [
+                "milk",
+                "milk",
+                "cream"
+              ]
+            },
+            {
+              "id": 19,
+              "pos": [
+                5,
+                5
+              ],
+              "inventory": [
+                "butter"
+              ]
+            }
+          ]
+        },
+        {
+          "round": 300,
+          "score": 78,
+          "bots": [
+            {
+              "id": 0,
+              "pos": [
+                5,
+                7
+              ],
+              "inventory": [
+                "apples"
+              ]
+            },
+            {
+              "id": 1,
+              "pos": [
+                27,
+                5
+              ],
+              "inventory": [
+                "butter",
+                "eggs"
+              ]
+            },
+            {
+              "id": 2,
+              "pos": [
+                28,
+                6
+              ],
+              "inventory": []
+            },
+            {
+              "id": 3,
+              "pos": [
+                5,
+                5
+              ],
+              "inventory": [
+                "bread"
+              ]
+            },
+            {
+              "id": 4,
+              "pos": [
+                5,
+                4
+              ],
+              "inventory": [
+                "sugar"
+              ]
+            },
+            {
+              "id": 5,
+              "pos": [
+                9,
+                6
+              ],
+              "inventory": [
+                "carrots"
+              ]
+            },
+            {
+              "id": 6,
+              "pos": [
+                18,
+                4
+              ],
+              "inventory": []
+            },
+            {
+              "id": 7,
+              "pos": [
+                28,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 8,
+              "pos": [
+                9,
+                3
+              ],
+              "inventory": []
+            },
+            {
+              "id": 9,
+              "pos": [
+                27,
+                14
+              ],
+              "inventory": []
+            },
+            {
+              "id": 10,
+              "pos": [
+                18,
+                5
+              ],
+              "inventory": [
+                "flour"
+              ]
+            },
+            {
+              "id": 11,
+              "pos": [
+                9,
+                5
+              ],
+              "inventory": [
+                "juice"
+              ]
+            },
+            {
+              "id": 12,
+              "pos": [
+                28,
+                15
+              ],
+              "inventory": []
+            },
+            {
+              "id": 13,
+              "pos": [
+                9,
+                4
+              ],
+              "inventory": [
+                "yogurt",
+                "yogurt"
+              ]
+            },
+            {
+              "id": 14,
+              "pos": [
+                5,
+                2
+              ],
+              "inventory": []
+            },
+            {
+              "id": 15,
+              "pos": [
+                28,
+                16
+              ],
+              "inventory": []
+            },
+            {
+              "id": 16,
+              "pos": [
+                9,
+                2
+              ],
+              "inventory": [
+                "milk"
+              ]
+            },
+            {
+              "id": 17,
+              "pos": [
+                27,
+                4
+              ],
+              "inventory": []
+            },
+            {
+              "id": 18,
+              "pos": [
+                18,
+                6
+              ],
+              "inventory": [
+                "milk",
+                "milk",
+                "cream"
+              ]
+            },
+            {
+              "id": 19,
+              "pos": [
+                5,
+                3
+              ],
+              "inventory": []
+            }
+          ]
+        },
+        {
+          "round": 350,
+          "score": 80,
+          "bots": [
+            {
+              "id": 0,
+              "pos": [
+                5,
+                6
+              ],
+              "inventory": [
+                "apples"
+              ]
+            },
+            {
+              "id": 1,
+              "pos": [
+                27,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 2,
+              "pos": [
+                28,
+                6
+              ],
+              "inventory": []
+            },
+            {
+              "id": 3,
+              "pos": [
+                5,
+                5
+              ],
+              "inventory": [
+                "bread"
+              ]
+            },
+            {
+              "id": 4,
+              "pos": [
+                5,
+                4
+              ],
+              "inventory": [
+                "sugar"
+              ]
+            },
+            {
+              "id": 5,
+              "pos": [
+                9,
+                6
+              ],
+              "inventory": [
+                "carrots"
+              ]
+            },
+            {
+              "id": 6,
+              "pos": [
+                18,
+                3
+              ],
+              "inventory": []
+            },
+            {
+              "id": 7,
+              "pos": [
+                27,
+                6
+              ],
+              "inventory": []
+            },
+            {
+              "id": 8,
+              "pos": [
+                9,
+                3
+              ],
+              "inventory": []
+            },
+            {
+              "id": 9,
+              "pos": [
+                27,
+                14
+              ],
+              "inventory": []
+            },
+            {
+              "id": 10,
+              "pos": [
+                18,
+                6
+              ],
+              "inventory": [
+                "flour"
+              ]
+            },
+            {
+              "id": 11,
+              "pos": [
+                9,
+                5
+              ],
+              "inventory": [
+                "juice"
+              ]
+            },
+            {
+              "id": 12,
+              "pos": [
+                28,
+                15
+              ],
+              "inventory": []
+            },
+            {
+              "id": 13,
+              "pos": [
+                9,
+                4
+              ],
+              "inventory": [
+                "yogurt",
+                "yogurt"
+              ]
+            },
+            {
+              "id": 14,
+              "pos": [
+                5,
+                2
+              ],
+              "inventory": []
+            },
+            {
+              "id": 15,
+              "pos": [
+                28,
+                16
+              ],
+              "inventory": []
+            },
+            {
+              "id": 16,
+              "pos": [
+                9,
+                2
+              ],
+              "inventory": [
+                "milk"
+              ]
+            },
+            {
+              "id": 17,
+              "pos": [
+                28,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 18,
+              "pos": [
+                18,
+                7
+              ],
+              "inventory": [
+                "milk",
+                "milk",
+                "cream"
+              ]
+            },
+            {
+              "id": 19,
+              "pos": [
+                5,
+                3
+              ],
+              "inventory": []
+            }
+          ]
+        },
+        {
+          "round": 400,
+          "score": 80,
+          "bots": [
+            {
+              "id": 0,
+              "pos": [
+                5,
+                7
+              ],
+              "inventory": [
+                "apples"
+              ]
+            },
+            {
+              "id": 1,
+              "pos": [
+                27,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 2,
+              "pos": [
+                28,
+                6
+              ],
+              "inventory": []
+            },
+            {
+              "id": 3,
+              "pos": [
+                5,
+                5
+              ],
+              "inventory": [
+                "bread"
+              ]
+            },
+            {
+              "id": 4,
+              "pos": [
+                5,
+                4
+              ],
+              "inventory": [
+                "sugar"
+              ]
+            },
+            {
+              "id": 5,
+              "pos": [
+                9,
+                7
+              ],
+              "inventory": [
+                "carrots"
+              ]
+            },
+            {
+              "id": 6,
+              "pos": [
+                18,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 7,
+              "pos": [
+                27,
+                6
+              ],
+              "inventory": []
+            },
+            {
+              "id": 8,
+              "pos": [
+                9,
+                3
+              ],
+              "inventory": []
+            },
+            {
+              "id": 9,
+              "pos": [
+                27,
+                14
+              ],
+              "inventory": []
+            },
+            {
+              "id": 10,
+              "pos": [
+                18,
+                6
+              ],
+              "inventory": [
+                "flour"
+              ]
+            },
+            {
+              "id": 11,
+              "pos": [
+                9,
+                6
+              ],
+              "inventory": [
+                "juice"
+              ]
+            },
+            {
+              "id": 12,
+              "pos": [
+                28,
+                15
+              ],
+              "inventory": []
+            },
+            {
+              "id": 13,
+              "pos": [
+                9,
+                4
+              ],
+              "inventory": [
+                "yogurt",
+                "yogurt"
+              ]
+            },
+            {
+              "id": 14,
+              "pos": [
+                5,
+                2
+              ],
+              "inventory": []
+            },
+            {
+              "id": 15,
+              "pos": [
+                28,
+                16
+              ],
+              "inventory": []
+            },
+            {
+              "id": 16,
+              "pos": [
+                9,
+                2
+              ],
+              "inventory": [
+                "milk"
+              ]
+            },
+            {
+              "id": 17,
+              "pos": [
+                28,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 18,
+              "pos": [
+                18,
+                8
+              ],
+              "inventory": [
+                "milk",
+                "milk",
+                "cream"
+              ]
+            },
+            {
+              "id": 19,
+              "pos": [
+                5,
+                3
+              ],
+              "inventory": []
+            }
+          ]
+        },
+        {
+          "round": 450,
+          "score": 80,
+          "bots": [
+            {
+              "id": 0,
+              "pos": [
+                5,
+                6
+              ],
+              "inventory": [
+                "apples"
+              ]
+            },
+            {
+              "id": 1,
+              "pos": [
+                27,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 2,
+              "pos": [
+                28,
+                6
+              ],
+              "inventory": []
+            },
+            {
+              "id": 3,
+              "pos": [
+                5,
+                5
+              ],
+              "inventory": [
+                "bread"
+              ]
+            },
+            {
+              "id": 4,
+              "pos": [
+                5,
+                4
+              ],
+              "inventory": [
+                "sugar"
+              ]
+            },
+            {
+              "id": 5,
+              "pos": [
+                9,
+                7
+              ],
+              "inventory": [
+                "carrots"
+              ]
+            },
+            {
+              "id": 6,
+              "pos": [
+                18,
+                4
+              ],
+              "inventory": []
+            },
+            {
+              "id": 7,
+              "pos": [
+                27,
+                6
+              ],
+              "inventory": []
+            },
+            {
+              "id": 8,
+              "pos": [
+                9,
+                3
+              ],
+              "inventory": []
+            },
+            {
+              "id": 9,
+              "pos": [
+                27,
+                14
+              ],
+              "inventory": []
+            },
+            {
+              "id": 10,
+              "pos": [
+                18,
+                5
+              ],
+              "inventory": [
+                "flour"
+              ]
+            },
+            {
+              "id": 11,
+              "pos": [
+                9,
+                5
+              ],
+              "inventory": [
+                "juice"
+              ]
+            },
+            {
+              "id": 12,
+              "pos": [
+                28,
+                15
+              ],
+              "inventory": []
+            },
+            {
+              "id": 13,
+              "pos": [
+                9,
+                4
+              ],
+              "inventory": [
+                "yogurt",
+                "yogurt"
+              ]
+            },
+            {
+              "id": 14,
+              "pos": [
+                5,
+                2
+              ],
+              "inventory": []
+            },
+            {
+              "id": 15,
+              "pos": [
+                28,
+                16
+              ],
+              "inventory": []
+            },
+            {
+              "id": 16,
+              "pos": [
+                9,
+                1
+              ],
+              "inventory": [
+                "milk"
+              ]
+            },
+            {
+              "id": 17,
+              "pos": [
+                28,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 18,
+              "pos": [
+                18,
+                6
+              ],
+              "inventory": [
+                "milk",
+                "milk",
+                "cream"
+              ]
+            },
+            {
+              "id": 19,
+              "pos": [
+                5,
+                3
+              ],
+              "inventory": []
+            }
+          ]
+        },
+        {
+          "round": 500,
+          "score": 80,
+          "bots": [
+            {
+              "id": 0,
+              "pos": [
+                5,
+                7
+              ],
+              "inventory": [
+                "apples"
+              ]
+            },
+            {
+              "id": 1,
+              "pos": [
+                27,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 2,
+              "pos": [
+                28,
+                6
+              ],
+              "inventory": []
+            },
+            {
+              "id": 3,
+              "pos": [
+                5,
+                5
+              ],
+              "inventory": [
+                "bread"
+              ]
+            },
+            {
+              "id": 4,
+              "pos": [
+                5,
+                4
+              ],
+              "inventory": [
+                "sugar"
+              ]
+            },
+            {
+              "id": 5,
+              "pos": [
+                9,
+                6
+              ],
+              "inventory": [
+                "carrots"
+              ]
+            },
+            {
+              "id": 6,
+              "pos": [
+                18,
+                4
+              ],
+              "inventory": []
+            },
+            {
+              "id": 7,
+              "pos": [
+                27,
+                6
+              ],
+              "inventory": []
+            },
+            {
+              "id": 8,
+              "pos": [
+                9,
+                3
+              ],
+              "inventory": []
+            },
+            {
+              "id": 9,
+              "pos": [
+                27,
+                14
+              ],
+              "inventory": []
+            },
+            {
+              "id": 10,
+              "pos": [
+                18,
+                5
+              ],
+              "inventory": [
+                "flour"
+              ]
+            },
+            {
+              "id": 11,
+              "pos": [
+                9,
+                5
+              ],
+              "inventory": [
+                "juice"
+              ]
+            },
+            {
+              "id": 12,
+              "pos": [
+                28,
+                15
+              ],
+              "inventory": []
+            },
+            {
+              "id": 13,
+              "pos": [
+                9,
+                4
+              ],
+              "inventory": [
+                "yogurt",
+                "yogurt"
+              ]
+            },
+            {
+              "id": 14,
+              "pos": [
+                5,
+                2
+              ],
+              "inventory": []
+            },
+            {
+              "id": 15,
+              "pos": [
+                28,
+                16
+              ],
+              "inventory": []
+            },
+            {
+              "id": 16,
+              "pos": [
+                9,
+                2
+              ],
+              "inventory": [
+                "milk"
+              ]
+            },
+            {
+              "id": 17,
+              "pos": [
+                28,
+                5
+              ],
+              "inventory": []
+            },
+            {
+              "id": 18,
+              "pos": [
+                18,
+                6
+              ],
+              "inventory": [
+                "milk",
+                "milk",
+                "cream"
+              ]
+            },
+            {
+              "id": 19,
+              "pos": [
+                5,
+                3
+              ],
+              "inventory": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

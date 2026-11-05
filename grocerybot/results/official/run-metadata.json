@@ -1,0 +1,121 @@
+{
+  "source_sha256": {
+    "bot_v40.py": "e37b7d1426e6f5531a86eab2b80eba80c596f0385c4a54e1fcdc3f1bc020992c",
+    "bot.py": "1bbcfdfddb48a8f209805438126f426623b1a7030eedfce001447bb89a878551",
+    "bot_v41_no_endgame.py": "19d244f89bb99a6fc834efce35bcf40a9754e5233b7d0b5cde7c41e7809da556"
+  },
+  "commands": [
+    {
+      "suite": "smoke-v1",
+      "variant": "v40",
+      "command": [
+        "/workspace/scratch/87042a70d3a6/official-runtime/venv/bin/grocerybot",
+        "--json",
+        "benchmark",
+        "--suite",
+        "smoke-v1",
+        "--save",
+        "ali-v40-smoke-v1",
+        "--",
+        "/workspace/scratch/87042a70d3a6/official-runtime/venv/bin/python",
+        "-u",
+        "/workspace/scratch/87042a70d3a6/ALI/grocerybot/bot_v40.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "suite": "smoke-v1",
+      "variant": "v41",
+      "command": [
+        "/workspace/scratch/87042a70d3a6/official-runtime/venv/bin/grocerybot",
+        "--json",
+        "benchmark",
+        "--suite",
+        "smoke-v1",
+        "--compare",
+        "ali-v40-smoke-v1",
+        "--",
+        "/workspace/scratch/87042a70d3a6/official-runtime/venv/bin/python",
+        "-u",
+        "/workspace/scratch/87042a70d3a6/ALI/grocerybot/bot.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "suite": "smoke-v1",
+      "variant": "v41-no-endgame",
+      "command": [
+        "/workspace/scratch/87042a70d3a6/official-runtime/venv/bin/grocerybot",
+        "--json",
+        "benchmark",
+        "--suite",
+        "smoke-v1",
+        "--compare",
+        "ali-v40-smoke-v1",
+        "--",
+        "/workspace/scratch/87042a70d3a6/official-runtime/venv/bin/python",
+        "-u",
+        "/workspace/scratch/87042a70d3a6/ALI/grocerybot/bot_v41_no_endgame.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "suite": "evaluation-v1",
+      "variant": "v40",
+      "command": [
+        "/workspace/scratch/87042a70d3a6/official-runtime/venv/bin/grocerybot",
+        "--json",
+        "benchmark",
+        "--suite",
+        "evaluation-v1",
+        "--save",
+        "ali-v40-evaluation-v1",
+        "--",
+        "/workspace/scratch/87042a70d3a6/official-runtime/venv/bin/python",
+        "-u",
+        "/workspace/scratch/87042a70d3a6/ALI/grocerybot/bot_v40.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "suite": "evaluation-v1",
+      "variant": "v41",
+      "command": [
+        "/workspace/scratch/87042a70d3a6/official-runtime/venv/bin/grocerybot",
+        "--json",
+        "benchmark",
+        "--suite",
+        "evaluation-v1",
+        "--compare",
+        "ali-v40-evaluation-v1",
+        "--",
+        "/workspace/scratch/87042a70d3a6/official-runtime/venv/bin/python",
+        "-u",
+        "/workspace/scratch/87042a70d3a6/ALI/grocerybot/bot.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "suite": "evaluation-v1",
+      "variant": "v41-no-endgame",
+      "command": [
+        "/workspace/scratch/87042a70d3a6/official-runtime/venv/bin/grocerybot",
+        "--json",
+        "benchmark",
+        "--suite",
+        "evaluation-v1",
+        "--compare",
+        "ali-v40-evaluation-v1",
+        "--",
+        "/workspace/scratch/87042a70d3a6/official-runtime/venv/bin/python",
+        "-u",
+        "/workspace/scratch/87042a70d3a6/ALI/grocerybot/bot_v41_no_endgame.py"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "cli_version": "0.1.0a1",
+  "ruleset": "trucks-5249cb9ed78446a2",
+  "wheel_url": "https://grocerybot.no/static/cli/grocerybot.whl?sha256=252f48cb329f755800fba5d95699c9e3b6c1cfe2b131ec8b48f1d9d93be15156",
+  "wheel_sha256": "252f48cb329f755800fba5d95699c9e3b6c1cfe2b131ec8b48f1d9d93be15156"
+}

@@ -1,5 +1,7 @@
 # Grocery Bot v4.1 – offline review, 05.11.2026
 
+**Update:** official CLI suites have now been run. See [OFFICIAL_RESULTS_V41.md](OFFICIAL_RESULTS_V41.md). The results below remain historical synthetic-simulator measurements.
+
 Base: `959f0942423ff401b8114799772ee9b94f9c88dc` (v4.0). Candidate is isolated on `improve/v4-1-offline-20261105`. No merge or online game was performed.
 
 ## Changes

@@ -443,7 +443,13 @@ def decide_actions(state):
                 want = desire.get(bid)
                 blocker = occupant.get(want) if want else None
                 head_on = blocker is not None and blocker in desire and desire[blocker] == pos
-                if head_on and bid > blocker:
+                # If the higher-ID bot is boxed in by a queue, the lower-ID
+                # bot must retreat instead; otherwise neither can give way.
+                boxed = (head_on and intent[bid][2] > intent[blocker][2] and not any(
+                    n != pos and n not in blocked and n not in occupant
+                    for n in neighbours(position[blocker], width, height)))
+                yield_here = head_on and (bid > blocker or boxed)
+                if yield_here:
                     # Give way: step sideways (not straight back) if at all possible.
                     back = (2 * pos[0] - want[0], 2 * pos[1] - want[1])
                     side = [n for n in nbrs if n != back and n not in blocked]
@@ -452,7 +458,7 @@ def decide_actions(state):
                     if opts:
                         choice = min(opts, key=lambda n: (crowd(n, bid), dmap.get(n, INF)))
                         TABU[bid] = (pos, rnd + 3)
-                if choice is None and head_on and bid < blocker and STUCK_COUNT.get(bid, 0) < 4:
+                if choice is None and head_on and not yield_here and bid < blocker and STUCK_COUNT.get(bid, 0) < 4:
                     pass  # the other bot gives way
                 elif choice is None:
                     undecided = any(occupant.get(n) is not None and occupant[n] not in next_cell for n in better)
@@ -465,7 +471,7 @@ def decide_actions(state):
                     wanted_cells.update(n for n in nbrs if n not in blocked)
                     if opts:
                         choice = opts[(rnd * 7 + bid * 13) % len(opts)]
-                yielding_other = head_on and bid < blocker and STUCK_COUNT.get(bid, 0) < 4
+                yielding_other = head_on and not yield_here and bid < blocker and STUCK_COUNT.get(bid, 0) < 4
                 if choice is None and STUCK_COUNT.get(bid, 0) >= 2 and not yielding_other:
                     side = [n for n in nbrs if free(bid, n) and dmap.get(n, INF) <= cur + 1]
                     if side:
@@ -537,6 +543,9 @@ def main() -> None:
         except json.JSONDecodeError:
             log("invalid JSON from CLI:", line[:200])
             continue
+        if not isinstance(message, dict):
+            log("expected a JSON object from CLI")
+            continue
         kind = message.get("type")
         if kind == "hello":
             STATIC_CACHE.clear()
@@ -560,4 +569,5 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
 

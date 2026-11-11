@@ -38,6 +38,15 @@ python3 benchmark.py --old bot_v41 --new bot --engines minisim_protocol --seeds 
 
 These simulators are synthetic; their scores are not official or ranked results.
 Official engine test evidence is documented in `grocerybot/IMPROVEMENTS.md`.
+The [Nightmare review](grocerybot/NIGHTMARE_REVIEW.md) documents remaining
+regressions and rejected refinements. The PR is not ready for merging.
+
+The optional official-engine runner also accepts fresh seeds and explicit bot
+files, for example:
+
+```sh
+/path/to/official-venv/bin/python grocerybot/compare_official.py work/fresh.json --start-seed 6000 --seeds 10
+```
 
 ## Traffic recovery
 

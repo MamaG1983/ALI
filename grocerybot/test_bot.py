@@ -27,7 +27,7 @@ def state():
 class BotTests(unittest.TestCase):
     def setUp(self):
         for name in ("STATIC_CACHE", "LAST_POS", "LAST_ACT", "STUCK_COUNT",
-                     "PREV_TARGET", "PREV_COMMIT", "TABU"):
+                     "PREV_TARGET", "PREV_COMMIT", "RIGHT_OF_WAY"):
             getattr(bot, name).clear()
         bot.STATS.update(not_ok=0, errors=0, slowest=0.0)
 

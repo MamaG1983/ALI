@@ -2,6 +2,7 @@
 import importlib
 import json
 import os
+from pathlib import Path
 import subprocess
 import sys
 import unittest
@@ -26,7 +27,7 @@ def state():
 class BotTests(unittest.TestCase):
     def setUp(self):
         for name in ("STATIC_CACHE", "LAST_POS", "LAST_ACT", "STUCK_COUNT",
-                     "PREV_TARGET", "PREV_COMMIT", "TABU"):
+                     "PREV_TARGET", "PREV_COMMIT", "RIGHT_OF_WAY"):
             getattr(bot, name).clear()
         bot.STATS.update(not_ok=0, errors=0, slowest=0.0)
 
@@ -111,6 +112,16 @@ class BotTests(unittest.TestCase):
         s["trucks"][0].update(state="away", rounds_until_back=3)
         self.assertNotEqual(bot.decide_actions(s)[0]["action"], "pick_up")
 
+    def test_boxed_queue_allows_opposing_bot_to_retreat(self):
+        fixture = Path(__file__).parent / "fixtures/hard-991-1991-round-99.json"
+        s = json.loads(fixture.read_text())
+        actions = {a["bot"]: a["action"] for a in bot.decide_actions(s)}
+        # Bot 3 cannot retreat because bot 4 queues behind it. Bot 2 must
+        # retreat north, allowing the two loaded carriers to follow in ID order.
+        self.assertEqual(actions[2], "move_up")
+        self.assertEqual(actions[3], "move_up")
+        self.assertEqual(actions[4], "move_up")
+
     def test_stdin_stdout_protocol(self):
         payload = "\n".join(json.dumps(m) for m in [
             {"type": "hello", "protocol_version": 1}, state(),
@@ -124,6 +135,14 @@ class BotTests(unittest.TestCase):
         self.assertEqual(len(replies[1]["actions"]), 1)
         self.assertNotIn("Traceback", result.stderr)
 
+    def test_non_object_json_does_not_crash_protocol_process(self):
+        payload = 'null\n[]\n42\n' + json.dumps({"type": "hello", "protocol_version": 1}) + '\n'
+        result = subprocess.run([sys.executable, "-u", bot.__file__], input=payload,
+                                text=True, capture_output=True, timeout=5, check=True)
+        self.assertEqual(json.loads(result.stdout), {"type": "ready", "protocol_version": 1})
+        self.assertNotIn("Traceback", result.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()
+

@@ -1,3 +1,16 @@
+"""Compare local games with the separately installed official engine.
+
+Run: /path/to/official-venv/bin/python compare_official.py output.json
+Uses GameSession in-process; CLI subprocess transport is tested separately.
+Pass --start-seed and --seeds for a fresh, reproducible validation set.
+"""
+import argparse
+import hashlib
+import importlib.util
+import json
+from pathlib import Path
+import sys
+import time
 """Compare 50 paired local games with the separately installed official engine.
 
 Run: /path/to/official-venv/bin/python compare_official.py output.json
@@ -45,6 +58,9 @@ def main():
     for module in modules:
         if hashlib.sha256(Path(module.__file__).read_bytes()).hexdigest() != sources[module.__name__]:
             raise RuntimeError("Bot source changed during comparison")
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps({
+        "ruleset": RULESET_ID, "source_sha256": sources, "seed_pairs": pairs,
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps({
         "ruleset": RULESET_ID, "source_sha256": sources, "seed_pairs": SEED_PAIRS,

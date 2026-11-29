@@ -532,6 +532,51 @@ def decide_actions(state):
                 if pos != spawn:
                     res[(pos, 1)] = bid
                 continue
+            nbrs = neighbours(pos, width, height)
+            better = sorted((n for n in nbrs if dmap.get(n, INF) < cur),
+                            key=lambda n: (dmap[n], crowd(n, bid), (n[0] * 7 + n[1] + rnd + bid) % 5))
+            choice = next((n for n in better if free(bid, n)), None)
+            if choice is None:
+                wanted_cells.update(better)
+                want = desire.get(bid)
+                blocker = occupant.get(want) if want else None
+                head_on = blocker is not None and blocker in desire and desire[blocker] == pos
+                # If the higher-ID bot is boxed in by a queue, the lower-ID
+                # bot must retreat instead; otherwise neither can give way.
+                boxed = (head_on and intent[bid][2] > intent[blocker][2] and not any(
+                    n != pos and n not in blocked and n not in occupant
+                    for n in neighbours(position[blocker], width, height)))
+                yield_here = head_on and (bid > blocker or boxed)
+                if yield_here:
+                    # Give way: step sideways (not straight back) if at all possible.
+                    back = (2 * pos[0] - want[0], 2 * pos[1] - want[1])
+                    side = [n for n in nbrs if n != back and n not in blocked]
+                    wanted_cells.update(side)
+                    opts = [n for n in side if free(bid, n)] or ([back] if free(bid, back) else [])
+                    if opts:
+                        choice = min(opts, key=lambda n: (crowd(n, bid), dmap.get(n, INF)))
+                        TABU[bid] = (pos, rnd + 3)
+                if choice is None and head_on and not yield_here and bid < blocker and STUCK_COUNT.get(bid, 0) < 4:
+                    pass  # the other bot gives way
+                elif choice is None:
+                    undecided = any(occupant.get(n) is not None and occupant[n] not in next_cell for n in better)
+                    if undecided and _ < 2:
+                        retry.append(bid)
+                        continue
+                if STUCK_COUNT.get(bid, 0) >= 6:
+                    # Long jam: random step to any free cell to break symmetric deadlocks.
+                    opts = [n for n in nbrs if free(bid, n)]
+                    wanted_cells.update(n for n in nbrs if n not in blocked)
+                    if opts:
+                        choice = opts[(rnd * 7 + bid * 13) % len(opts)]
+                yielding_other = head_on and not yield_here and bid < blocker and STUCK_COUNT.get(bid, 0) < 4
+                if choice is None and STUCK_COUNT.get(bid, 0) >= 2 and not yielding_other:
+                    side = [n for n in nbrs if free(bid, n) and dmap.get(n, INF) <= cur + 1]
+                    if side:
+                        choice = min(side, key=lambda n: (dmap.get(n, INF), crowd(n, bid), (rnd + bid + n[0]) % 3))
+            if choice is None:
+                next_cell[bid] = pos
+                reserved.add(pos)
             if it[0] == "go":
                 dmap, stop = it[1], (it[3] if len(it) > 3 else 0)
                 hold = len(it) > 3 or it[2] >= 4

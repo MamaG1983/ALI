@@ -1,5 +1,8 @@
 # Queue recovery and setup improvements — 2026-11-08
 
+Follow-up: [Nightmare review, 2026-11-11](NIGHTMARE_REVIEW.md). The original
+strategy remains unchanged; proposed refinements failed held-out validation.
+
 ## Changes
 
 - Allow a lower-priority bot to retreat when its head-on opponent is boxed in.

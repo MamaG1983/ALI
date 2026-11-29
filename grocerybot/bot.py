@@ -1,4 +1,4 @@
-"""MamaG Grocery Bot v4.1 candidate.
+"""MamaG Grocery Bot v4.2 candidate.
 Stdout is JSON; logs go to stderr.
 
 v4.0: multi-bot coordination rewrite.
@@ -32,7 +32,7 @@ LAST_ACT: dict[int, str] = {}
 STUCK_COUNT: dict[int, int] = {}
 PREV_TARGET: dict[int, tuple] = {}  # bot -> (truck_id, item_type) it was heading for last round
 PREV_COMMIT: dict[int, dict] = {}   # bot -> {item_type: truck_id} it was delivering to last round
-TABU: dict[int, tuple] = {}         # bot -> (cell, until_round): cell it gave way from
+RIGHT_OF_WAY: dict[int, int] = {}   # bot -> round it was given right of way after a long wait
 
 
 def log(*args) -> None:
@@ -85,19 +85,59 @@ def bfs_all(starts, blocked, width, height):
 class DistanceMap(dict):
     """Reverse distances plus the entry tolls needed to follow their routes."""
 
-    def __init__(self, extra):
+    def __init__(self, extra, oneway=None):
         super().__init__()
         self.extra = extra
+        self.oneway = oneway or {}
 
 
-def route_cost(dmap, cell):
-    """Cost of entering cell, then continuing to the goal."""
-    return dmap.get(cell, INF) + getattr(dmap, "extra", {}).get(cell, 0) + 1
+def wrong_way(oneway, src, dst):
+    """True if stepping src -> dst goes against a one-way aisle."""
+    dy = dst[1] - src[1]
+    return dy != 0 and (oneway.get(src, dy) != dy or oneway.get(dst, dy) != dy)
 
 
-def dijkstra(starts, blocked, width, height, extra):
-    """Distance map from a goal set where entering cell c costs 1 + extra.get(c, 0)."""
-    dist = DistanceMap(extra)
+def route_cost(dmap, cell, src=None):
+    """Cost of entering cell (from src, if given), then continuing to the goal."""
+    cost = dmap.get(cell, INF) + getattr(dmap, "extra", {}).get(cell, 0) + 1
+    if src is not None and wrong_way(getattr(dmap, "oneway", {}), src, cell):
+        cost += ONEWAY_COST
+    return cost
+
+
+def find_one_way_aisles(blocked, load_cells, width, height):
+    """Direction (dy) for every cell of a vertical aisle that is one cell wide.
+
+    Two bots cannot pass in such an aisle, so each gets a fixed direction: up
+    (towards the bays) when it ends at a loading cell, down otherwise.
+    """
+    load_columns = {x for x, _ in load_cells}
+    load_rows = [y for _, y in load_cells]
+    towards_bays = -1 if not load_rows or min(load_rows) < height / 2 else 1
+    oneway = {}
+    for x in range(width):
+        y = 0
+        while y < height:
+            if (x, y) in blocked or (x - 1, y) not in blocked or (x + 1, y) not in blocked:
+                y += 1
+                continue
+            start = y
+            while y < height and (x, y) not in blocked and (x - 1, y) in blocked and (x + 1, y) in blocked:
+                y += 1
+            if y - start >= 2:
+                dy = towards_bays if x in load_columns else -towards_bays
+                for yy in range(start, y):
+                    oneway[(x, yy)] = dy
+    return oneway
+
+
+def dijkstra(starts, blocked, width, height, extra, oneway=None):
+    """Distance map from a goal set where entering cell c costs 1 + extra.get(c, 0).
+
+    Steps against a one-way aisle cost ONEWAY_COST extra.
+    """
+    oneway = oneway or {}
+    dist = DistanceMap(extra, oneway)
     heap = []
     for s in starts:
         if s not in blocked:
@@ -115,6 +155,8 @@ def dijkstra(starts, blocked, width, height, extra):
             if nxt in blocked or not (0 <= nxt[0] < width and 0 <= nxt[1] < height):
                 continue
             nd = d + step
+            if oneway and wrong_way(oneway, nxt, cell):
+                nd += ONEWAY_COST
             if nd < dist.get(nxt, INF):
                 dist[nxt] = nd
                 heapq.heappush(heap, (nd, nxt))
@@ -130,7 +172,8 @@ def step_toward(bot_id, path):
 
 def get_static_data(state):
     w, h = state["grid"]["width"], state["grid"]["height"]
-    key = (w, h, frozenset(map(tuple, state["grid"]["walls"])),
+    use_oneway = ONEWAY_COST > 0 and len(state["bots"]) >= ONEWAY_MIN_BOTS
+    key = (w, h, use_oneway, frozenset(map(tuple, state["grid"]["walls"])),
            tuple((i["id"], i["type"], tuple(i["position"])) for i in state["items"]),
            tuple((t["id"], tuple(map(tuple, t["load_cells"]))) for t in state["trucks"]))
     if STATIC_CACHE.get("key") == key:
@@ -142,12 +185,13 @@ def get_static_data(state):
     any_truck_dist = bfs_all(all_load, blocked, w, h)[0] if all_load else {}
     # Lane discipline: walking through the bay area is expensive unless it is the
     # approach to your own bay, so bots use the corridor and drop straight down.
+    oneway = find_one_way_aisles(blocked, all_load, w, h) if use_oneway else {}
     bay_zone = {c for c, d in any_truck_dist.items() if d <= BAY_ZONE}
     truck_dist = {}
     for tid, cells in truck_cells.items():
         own = bfs_all(cells, blocked, w, h)[0]
         extra = {c: BAY_COST for c in bay_zone if own.get(c, INF) > 1}
-        truck_dist[tid] = dijkstra(cells, blocked, w, h, extra)
+        truck_dist[tid] = dijkstra(cells, blocked, w, h, extra, oneway)
     zone_extra = {c: BAY_COST for c in bay_zone}
     # spot -> {type: item_id} for every free cell next to a shelf item
     spot_items: dict = {}
@@ -159,15 +203,15 @@ def get_static_data(state):
                 continue
             spot_items.setdefault(n, {}).setdefault(item["type"], item["id"])
             type_spots.setdefault(item["type"], set()).add(n)
-    type_dist = {t: dijkstra(spots, blocked, w, h, zone_extra) for t, spots in type_spots.items()}
+    type_dist = {t: dijkstra(spots, blocked, w, h, zone_extra, oneway) for t, spots in type_spots.items()}
     # Idle bots park away from the bays so carriers can get through.
     park = {c for c, d in any_truck_dist.items() if d >= PARK_DIST} if any_truck_dist else set()
-    park_dist = dijkstra(park, blocked, w, h, zone_extra) if park else {}
+    park_dist = dijkstra(park, blocked, w, h, zone_extra, oneway) if park else {}
     STATIC_CACHE.clear()
     STATIC_CACHE.update({"key": key, "blocked": blocked, "truck_cells": truck_cells,
                          "truck_dist": truck_dist, "any_truck_dist": any_truck_dist,
                          "all_load": all_load, "spot_items": spot_items, "type_dist": type_dist,
-                         "park_dist": park_dist})
+                         "park_dist": park_dist, "oneway": oneway})
     return STATIC_CACHE
 
 
@@ -179,6 +223,12 @@ WAIT_DIST = 4         # bots holding items for a truck that is away wait this fa
 STICKY_BONUS = 6     # keep last round's first target unless something is clearly better
 COMING_PENALTY = 12   # pre-fetching for a truck that is not docked is worth less
 CARRY_PENALTY = 2     # per carried item that is already deliverable to a docked truck
+ONEWAY_COST = 3       # extra path cost per step against a one-way aisle (0 = off)
+ONEWAY_MIN_BOTS = 12  # one-way aisles only pay off in crowded stores
+RIGHT_OF_WAY_AFTER = 4  # blocked rounds before a bot gets right of way
+PLAN_WINDOW = 12      # rounds each bot plans ahead when resolving traffic
+PLAN_NODE_LIMIT = 1500  # search budget per bot per round
+PLAN_REPAIRS = 4      # extra planning passes when a bot is left without a legal plan
 
 
 def nearest_spot(start, dmap):
@@ -189,12 +239,92 @@ def nearest_spot(start, dmap):
         return None
     while d > 0:
         x, y = cur
-        n = min(((x + dx, y + dy) for dx, dy in MOVES), key=lambda c: route_cost(dmap, c))
+        n = min(((x + dx, y + dy) for dx, dy in MOVES), key=lambda c, cur=cur: route_cost(dmap, c, cur))
         nd = dmap.get(n, INF)
         if nd >= d:
             return None
         cur, d = n, nd
     return cur
+
+
+def plan_path(bid, start, dmap, stop, res, blocked, width, height, spawn, oneway):
+    """Time-expanded A* for one bot over the next PLAN_WINDOW rounds.
+
+    `res` maps (cell, t) to the bot that holds that cell at time t. Actions are
+    applied in bot-id order, so a bot may enter a cell another bot is leaving
+    only if that bot has a lower id. With dmap=None the bot just wants to stay
+    put and only moves to get out of other bots' reserved routes.
+    Returns the list of cells for t = 0, 1, ... or None if there is no legal plan.
+    """
+    extra = getattr(dmap, "extra", {}) if dmap is not None else {}
+
+    def legal(cell, t):
+        """May this bot be standing on `cell` at time t (t >= 1)?"""
+        if cell == spawn:
+            return True
+        holder = res.get((cell, t))
+        if holder is not None and holder != bid:
+            return False
+        # A lower-id bot that enters this cell next round moves before we leave.
+        nxt = res.get((cell, t + 1))
+        return nxt is None or nxt >= bid
+
+    def h(cell):
+        return dmap.get(cell, INF) if dmap is not None else 0
+
+    def done(cell):
+        return dmap is not None and dmap.get(cell, INF) <= stop
+
+    if dmap is not None and done(start) and legal(start, 1):
+        return [start]
+    counter = 0
+    heap = [(h(start), 0, 0, start, 0)]
+    best = {(start, 0): 0}
+    parent = {}
+    goal = None
+    expansions = 0
+    while heap:
+        f, _, g, cell, t = heapq.heappop(heap)
+        if g > best.get((cell, t), INF):
+            continue
+        if t == PLAN_WINDOW or (t > 0 and done(cell)):
+            goal = (cell, t)
+            break
+        expansions += 1
+        if expansions > PLAN_NODE_LIMIT:
+            break
+        x, y = cell
+        for nx, ny in ((x, y), (x, y - 1), (x, y + 1), (x - 1, y), (x + 1, y)):
+            n = (nx, ny)
+            if n in blocked or not (0 <= nx < width and 0 <= ny < height):
+                continue
+            if not legal(n, t + 1):
+                continue
+            if n == cell:
+                step = 1 if dmap is not None else 0
+            else:
+                if n != spawn:
+                    occ = res.get((n, t))
+                    if occ is not None and occ > bid:
+                        continue  # that bot has not moved out yet when we move
+                step = 1 + extra.get(n, 0)
+                if oneway and wrong_way(oneway, cell, n):
+                    step += ONEWAY_COST
+            ng = g + step
+            key = (n, t + 1)
+            if ng < best.get(key, INF):
+                best[key] = ng
+                parent[key] = (cell, t)
+                counter += 1
+                heapq.heappush(heap, (ng + h(n), counter, ng, n, t + 1))
+    if goal is None:
+        return None
+    path = [goal[0]]
+    node = goal
+    while node in parent:
+        node = parent[node]
+        path.append(node[0])
+    return path[::-1]
 
 
 def decide_actions(state):
@@ -206,6 +336,7 @@ def decide_actions(state):
     any_truck_dist = static["any_truck_dist"]
     all_load = static["all_load"]
     spot_items = static["spot_items"]
+    oneway = static["oneway"]
     type_dist = static["type_dist"]
     rnd = state.get("round", 0)
     rounds_left = state.get("max_rounds", INF) - rnd
@@ -215,19 +346,19 @@ def decide_actions(state):
         STUCK_COUNT.clear()
         PREV_TARGET.clear()
         PREV_COMMIT.clear()
-        TABU.clear()
+        RIGHT_OF_WAY.clear()
 
     bots = state["bots"]
     position = {b["id"]: tuple(b["position"]) for b in bots}
-    # STUCK_COUNT = consecutive rounds a bot wanted to move but did not get anywhere,
-    # either because its move failed or because it chose to wait when blocked.
+    # STUCK_COUNT = rounds a bot has wanted to move but could not (blocked wait or
+    # failed move) since it last picked up or loaded. Long waiters get right of way
+    # and keep it until they act, so priorities do not flip from round to round.
     for b in bots:
         bid = b["id"]
-        if LAST_ACT.get(bid, "").startswith("move_"):
-            if LAST_POS.get(bid) != position[bid]:
-                STUCK_COUNT[bid] = 0
-            else:
-                STUCK_COUNT[bid] = STUCK_COUNT.get(bid, 0) + 1
+        if LAST_ACT.get(bid, "").startswith("move_") and LAST_POS.get(bid) == position[bid]:
+            STUCK_COUNT[bid] = STUCK_COUNT.get(bid, 0) + 1
+        if STUCK_COUNT.get(bid, 0) >= RIGHT_OF_WAY_AFTER:
+            RIGHT_OF_WAY.setdefault(bid, rnd)
 
     trucks = [t for t in state["trucks"] if t.get("order") and not t["order"].get("complete", False)]
     docked = {t["id"]: t for t in trucks if t["state"] == "docked"}
@@ -368,71 +499,38 @@ def decide_actions(state):
             continue
         intent[bid] = ("idle",)
 
-    # 4. Resolve moves. Bots are applied in id order by the server, so a bot may
-    # step into a cell that a lower-id bot is leaving this same round.
-    occupant = {pos: bid for bid, pos in position.items()}
+    # 4. Resolve moves with windowed cooperative planning: bots plan in priority
+    # order through (cell, time), each avoiding the cells earlier planners reserved.
+    # A bot standing in the way of a reserved route has to plan its way out of it.
     spawn = (width - 2, height - 2)  # protocol: collision-exempt, may contain several bots
-    next_cell = {}
-    actions = {}
-    reserved = set()
-    wanted_cells = set()
-    for bid, it in intent.items():
+    def prio(bid):
+        it = intent[bid]
         if it[0] == "act":
-            STUCK_COUNT[bid] = 0
-            actions[bid] = it[1]
-            next_cell[bid] = position[bid]
-            reserved.add(position[bid])
+            return (-2, 0, bid)
+        if it[0] == "idle":
+            RIGHT_OF_WAY.pop(bid, None)
+            return (9, 0, bid)
+        if bid in RIGHT_OF_WAY:
+            return (-1, RIGHT_OF_WAY[bid], bid)
+        return (it[2], 0, bid)
 
-    def free(bid, n):
-        if n in blocked or not (0 <= n[0] < width and 0 <= n[1] < height):
-            return False
-        if n == spawn:
-            return True
-        if n in reserved:
-            return False
-        tabu = TABU.get(bid)
-        if tabu and tabu[0] == n and rnd <= tabu[1]:
-            return False
-        occ = occupant.get(n)
-        if occ is None or occ == bid:
-            return True
-        return occ < bid and occ in next_cell and next_cell[occ] != n
-
-    def crowd(n, bid):
-        """Other bots on or next to cell n: a cheap congestion estimate."""
-        x, y = n
-        c = 0
-        for cell in ((x, y), (x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
-            o = occupant.get(cell)
-            if o is not None and o != bid:
-                c += 2 if cell == n else 1
-        return c
-
-    movers = [bid for bid, it in intent.items() if it[0] == "go"]
-    # Bots standing on a bay they are not loading at move first, so they can get out.
-    movers.sort(key=lambda bid: (-1 if position[bid] in all_load else intent[bid][2],
-                                 intent[bid][1].get(position[bid], INF)))
-    # Where each mover would like to step, ignoring other bots (for head-on detection).
-    desire = {}
-    for bid in movers:
-        pos, dmap = position[bid], intent[bid][1]
-        cur = dmap.get(pos, INF)
-        opts = [n for n in neighbours(pos, width, height) if dmap.get(n, INF) < cur]
-        if opts:
-            desire[bid] = min(opts, key=lambda n: (dmap[n], crowd(n, bid)))
-    pending = movers
-    for _ in range(3):
-        retry = []
-        for bid in pending:
+    order = sorted(intent, key=prio)
+    best_try = None
+    for attempt in range(PLAN_REPAIRS + 1):
+        actions = {}
+        waits = set()   # bots that want to move but are told to wait this round
+        failed = set()
+        res = {}  # (cell, t) -> bot id
+        for bid, pos in position.items():
+            if pos != spawn:
+                res[(pos, 0)] = bid
+        for bid in order:
+            it = intent[bid]
             pos = position[bid]
-            dmap = intent[bid][1]
-            stop = intent[bid][3] if len(intent[bid]) > 3 else 0
-            cur = dmap.get(pos, INF)
-            if cur <= stop:
-                STUCK_COUNT[bid] = 0
-                next_cell[bid] = pos
-                reserved.add(pos)
-                actions[bid] = {"bot": bid, "action": "wait"}
+            if it[0] == "act":
+                actions[bid] = it[1]
+                if pos != spawn:
+                    res[(pos, 1)] = bid
                 continue
             nbrs = neighbours(pos, width, height)
             better = sorted((n for n in nbrs if dmap.get(n, INF) < cur),
@@ -479,36 +577,47 @@ def decide_actions(state):
             if choice is None:
                 next_cell[bid] = pos
                 reserved.add(pos)
-                actions[bid] = {"bot": bid, "action": "wait"}
-                STUCK_COUNT[bid] = STUCK_COUNT.get(bid, 0) + 1
+            if it[0] == "go":
+                dmap, stop = it[1], (it[3] if len(it) > 3 else 0)
+                hold = len(it) > 3 or it[2] >= 4
             else:
-                next_cell[bid] = choice
-                reserved.add(choice)
-                actions[bid] = step_toward(bid, [pos, choice])
-        pending = retry
-        if not pending:
+                dmap, stop, hold = None, 0, True
+            path = plan_path(bid, pos, dmap, stop, res, blocked, width, height, spawn, oneway)
+            if path is None:
+                failed.add(bid)
+                path = [pos]
+            # Reserve the route; once at the goal, keep the cell briefly (or for the
+            # whole window when the bot is going to stand there).
+            last_t = len(path) - 1
+            reached = dmap is None or dmap.get(path[-1], INF) <= stop
+            keep = PLAN_WINDOW if (hold or not reached) else min(PLAN_WINDOW, last_t + 2)
+            for t in range(1, keep + 1):
+                cell = path[min(t, last_t)]
+                if cell != spawn and (cell, t) not in res:
+                    res[(cell, t)] = bid
+            nxt = path[1] if len(path) > 1 else pos
+            if nxt == pos:
+                actions[bid] = {"bot": bid, "action": "wait"}
+                if dmap is not None and dmap.get(pos, INF) > stop:
+                    waits.add(bid)
+            else:
+                actions[bid] = step_toward(bid, [pos, nxt])
+        if best_try is None or len(failed) < best_try[0]:
+            best_try = (len(failed), actions, waits)
+        if not failed:
             break
-
-    # Idle bots: clear bays, the spawn and any cell another bot wants to pass through.
+        # A bot left without a legal plan was asked to give way faster than it
+        # can. Let it plan first next time, so the others work around it.
+        order = ([b for b in order if intent[b][0] == "act"]
+                 + [b for b in order if b in failed and intent[b][0] != "act"]
+                 + [b for b in order if b not in failed and intent[b][0] != "act"])
+    _, actions, waits = best_try
     for bid, it in intent.items():
-        if it[0] != "idle":
-            continue
-        pos = position[bid]
-        here_d = any_truck_dist.get(pos, INF)
-        must_move = pos in wanted_cells or here_d <= 1 or STUCK_COUNT.get(bid, 0) >= 3
-        choice = None
-        if must_move:
-            opts = [n for n in neighbours(pos, width, height) if free(bid, n) and n not in wanted_cells]
-            if opts:
-                choice = max(opts, key=lambda n: (any_truck_dist.get(n, -1), -((n[0] + rnd + bid) % 3)))
-        if choice is None:
-            next_cell[bid] = pos
-            reserved.add(pos)
-            actions[bid] = {"bot": bid, "action": "wait"}
-        else:
-            next_cell[bid] = choice
-            reserved.add(choice)
-            actions[bid] = step_toward(bid, [pos, choice])
+        if it[0] == "act":
+            STUCK_COUNT[bid] = 0
+            RIGHT_OF_WAY.pop(bid, None)
+        elif bid in waits:
+            STUCK_COUNT[bid] = STUCK_COUNT.get(bid, 0) + 1
 
     result = [actions.get(b["id"], {"bot": b["id"], "action": "wait"}) for b in bots]
     for b in bots:
@@ -551,7 +660,7 @@ def main() -> None:
             STATIC_CACHE.clear()
             PREV_TARGET.clear()
             PREV_COMMIT.clear()
-            TABU.clear()
+            RIGHT_OF_WAY.clear()
             LAST_POS.clear()
             LAST_ACT.clear()
             STUCK_COUNT.clear()

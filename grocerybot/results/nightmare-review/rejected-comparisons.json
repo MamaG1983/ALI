@@ -1,0 +1,2845 @@
+{
+  "note": "All candidates rejected. bot is the candidate for each labeled run, not the retained bot.py. The original PR strategy remains unchanged. Seeds 3000..3009 were inspected during development; only 4000..4009 were held out for the final parking candidate.",
+  "comparisons": [
+    {
+      "label": "wait-known",
+      "ruleset": "trucks-5249cb9ed78446a2",
+      "transport": "in-process GameSession; not CLI subprocess or ranked play",
+      "source_sha256": {
+        "bot_v41": "d974bdce3f612a766a52224ca86db8d92cbb716ad79a3a479e16ba3935a70680",
+        "bot_queue_v1": "6bb3db59cdc6466eb866943acf8ec9a5b22fdbc4de0362adeb0383f7b65b901d",
+        "bot": "6d924cd5549d0d5d9feae021b66de446d6ee9e890c4fb70fec065a8b708ee6ef"
+      },
+      "seed_pairs": [
+        [
+          991,
+          1991
+        ],
+        [
+          1001,
+          2001
+        ],
+        [
+          1002,
+          2002
+        ],
+        [
+          1003,
+          2003
+        ],
+        [
+          1004,
+          2004
+        ],
+        [
+          1005,
+          2005
+        ],
+        [
+          1006,
+          2006
+        ],
+        [
+          1007,
+          2007
+        ],
+        [
+          1008,
+          2008
+        ],
+        [
+          1009,
+          2009
+        ]
+      ],
+      "metrics": {
+        "bot_v41": {
+          "errors": 0,
+          "decision_ms_max": 78.98904000001039
+        },
+        "bot_queue_v1": {
+          "errors": 0,
+          "decision_ms_max": 110.51856000000271
+        },
+        "bot": {
+          "errors": 0,
+          "decision_ms_max": 85.1293549999923
+        }
+      },
+      "cases": [
+        {
+          "store": "easy",
+          "map_seed": 991,
+          "order_seed": 1991,
+          "scores": {
+            "bot_v41": 122,
+            "bot_queue_v1": 122,
+            "bot": 122
+          }
+        },
+        {
+          "store": "easy",
+          "map_seed": 1001,
+          "order_seed": 2001,
+          "scores": {
+            "bot_v41": 130,
+            "bot_queue_v1": 130,
+            "bot": 130
+          }
+        },
+        {
+          "store": "easy",
+          "map_seed": 1002,
+          "order_seed": 2002,
+          "scores": {
+            "bot_v41": 119,
+            "bot_queue_v1": 119,
+            "bot": 119
+          }
+        },
+        {
+          "store": "easy",
+          "map_seed": 1003,
+          "order_seed": 2003,
+          "scores": {
+            "bot_v41": 148,
+            "bot_queue_v1": 148,
+            "bot": 148
+          }
+        },
+        {
+          "store": "easy",
+          "map_seed": 1004,
+          "order_seed": 2004,
+          "scores": {
+            "bot_v41": 126,
+            "bot_queue_v1": 126,
+            "bot": 126
+          }
+        },
+        {
+          "store": "easy",
+          "map_seed": 1005,
+          "order_seed": 2005,
+          "scores": {
+            "bot_v41": 128,
+            "bot_queue_v1": 128,
+            "bot": 128
+          }
+        },
+        {
+          "store": "easy",
+          "map_seed": 1006,
+          "order_seed": 2006,
+          "scores": {
+            "bot_v41": 126,
+            "bot_queue_v1": 126,
+            "bot": 126
+          }
+        },
+        {
+          "store": "easy",
+          "map_seed": 1007,
+          "order_seed": 2007,
+          "scores": {
+            "bot_v41": 136,
+            "bot_queue_v1": 136,
+            "bot": 136
+          }
+        },
+        {
+          "store": "easy",
+          "map_seed": 1008,
+          "order_seed": 2008,
+          "scores": {
+            "bot_v41": 120,
+            "bot_queue_v1": 120,
+            "bot": 120
+          }
+        },
+        {
+          "store": "easy",
+          "map_seed": 1009,
+          "order_seed": 2009,
+          "scores": {
+            "bot_v41": 125,
+            "bot_queue_v1": 125,
+            "bot": 125
+          }
+        },
+        {
+          "store": "medium",
+          "map_seed": 991,
+          "order_seed": 1991,
+          "scores": {
+            "bot_v41": 172,
+            "bot_queue_v1": 172,
+            "bot": 172
+          }
+        },
+        {
+          "store": "medium",
+          "map_seed": 1001,
+          "order_seed": 2001,
+          "scores": {
+            "bot_v41": 36,
+            "bot_queue_v1": 44,
+            "bot": 36
+          }
+        },
+        {
+          "store": "medium",
+          "map_seed": 1002,
+          "order_seed": 2002,
+          "scores": {
+            "bot_v41": 181,
+            "bot_queue_v1": 113,
+            "bot": 181
+          }
+        },
+        {
+          "store": "medium",
+          "map_seed": 1003,
+          "order_seed": 2003,
+          "scores": {
+            "bot_v41": 172,
+            "bot_queue_v1": 172,
+            "bot": 172
+          }
+        },
+        {
+          "store": "medium",
+          "map_seed": 1004,
+          "order_seed": 2004,
+          "scores": {
+            "bot_v41": 147,
+            "bot_queue_v1": 114,
+            "bot": 147
+          }
+        },
+        {
+          "store": "medium",
+          "map_seed": 1005,
+          "order_seed": 2005,
+          "scores": {
+            "bot_v41": 94,
+            "bot_queue_v1": 94,
+            "bot": 94
+          }
+        },
+        {
+          "store": "medium",
+          "map_seed": 1006,
+          "order_seed": 2006,
+          "scores": {
+            "bot_v41": 165,
+            "bot_queue_v1": 165,
+            "bot": 165
+          }
+        },
+        {
+          "store": "medium",
+          "map_seed": 1007,
+          "order_seed": 2007,
+          "scores": {
+            "bot_v41": 27,
+            "bot_queue_v1": 171,
+            "bot": 153
+          }
+        },
+        {
+          "store": "medium",
+          "map_seed": 1008,
+          "order_seed": 2008,
+          "scores": {
+            "bot_v41": 168,
+            "bot_queue_v1": 168,
+            "bot": 168
+          }
+        },
+        {
+          "store": "medium",
+          "map_seed": 1009,
+          "order_seed": 2009,
+          "scores": {
+            "bot_v41": 163,
+            "bot_queue_v1": 163,
+            "bot": 163
+          }
+        },
+        {
+          "store": "hard",
+          "map_seed": 991,
+          "order_seed": 1991,
+          "scores": {
+            "bot_v41": 7,
+            "bot_queue_v1": 189,
+            "bot": 177
+          }
+        },
+        {
+          "store": "hard",
+          "map_seed": 1001,
+          "order_seed": 2001,
+          "scores": {
+            "bot_v41": 201,
+            "bot_queue_v1": 201,
+            "bot": 201
+          }
+        },
+        {
+          "store": "hard",
+          "map_seed": 1002,
+          "order_seed": 2002,
+          "scores": {
+            "bot_v41": 183,
+            "bot_queue_v1": 214,
+            "bot": 188
+          }
+        },
+        {
+          "store": "hard",
+          "map_seed": 1003,
+          "order_seed": 2003,
+          "scores": {
+            "bot_v41": 144,
+            "bot_queue_v1": 58,
+            "bot": 144
+          }
+        },
+        {
+          "store": "hard",
+          "map_seed": 1004,
+          "order_seed": 2004,
+          "scores": {
+            "bot_v41": 195,
+            "bot_queue_v1": 195,
+            "bot": 195
+          }
+        },
+        {
+          "store": "hard",
+          "map_seed": 1005,
+          "order_seed": 2005,
+          "scores": {
+            "bot_v41": 167,
+            "bot_queue_v1": 107,
+            "bot": 167
+          }
+        },
+        {
+          "store": "hard",
+          "map_seed": 1006,
+          "order_seed": 2006,
+          "scores": {
+            "bot_v41": 149,
+            "bot_queue_v1": 171,
+            "bot": 157
+          }
+        },
+        {
+          "store": "hard",
+          "map_seed": 1007,
+          "order_seed": 2007,
+          "scores": {
+            "bot_v41": 217,
+            "bot_queue_v1": 217,
+            "bot": 217
+          }
+        },
+        {
+          "store": "hard",
+          "map_seed": 1008,
+          "order_seed": 2008,
+          "scores": {
+            "bot_v41": 18,
+            "bot_queue_v1": 181,
+            "bot": 180
+          }
+        },
+        {
+          "store": "hard",
+          "map_seed": 1009,
+          "order_seed": 2009,
+          "scores": {
+            "bot_v41": 190,
+            "bot_queue_v1": 190,
+            "bot": 190
+          }
+        },
+        {
+          "store": "expert",
+          "map_seed": 991,
+          "order_seed": 1991,
+          "scores": {
+            "bot_v41": 188,
+            "bot_queue_v1": 188,
+            "bot": 188
+          }
+        },
+        {
+          "store": "expert",
+          "map_seed": 1001,
+          "order_seed": 2001,
+          "scores": {
+            "bot_v41": 195,
+            "bot_queue_v1": 205,
+            "bot": 189
+          }
+        },
+        {
+          "store": "expert",
+          "map_seed": 1002,
+          "order_seed": 2002,
+          "scores": {
+            "bot_v41": 177,
+            "bot_queue_v1": 177,
+            "bot": 177
+          }
+        },
+        {
+          "store": "expert",
+          "map_seed": 1003,
+          "order_seed": 2003,
+          "scores": {
+            "bot_v41": 168,
+            "bot_queue_v1": 167,
+            "bot": 158
+          }
+        },
+        {
+          "store": "expert",
+          "map_seed": 1004,
+          "order_seed": 2004,
+          "scores": {
+            "bot_v41": 158,
+            "bot_queue_v1": 188,
+            "bot": 164
+          }
+        },
+        {
+          "store": "expert",
+          "map_seed": 1005,
+          "order_seed": 2005,
+          "scores": {
+            "bot_v41": 188,
+            "bot_queue_v1": 188,
+            "bot": 188
+          }
+        },
+        {
+          "store": "expert",
+          "map_seed": 1006,
+          "order_seed": 2006,
+          "scores": {
+            "bot_v41": 164,
+            "bot_queue_v1": 164,
+            "bot": 164
+          }
+        },
+        {
+          "store": "expert",
+          "map_seed": 1007,
+          "order_seed": 2007,
+          "scores": {
+            "bot_v41": 161,
+            "bot_queue_v1": 161,
+            "bot": 161
+          }
+        },
+        {
+          "store": "expert",
+          "map_seed": 1008,
+          "order_seed": 2008,
+          "scores": {
+            "bot_v41": 171,
+            "bot_queue_v1": 160,
+            "bot": 183
+          }
+        },
+        {
+          "store": "expert",
+          "map_seed": 1009,
+          "order_seed": 2009,
+          "scores": {
+            "bot_v41": 149,
+            "bot_queue_v1": 162,
+            "bot": 127
+          }
+        },
+        {
+          "store": "nightmare",
+          "map_seed": 991,
+          "order_seed": 1991,
+          "scores": {
+            "bot_v41": 121,
+            "bot_queue_v1": 158,
+            "bot": 66
+          }
+        },
+        {
+          "store": "nightmare",
+          "map_seed": 1001,
+          "order_seed": 2001,
+          "scores": {
+            "bot_v41": 22,
+            "bot_queue_v1": 22,
+            "bot": 22
+          }
+        },
+        {
+          "store": "nightmare",
+          "map_seed": 1002,
+          "order_seed": 2002,
+          "scores": {
+            "bot_v41": 123,
+            "bot_queue_v1": 198,
+            "bot": 125
+          }
+        },
+        {
+          "store": "nightmare",
+          "map_seed": 1003,
+          "order_seed": 2003,
+          "scores": {
+            "bot_v41": 106,
+            "bot_queue_v1": 46,
+            "bot": 221
+          }
+        },
+        {
+          "store": "nightmare",
+          "map_seed": 1004,
+          "order_seed": 2004,
+          "scores": {
+            "bot_v41": 63,
+            "bot_queue_v1": 64,
+            "bot": 62
+          }
+        },
+        {
+          "store": "nightmare",
+          "map_seed": 1005,
+          "order_seed": 2005,
+          "scores": {
+            "bot_v41": 40,
+            "bot_queue_v1": 39,
+            "bot": 50
+          }
+        },
+        {
+          "store": "nightmare",
+          "map_seed": 1006,
+          "order_seed": 2006,
+          "scores": {
+            "bot_v41": 59,
+            "bot_queue_v1": 50,
+            "bot": 51
+          }
+        },
+        {
+          "store": "nightmare",
+          "map_seed": 1007,
+          "order_seed": 2007,
+          "scores": {
+            "bot_v41": 21,
+            "bot_queue_v1": 21,
+            "bot": 21
+          }
+        },
+        {
+          "store": "nightmare",
+          "map_seed": 1008,
+          "order_seed": 2008,
+          "scores": {
+            "bot_v41": 20,
+            "bot_queue_v1": 20,
+            "bot": 20
+          }
+        },
+        {
+          "store": "nightmare",
+          "map_seed": 1009,
+          "order_seed": 2009,
+          "scores": {
+            "bot_v41": 210,
+            "bot_queue_v1": 262,
+            "bot": 197
+          }
+        }
+      ]
+    },
+    {
+      "label": "wait-development-3000",
+      "ruleset": "trucks-5249cb9ed78446a2",
+      "transport": "in-process GameSession; not CLI subprocess or ranked play",
+      "source_sha256": {
+        "bot_v41": "d974bdce3f612a766a52224ca86db8d92cbb716ad79a3a479e16ba3935a70680",
+        "bot_queue_v1": "6bb3db59cdc6466eb866943acf8ec9a5b22fdbc4de0362adeb0383f7b65b901d",
+        "bot": "6d924cd5549d0d5d9feae021b66de446d6ee9e890c4fb70fec065a8b708ee6ef"
+      },
+      "seed_pairs": [
+        [
+          3000,
+          4000
+        ],
+        [
+          3001,
+          4001
+        ],
+        [
+          3002,
+          4002
+        ],
+        [
+          3003,
+          4003
+        ],
+        [
+          3004,
+          4004
+        ],
+        [
+          3005,
+          4005
+        ],
+        [
+          3006,
+          4006
+        ],
+        [
+          3007,
+          4007
+        ],
+        [
+          3008,
+          4008
+        ],
+        [
+          3009,
+          4009
+        ]
+      ],
+      "metrics": {
+        "bot_v41": {
+          "errors": 0,
+          "decision_ms_max": 78.44507799995881
+        },
+        "bot_queue_v1": {
+          "errors": 0,
+          "decision_ms_max": 119.9521540000319
+        },
+        "bot": {
+          "errors": 0,
+          "decision_ms_max": 67.75770300004069
+        }
+      },
+      "cases": [
+        {
+          "store": "easy",
+          "map_seed": 3000,
+          "order_seed": 4000,
+          "scores": {
+            "bot_v41": 128,
+            "bot_queue_v1": 128,
+            "bot": 128
+          }
+        },
+        {
+          "store": "easy",
+          "map_seed": 3001,
+          "order_seed": 4001,
+          "scores": {
+            "bot_v41": 127,
+            "bot_queue_v1": 127,
+            "bot": 127
+          }
+        },
+        {
+          "store": "easy",
+          "map_seed": 3002,
+          "order_seed": 4002,
+          "scores": {
+            "bot_v41": 137,
+            "bot_queue_v1": 137,
+            "bot": 137
+          }
+        },
+        {
+          "store": "easy",
+          "map_seed": 3003,
+          "order_seed": 4003,
+          "scores": {
+            "bot_v41": 115,
+            "bot_queue_v1": 115,
+            "bot": 115
+          }
+        },
+        {
+          "store": "easy",
+          "map_seed": 3004,
+          "order_seed": 4004,
+          "scores": {
+            "bot_v41": 121,
+            "bot_queue_v1": 121,
+            "bot": 121
+          }
+        },
+        {
+          "store": "easy",
+          "map_seed": 3005,
+          "order_seed": 4005,
+          "scores": {
+            "bot_v41": 121,
+            "bot_queue_v1": 121,
+            "bot": 121
+          }
+        },
+        {
+          "store": "easy",
+          "map_seed": 3006,
+          "order_seed": 4006,
+          "scores": {
+            "bot_v41": 114,
+            "bot_queue_v1": 114,
+            "bot": 114
+          }
+        },
+        {
+          "store": "easy",
+          "map_seed": 3007,
+          "order_seed": 4007,
+          "scores": {
+            "bot_v41": 113,
+            "bot_queue_v1": 113,
+            "bot": 113
+          }
+        },
+        {
+          "store": "easy",
+          "map_seed": 3008,
+          "order_seed": 4008,
+          "scores": {
+            "bot_v41": 130,
+            "bot_queue_v1": 130,
+            "bot": 130
+          }
+        },
+        {
+          "store": "easy",
+          "map_seed": 3009,
+          "order_seed": 4009,
+          "scores": {
+            "bot_v41": 112,
+            "bot_queue_v1": 112,
+            "bot": 112
+          }
+        },
+        {
+          "store": "medium",
+          "map_seed": 3000,
+          "order_seed": 4000,
+          "scores": {
+            "bot_v41": 178,
+            "bot_queue_v1": 178,
+            "bot": 178
+          }
+        },
+        {
+          "store": "medium",
+          "map_seed": 3001,
+          "order_seed": 4001,
+          "scores": {
+            "bot_v41": 153,
+            "bot_queue_v1": 32,
+            "bot": 153
+          }
+        },
+        {
+          "store": "medium",
+          "map_seed": 3002,
+          "order_seed": 4002,
+          "scores": {
+            "bot_v41": 180,
+            "bot_queue_v1": 180,
+            "bot": 180
+          }
+        },
+        {
+          "store": "medium",
+          "map_seed": 3003,
+          "order_seed": 4003,
+          "scores": {
+            "bot_v41": 161,
+            "bot_queue_v1": 161,
+            "bot": 161
+          }
+        },
+        {
+          "store": "medium",
+          "map_seed": 3004,
+          "order_seed": 4004,
+          "scores": {
+            "bot_v41": 75,
+            "bot_queue_v1": 162,
+            "bot": 162
+          }
+        },
+        {
+          "store": "medium",
+          "map_seed": 3005,
+          "order_seed": 4005,
+          "scores": {
+            "bot_v41": 64,
+            "bot_queue_v1": 64,
+            "bot": 64
+          }
+        },
+        {
+          "store": "medium",
+          "map_seed": 3006,
+          "order_seed": 4006,
+          "scores": {
+            "bot_v41": 174,
+            "bot_queue_v1": 174,
+            "bot": 174
+          }
+        },
+        {
+          "store": "medium",
+          "map_seed": 3007,
+          "order_seed": 4007,
+          "scores": {
+            "bot_v41": 48,
+            "bot_queue_v1": 101,
+            "bot": 69
+          }
+        },
+        {
+          "store": "medium",
+          "map_seed": 3008,
+          "order_seed": 4008,
+          "scores": {
+            "bot_v41": 52,
+            "bot_queue_v1": 165,
+            "bot": 149
+          }
+        },
+        {
+          "store": "medium",
+          "map_seed": 3009,
+          "order_seed": 4009,
+          "scores": {
+            "bot_v41": 195,
+            "bot_queue_v1": 195,
+            "bot": 195
+          }
+        },
+        {
+          "store": "hard",
+          "map_seed": 3000,
+          "order_seed": 4000,
+          "scores": {
+            "bot_v41": 191,
+            "bot_queue_v1": 183,
+            "bot": 191
+          }
+        },
+        {
+          "store": "hard",
+          "map_seed": 3001,
+          "order_seed": 4001,
+          "scores": {
+            "bot_v41": 165,
+            "bot_queue_v1": 165,
+            "bot": 166
+          }
+        },
+        {
+          "store": "hard",
+          "map_seed": 3002,
+          "order_seed": 4002,
+          "scores": {
+            "bot_v41": 92,
+            "bot_queue_v1": 174,
+            "bot": 162
+          }
+        },
+        {
+          "store": "hard",
+          "map_seed": 3003,
+          "order_seed": 4003,
+          "scores": {
+            "bot_v41": 185,
+            "bot_queue_v1": 94,
+            "bot": 185
+          }
+        },
+        {
+          "store": "hard",
+          "map_seed": 3004,
+          "order_seed": 4004,
+          "scores": {
+            "bot_v41": 150,
+            "bot_queue_v1": 150,
+            "bot": 150
+          }
+        },
+        {
+          "store": "hard",
+          "map_seed": 3005,
+          "order_seed": 4005,
+          "scores": {
+            "bot_v41": 169,
+            "bot_queue_v1": 169,
+            "bot": 169
+          }
+        },
+        {
+          "store": "hard",
+          "map_seed": 3006,
+          "order_seed": 4006,
+          "scores": {
+            "bot_v41": 165,
+            "bot_queue_v1": 165,
+            "bot": 165
+          }
+        },
+        {
+          "store": "hard",
+          "map_seed": 3007,
+          "order_seed": 4007,
+          "scores": {
+            "bot_v41": 157,
+            "bot_queue_v1": 180,
+            "bot": 140
+          }
+        },
+        {
+          "store": "hard",
+          "map_seed": 3008,
+          "order_seed": 4008,
+          "scores": {
+            "bot_v41": 180,
+            "bot_queue_v1": 80,
+            "bot": 159
+          }
+        },
+        {
+          "store": "hard",
+          "map_seed": 3009,
+          "order_seed": 4009,
+          "scores": {
+            "bot_v41": 182,
+            "bot_queue_v1": 199,
+            "bot": 182
+          }
+        },
+        {
+          "store": "expert",
+          "map_seed": 3000,
+          "order_seed": 4000,
+          "scores": {
+            "bot_v41": 154,
+            "bot_queue_v1": 166,
+            "bot": 160
+          }
+        },
+        {
+          "store": "expert",
+          "map_seed": 3001,
+          "order_seed": 4001,
+          "scores": {
+            "bot_v41": 160,
+            "bot_queue_v1": 160,
+            "bot": 160
+          }
+        },
+        {
+          "store": "expert",
+          "map_seed": 3002,
+          "order_seed": 4002,
+          "scores": {
+            "bot_v41": 176,
+            "bot_queue_v1": 166,
+            "bot": 169
+          }
+        },
+        {
+          "store": "expert",
+          "map_seed": 3003,
+          "order_seed": 4003,
+          "scores": {
+            "bot_v41": 203,
+            "bot_queue_v1": 203,
+            "bot": 203
+          }
+        },
+        {
+          "store": "expert",
+          "map_seed": 3004,
+          "order_seed": 4004,
+          "scores": {
+            "bot_v41": 154,
+            "bot_queue_v1": 184,
+            "bot": 176
+          }
+        },
+        {
+          "store": "expert",
+          "map_seed": 3005,
+          "order_seed": 4005,
+          "scores": {
+            "bot_v41": 176,
+            "bot_queue_v1": 182,
+            "bot": 176
+          }
+        },
+        {
+          "store": "expert",
+          "map_seed": 3006,
+          "order_seed": 4006,
+          "scores": {
+            "bot_v41": 178,
+            "bot_queue_v1": 185,
+            "bot": 184
+          }
+        },
+        {
+          "store": "expert",
+          "map_seed": 3007,
+          "order_seed": 4007,
+          "scores": {
+            "bot_v41": 159,
+            "bot_queue_v1": 181,
+            "bot": 159
+          }
+        },
+        {
+          "store": "expert",
+          "map_seed": 3008,
+          "order_seed": 4008,
+          "scores": {
+            "bot_v41": 165,
+            "bot_queue_v1": 187,
+            "bot": 171
+          }
+        },
+        {
+          "store": "expert",
+          "map_seed": 3009,
+          "order_seed": 4009,
+          "scores": {
+            "bot_v41": 133,
+            "bot_queue_v1": 133,
+            "bot": 133
+          }
+        },
+        {
+          "store": "nightmare",
+          "map_seed": 3000,
+          "order_seed": 4000,
+          "scores": {
+            "bot_v41": 19,
+            "bot_queue_v1": 19,
+            "bot": 19
+          }
+        },
+        {
+          "store": "nightmare",
+          "map_seed": 3001,
+          "order_seed": 4001,
+          "scores": {
+            "bot_v41": 66,
+            "bot_queue_v1": 38,
+            "bot": 86
+          }
+        },
+        {
+          "store": "nightmare",
+          "map_seed": 3002,
+          "order_seed": 4002,
+          "scores": {
+            "bot_v41": 45,
+            "bot_queue_v1": 45,
+            "bot": 45
+          }
+        },
+        {
+          "store": "nightmare",
+          "map_seed": 3003,
+          "order_seed": 4003,
+          "scores": {
+            "bot_v41": 39,
+            "bot_queue_v1": 44,
+            "bot": 44
+          }
+        },
+        {
+          "store": "nightmare",
+          "map_seed": 3004,
+          "order_seed": 4004,
+          "scores": {
+            "bot_v41": 54,
+            "bot_queue_v1": 70,
+            "bot": 44
+          }
+        },
+        {
+          "store": "nightmare",
+          "map_seed": 3005,
+          "order_seed": 4005,
+          "scores": {
+            "bot_v41": 22,
+            "bot_queue_v1": 22,
+            "bot": 22
+          }
+        },
+        {
+          "store": "nightmare",
+          "map_seed": 3006,
+          "order_seed": 4006,
+          "scores": {
+            "bot_v41": 89,
+            "bot_queue_v1": 21,
+            "bot": 21
+          }
+        },
+        {
+          "store": "nightmare",
+          "map_seed": 3007,
+          "order_seed": 4007,
+          "scores": {
+            "bot_v41": 152,
+            "bot_queue_v1": 146,
+            "bot": 87
+          }
+        },
+        {
+          "store": "nightmare",
+          "map_seed": 3008,
+          "order_seed": 4008,
+          "scores": {
+            "bot_v41": 54,
+            "bot_queue_v1": 52,
+            "bot": 81
+          }
+        },
+        {
+          "store": "nightmare",
+          "map_seed": 3009,
+          "order_seed": 4009,
+          "scores": {
+            "bot_v41": 19,
+            "bot_queue_v1": 19,
+            "bot": 19
+          }
+        }
+      ]
+    },
+    {
+      "label": "parking-known",
+      "ruleset": "trucks-5249cb9ed78446a2",
+      "transport": "in-process GameSession; not CLI subprocess or ranked play",
+      "source_sha256": {
+        "bot_v41": "d974bdce3f612a766a52224ca86db8d92cbb716ad79a3a479e16ba3935a70680",
+        "bot_queue_v1": "6bb3db59cdc6466eb866943acf8ec9a5b22fdbc4de0362adeb0383f7b65b901d",
+        "bot": "1c96cc7b4ae4b33437cce71d0c595dd7c8071d6277b68aad4962b6a6200c0963"
+      },
+      "seed_pairs": [
+        [
+          991,
+          1991
+        ],
+        [
+          1001,
+          2001
+        ],
+        [
+          1002,
+          2002
+        ],
+        [
+          1003,
+          2003
+        ],
+        [
+          1004,
+          2004
+        ],
+        [
+          1005,
+          2005
+        ],
+        [
+          1006,
+          2006
+        ],
+        [
+          1007,
+          2007
+        ],
+        [
+          1008,
+          2008
+        ],
+        [
+          1009,
+          2009
+        ]
+      ],
+      "metrics": {
+        "bot_v41": {
+          "errors": 0,
+          "decision_ms_max": 194.6873230000392
+        },
+        "bot_queue_v1": {
+          "errors": 0,
+          "decision_ms_max": 188.19211999999652
+        },
+        "bot": {
+          "errors": 0,
+          "decision_ms_max": 147.84408799999937
+        }
+      },
+      "cases": [
+        {
+          "store": "easy",
+          "map_seed": 991,
+          "order_seed": 1991,
+          "scores": {
+            "bot_v41": 122,
+            "bot_queue_v1": 122,
+            "bot": 122
+          }
+        },
+        {
+          "store": "easy",
+          "map_seed": 1001,
+          "order_seed": 2001,
+          "scores": {
+            "bot_v41": 130,
+            "bot_queue_v1": 130,
+            "bot": 130
+          }
+        },
+        {
+          "store": "easy",
+          "map_seed": 1002,
+          "order_seed": 2002,
+          "scores": {
+            "bot_v41": 119,
+            "bot_queue_v1": 119,
+            "bot": 119
+          }
+        },
+        {
+          "store": "easy",
+          "map_seed": 1003,
+          "order_seed": 2003,
+          "scores": {
+            "bot_v41": 148,
+            "bot_queue_v1": 148,
+            "bot": 148
+          }
+        },
+        {
+          "store": "easy",
+          "map_seed": 1004,
+          "order_seed": 2004,
+          "scores": {
+            "bot_v41": 126,
+            "bot_queue_v1": 126,
+            "bot": 126
+          }
+        },
+        {
+          "store": "easy",
+          "map_seed": 1005,
+          "order_seed": 2005,
+          "scores": {
+            "bot_v41": 128,
+            "bot_queue_v1": 128,
+            "bot": 128
+          }
+        },
+        {
+          "store": "easy",
+          "map_seed": 1006,
+          "order_seed": 2006,
+          "scores": {
+            "bot_v41": 126,
+            "bot_queue_v1": 126,
+            "bot": 126
+          }
+        },
+        {
+          "store": "easy",
+          "map_seed": 1007,
+          "order_seed": 2007,
+          "scores": {
+            "bot_v41": 136,
+            "bot_queue_v1": 136,
+            "bot": 136
+          }
+        },
+        {
+          "store": "easy",
+          "map_seed": 1008,
+          "order_seed": 2008,
+          "scores": {
+            "bot_v41": 120,
+            "bot_queue_v1": 120,
+            "bot": 120
+          }
+        },
+        {
+          "store": "easy",
+          "map_seed": 1009,
+          "order_seed": 2009,
+          "scores": {
+            "bot_v41": 125,
+            "bot_queue_v1": 125,
+            "bot": 125
+          }
+        },
+        {
+          "store": "medium",
+          "map_seed": 991,
+          "order_seed": 1991,
+          "scores": {
+            "bot_v41": 172,
+            "bot_queue_v1": 172,
+            "bot": 172
+          }
+        },
+        {
+          "store": "medium",
+          "map_seed": 1001,
+          "order_seed": 2001,
+          "scores": {
+            "bot_v41": 36,
+            "bot_queue_v1": 44,
+            "bot": 44
+          }
+        },
+        {
+          "store": "medium",
+          "map_seed": 1002,
+          "order_seed": 2002,
+          "scores": {
+            "bot_v41": 181,
+            "bot_queue_v1": 113,
+            "bot": 181
+          }
+        },
+        {
+          "store": "medium",
+          "map_seed": 1003,
+          "order_seed": 2003,
+          "scores": {
+            "bot_v41": 172,
+            "bot_queue_v1": 172,
+            "bot": 172
+          }
+        },
+        {
+          "store": "medium",
+          "map_seed": 1004,
+          "order_seed": 2004,
+          "scores": {
+            "bot_v41": 147,
+            "bot_queue_v1": 114,
+            "bot": 147
+          }
+        },
+        {
+          "store": "medium",
+          "map_seed": 1005,
+          "order_seed": 2005,
+          "scores": {
+            "bot_v41": 94,
+            "bot_queue_v1": 94,
+            "bot": 94
+          }
+        },
+        {
+          "store": "medium",
+          "map_seed": 1006,
+          "order_seed": 2006,
+          "scores": {
+            "bot_v41": 165,
+            "bot_queue_v1": 165,
+            "bot": 165
+          }
+        },
+        {
+          "store": "medium",
+          "map_seed": 1007,
+          "order_seed": 2007,
+          "scores": {
+            "bot_v41": 27,
+            "bot_queue_v1": 171,
+            "bot": 42
+          }
+        },
+        {
+          "store": "medium",
+          "map_seed": 1008,
+          "order_seed": 2008,
+          "scores": {
+            "bot_v41": 168,
+            "bot_queue_v1": 168,
+            "bot": 168
+          }
+        },
+        {
+          "store": "medium",
+          "map_seed": 1009,
+          "order_seed": 2009,
+          "scores": {
+            "bot_v41": 163,
+            "bot_queue_v1": 163,
+            "bot": 163
+          }
+        },
+        {
+          "store": "hard",
+          "map_seed": 991,
+          "order_seed": 1991,
+          "scores": {
+            "bot_v41": 7,
+            "bot_queue_v1": 189,
+            "bot": 189
+          }
+        },
+        {
+          "store": "hard",
+          "map_seed": 1001,
+          "order_seed": 2001,
+          "scores": {
+            "bot_v41": 201,
+            "bot_queue_v1": 201,
+            "bot": 201
+          }
+        },
+        {
+          "store": "hard",
+          "map_seed": 1002,
+          "order_seed": 2002,
+          "scores": {
+            "bot_v41": 183,
+            "bot_queue_v1": 214,
+            "bot": 183
+          }
+        },
+        {
+          "store": "hard",
+          "map_seed": 1003,
+          "order_seed": 2003,
+          "scores": {
+            "bot_v41": 144,
+            "bot_queue_v1": 58,
+            "bot": 144
+          }
+        },
+        {
+          "store": "hard",
+          "map_seed": 1004,
+          "order_seed": 2004,
+          "scores": {
+            "bot_v41": 195,
+            "bot_queue_v1": 195,
+            "bot": 195
+          }
+        },
+        {
+          "store": "hard",
+          "map_seed": 1005,
+          "order_seed": 2005,
+          "scores": {
+            "bot_v41": 167,
+            "bot_queue_v1": 107,
+            "bot": 167
+          }
+        },
+        {
+          "store": "hard",
+          "map_seed": 1006,
+          "order_seed": 2006,
+          "scores": {
+            "bot_v41": 149,
+            "bot_queue_v1": 171,
+            "bot": 149
+          }
+        },
+        {
+          "store": "hard",
+          "map_seed": 1007,
+          "order_seed": 2007,
+          "scores": {
+            "bot_v41": 217,
+            "bot_queue_v1": 217,
+            "bot": 217
+          }
+        },
+        {
+          "store": "hard",
+          "map_seed": 1008,
+          "order_seed": 2008,
+          "scores": {
+            "bot_v41": 18,
+            "bot_queue_v1": 181,
+            "bot": 25
+          }
+        },
+        {
+          "store": "hard",
+          "map_seed": 1009,
+          "order_seed": 2009,
+          "scores": {
+            "bot_v41": 190,
+            "bot_queue_v1": 190,
+            "bot": 190
+          }
+        },
+        {
+          "store": "expert",
+          "map_seed": 991,
+          "order_seed": 1991,
+          "scores": {
+            "bot_v41": 188,
+            "bot_queue_v1": 188,
+            "bot": 188
+          }
+        },
+        {
+          "store": "expert",
+          "map_seed": 1001,
+          "order_seed": 2001,
+          "scores": {
+            "bot_v41": 195,
+            "bot_queue_v1": 205,
+            "bot": 194
+          }
+        },
+        {
+          "store": "expert",
+          "map_seed": 1002,
+          "order_seed": 2002,
+          "scores": {
+            "bot_v41": 177,
+            "bot_queue_v1": 177,
+            "bot": 177
+          }
+        },
+        {
+          "store": "expert",
+          "map_seed": 1003,
+          "order_seed": 2003,
+          "scores": {
+            "bot_v41": 168,
+            "bot_queue_v1": 167,
+            "bot": 168
+          }
+        },
+        {
+          "store": "expert",
+          "map_seed": 1004,
+          "order_seed": 2004,
+          "scores": {
+            "bot_v41": 158,
+            "bot_queue_v1": 188,
+            "bot": 188
+          }
+        },
+        {
+          "store": "expert",
+          "map_seed": 1005,
+          "order_seed": 2005,
+          "scores": {
+            "bot_v41": 188,
+            "bot_queue_v1": 188,
+            "bot": 188
+          }
+        },
+        {
+          "store": "expert",
+          "map_seed": 1006,
+          "order_seed": 2006,
+          "scores": {
+            "bot_v41": 164,
+            "bot_queue_v1": 164,
+            "bot": 164
+          }
+        },
+        {
+          "store": "expert",
+          "map_seed": 1007,
+          "order_seed": 2007,
+          "scores": {
+            "bot_v41": 161,
+            "bot_queue_v1": 161,
+            "bot": 161
+          }
+        },
+        {
+          "store": "expert",
+          "map_seed": 1008,
+          "order_seed": 2008,
+          "scores": {
+            "bot_v41": 171,
+            "bot_queue_v1": 160,
+            "bot": 160
+          }
+        },
+        {
+          "store": "expert",
+          "map_seed": 1009,
+          "order_seed": 2009,
+          "scores": {
+            "bot_v41": 149,
+            "bot_queue_v1": 162,
+            "bot": 192
+          }
+        },
+        {
+          "store": "nightmare",
+          "map_seed": 991,
+          "order_seed": 1991,
+          "scores": {
+            "bot_v41": 121,
+            "bot_queue_v1": 158,
+            "bot": 243
+          }
+        },
+        {
+          "store": "nightmare",
+          "map_seed": 1001,
+          "order_seed": 2001,
+          "scores": {
+            "bot_v41": 22,
+            "bot_queue_v1": 22,
+            "bot": 22
+          }
+        },
+        {
+          "store": "nightmare",
+          "map_seed": 1002,
+          "order_seed": 2002,
+          "scores": {
+            "bot_v41": 123,
+            "bot_queue_v1": 198,
+            "bot": 131
+          }
+        },
+        {
+          "store": "nightmare",
+          "map_seed": 1003,
+          "order_seed": 2003,
+          "scores": {
+            "bot_v41": 106,
+            "bot_queue_v1": 46,
+            "bot": 107
+          }
+        },
+        {
+          "store": "nightmare",
+          "map_seed": 1004,
+          "order_seed": 2004,
+          "scores": {
+            "bot_v41": 63,
+            "bot_queue_v1": 64,
+            "bot": 63
+          }
+        },
+        {
+          "store": "nightmare",
+          "map_seed": 1005,
+          "order_seed": 2005,
+          "scores": {
+            "bot_v41": 40,
+            "bot_queue_v1": 39,
+            "bot": 39
+          }
+        },
+        {
+          "store": "nightmare",
+          "map_seed": 1006,
+          "order_seed": 2006,
+          "scores": {
+            "bot_v41": 59,
+            "bot_queue_v1": 50,
+            "bot": 50
+          }
+        },
+        {
+          "store": "nightmare",
+          "map_seed": 1007,
+          "order_seed": 2007,
+          "scores": {
+            "bot_v41": 21,
+            "bot_queue_v1": 21,
+            "bot": 21
+          }
+        },
+        {
+          "store": "nightmare",
+          "map_seed": 1008,
+          "order_seed": 2008,
+          "scores": {
+            "bot_v41": 20,
+            "bot_queue_v1": 20,
+            "bot": 20
+          }
+        },
+        {
+          "store": "nightmare",
+          "map_seed": 1009,
+          "order_seed": 2009,
+          "scores": {
+            "bot_v41": 210,
+            "bot_queue_v1": 262,
+            "bot": 254
+          }
+        }
+      ]
+    },
+    {
+      "label": "parking-development-3000",
+      "ruleset": "trucks-5249cb9ed78446a2",
+      "transport": "in-process GameSession; not CLI subprocess or ranked play",
+      "source_sha256": {
+        "bot_v41": "d974bdce3f612a766a52224ca86db8d92cbb716ad79a3a479e16ba3935a70680",
+        "bot_queue_v1": "6bb3db59cdc6466eb866943acf8ec9a5b22fdbc4de0362adeb0383f7b65b901d",
+        "bot": "1c96cc7b4ae4b33437cce71d0c595dd7c8071d6277b68aad4962b6a6200c0963"
+      },
+      "seed_pairs": [
+        [
+          3000,
+          4000
+        ],
+        [
+          3001,
+          4001
+        ],
+        [
+          3002,
+          4002
+        ],
+        [
+          3003,
+          4003
+        ],
+        [
+          3004,
+          4004
+        ],
+        [
+          3005,
+          4005
+        ],
+        [
+          3006,
+          4006
+        ],
+        [
+          3007,
+          4007
+        ],
+        [
+          3008,
+          4008
+        ],
+        [
+          3009,
+          4009
+        ]
+      ],
+      "metrics": {
+        "bot_v41": {
+          "errors": 0,
+          "decision_ms_max": 189.72254199991312
+        },
+        "bot_queue_v1": {
+          "errors": 0,
+          "decision_ms_max": 109.20778800004882
+        },
+        "bot": {
+          "errors": 0,
+          "decision_ms_max": 123.89100300003975
+        }
+      },
+      "cases": [
+        {
+          "store": "easy",
+          "map_seed": 3000,
+          "order_seed": 4000,
+          "scores": {
+            "bot_v41": 128,
+            "bot_queue_v1": 128,
+            "bot": 128
+          }
+        },
+        {
+          "store": "easy",
+          "map_seed": 3001,
+          "order_seed": 4001,
+          "scores": {
+            "bot_v41": 127,
+            "bot_queue_v1": 127,
+            "bot": 127
+          }
+        },
+        {
+          "store": "easy",
+          "map_seed": 3002,
+          "order_seed": 4002,
+          "scores": {
+            "bot_v41": 137,
+            "bot_queue_v1": 137,
+            "bot": 137
+          }
+        },
+        {
+          "store": "easy",
+          "map_seed": 3003,
+          "order_seed": 4003,
+          "scores": {
+            "bot_v41": 115,
+            "bot_queue_v1": 115,
+            "bot": 115
+          }
+        },
+        {
+          "store": "easy",
+          "map_seed": 3004,
+          "order_seed": 4004,
+          "scores": {
+            "bot_v41": 121,
+            "bot_queue_v1": 121,
+            "bot": 121
+          }
+        },
+        {
+          "store": "easy",
+          "map_seed": 3005,
+          "order_seed": 4005,
+          "scores": {
+            "bot_v41": 121,
+            "bot_queue_v1": 121,
+            "bot": 121
+          }
+        },
+        {
+          "store": "easy",
+          "map_seed": 3006,
+          "order_seed": 4006,
+          "scores": {
+            "bot_v41": 114,
+            "bot_queue_v1": 114,
+            "bot": 114
+          }
+        },
+        {
+          "store": "easy",
+          "map_seed": 3007,
+          "order_seed": 4007,
+          "scores": {
+            "bot_v41": 113,
+            "bot_queue_v1": 113,
+            "bot": 113
+          }
+        },
+        {
+          "store": "easy",
+          "map_seed": 3008,
+          "order_seed": 4008,
+          "scores": {
+            "bot_v41": 130,
+            "bot_queue_v1": 130,
+            "bot": 130
+          }
+        },
+        {
+          "store": "easy",
+          "map_seed": 3009,
+          "order_seed": 4009,
+          "scores": {
+            "bot_v41": 112,
+            "bot_queue_v1": 112,
+            "bot": 112
+          }
+        },
+        {
+          "store": "medium",
+          "map_seed": 3000,
+          "order_seed": 4000,
+          "scores": {
+            "bot_v41": 178,
+            "bot_queue_v1": 178,
+            "bot": 178
+          }
+        },
+        {
+          "store": "medium",
+          "map_seed": 3001,
+          "order_seed": 4001,
+          "scores": {
+            "bot_v41": 153,
+            "bot_queue_v1": 32,
+            "bot": 153
+          }
+        },
+        {
+          "store": "medium",
+          "map_seed": 3002,
+          "order_seed": 4002,
+          "scores": {
+            "bot_v41": 180,
+            "bot_queue_v1": 180,
+            "bot": 180
+          }
+        },
+        {
+          "store": "medium",
+          "map_seed": 3003,
+          "order_seed": 4003,
+          "scores": {
+            "bot_v41": 161,
+            "bot_queue_v1": 161,
+            "bot": 161
+          }
+        },
+        {
+          "store": "medium",
+          "map_seed": 3004,
+          "order_seed": 4004,
+          "scores": {
+            "bot_v41": 75,
+            "bot_queue_v1": 162,
+            "bot": 75
+          }
+        },
+        {
+          "store": "medium",
+          "map_seed": 3005,
+          "order_seed": 4005,
+          "scores": {
+            "bot_v41": 64,
+            "bot_queue_v1": 64,
+            "bot": 64
+          }
+        },
+        {
+          "store": "medium",
+          "map_seed": 3006,
+          "order_seed": 4006,
+          "scores": {
+            "bot_v41": 174,
+            "bot_queue_v1": 174,
+            "bot": 174
+          }
+        },
+        {
+          "store": "medium",
+          "map_seed": 3007,
+          "order_seed": 4007,
+          "scores": {
+            "bot_v41": 48,
+            "bot_queue_v1": 101,
+            "bot": 48
+          }
+        },
+        {
+          "store": "medium",
+          "map_seed": 3008,
+          "order_seed": 4008,
+          "scores": {
+            "bot_v41": 52,
+            "bot_queue_v1": 165,
+            "bot": 66
+          }
+        },
+        {
+          "store": "medium",
+          "map_seed": 3009,
+          "order_seed": 4009,
+          "scores": {
+            "bot_v41": 195,
+            "bot_queue_v1": 195,
+            "bot": 195
+          }
+        },
+        {
+          "store": "hard",
+          "map_seed": 3000,
+          "order_seed": 4000,
+          "scores": {
+            "bot_v41": 191,
+            "bot_queue_v1": 183,
+            "bot": 191
+          }
+        },
+        {
+          "store": "hard",
+          "map_seed": 3001,
+          "order_seed": 4001,
+          "scores": {
+            "bot_v41": 165,
+            "bot_queue_v1": 165,
+            "bot": 165
+          }
+        },
+        {
+          "store": "hard",
+          "map_seed": 3002,
+          "order_seed": 4002,
+          "scores": {
+            "bot_v41": 92,
+            "bot_queue_v1": 174,
+            "bot": 106
+          }
+        },
+        {
+          "store": "hard",
+          "map_seed": 3003,
+          "order_seed": 4003,
+          "scores": {
+            "bot_v41": 185,
+            "bot_queue_v1": 94,
+            "bot": 185
+          }
+        },
+        {
+          "store": "hard",
+          "map_seed": 3004,
+          "order_seed": 4004,
+          "scores": {
+            "bot_v41": 150,
+            "bot_queue_v1": 150,
+            "bot": 150
+          }
+        },
+        {
+          "store": "hard",
+          "map_seed": 3005,
+          "order_seed": 4005,
+          "scores": {
+            "bot_v41": 169,
+            "bot_queue_v1": 169,
+            "bot": 169
+          }
+        },
+        {
+          "store": "hard",
+          "map_seed": 3006,
+          "order_seed": 4006,
+          "scores": {
+            "bot_v41": 165,
+            "bot_queue_v1": 165,
+            "bot": 165
+          }
+        },
+        {
+          "store": "hard",
+          "map_seed": 3007,
+          "order_seed": 4007,
+          "scores": {
+            "bot_v41": 157,
+            "bot_queue_v1": 180,
+            "bot": 180
+          }
+        },
+        {
+          "store": "hard",
+          "map_seed": 3008,
+          "order_seed": 4008,
+          "scores": {
+            "bot_v41": 180,
+            "bot_queue_v1": 80,
+            "bot": 180
+          }
+        },
+        {
+          "store": "hard",
+          "map_seed": 3009,
+          "order_seed": 4009,
+          "scores": {
+            "bot_v41": 182,
+            "bot_queue_v1": 199,
+            "bot": 197
+          }
+        },
+        {
+          "store": "expert",
+          "map_seed": 3000,
+          "order_seed": 4000,
+          "scores": {
+            "bot_v41": 154,
+            "bot_queue_v1": 166,
+            "bot": 166
+          }
+        },
+        {
+          "store": "expert",
+          "map_seed": 3001,
+          "order_seed": 4001,
+          "scores": {
+            "bot_v41": 160,
+            "bot_queue_v1": 160,
+            "bot": 160
+          }
+        },
+        {
+          "store": "expert",
+          "map_seed": 3002,
+          "order_seed": 4002,
+          "scores": {
+            "bot_v41": 176,
+            "bot_queue_v1": 166,
+            "bot": 176
+          }
+        },
+        {
+          "store": "expert",
+          "map_seed": 3003,
+          "order_seed": 4003,
+          "scores": {
+            "bot_v41": 203,
+            "bot_queue_v1": 203,
+            "bot": 203
+          }
+        },
+        {
+          "store": "expert",
+          "map_seed": 3004,
+          "order_seed": 4004,
+          "scores": {
+            "bot_v41": 154,
+            "bot_queue_v1": 184,
+            "bot": 170
+          }
+        },
+        {
+          "store": "expert",
+          "map_seed": 3005,
+          "order_seed": 4005,
+          "scores": {
+            "bot_v41": 176,
+            "bot_queue_v1": 182,
+            "bot": 182
+          }
+        },
+        {
+          "store": "expert",
+          "map_seed": 3006,
+          "order_seed": 4006,
+          "scores": {
+            "bot_v41": 178,
+            "bot_queue_v1": 185,
+            "bot": 178
+          }
+        },
+        {
+          "store": "expert",
+          "map_seed": 3007,
+          "order_seed": 4007,
+          "scores": {
+            "bot_v41": 159,
+            "bot_queue_v1": 181,
+            "bot": 159
+          }
+        },
+        {
+          "store": "expert",
+          "map_seed": 3008,
+          "order_seed": 4008,
+          "scores": {
+            "bot_v41": 165,
+            "bot_queue_v1": 187,
+            "bot": 187
+          }
+        },
+        {
+          "store": "expert",
+          "map_seed": 3009,
+          "order_seed": 4009,
+          "scores": {
+            "bot_v41": 133,
+            "bot_queue_v1": 133,
+            "bot": 133
+          }
+        },
+        {
+          "store": "nightmare",
+          "map_seed": 3000,
+          "order_seed": 4000,
+          "scores": {
+            "bot_v41": 19,
+            "bot_queue_v1": 19,
+            "bot": 19
+          }
+        },
+        {
+          "store": "nightmare",
+          "map_seed": 3001,
+          "order_seed": 4001,
+          "scores": {
+            "bot_v41": 66,
+            "bot_queue_v1": 38,
+            "bot": 100
+          }
+        },
+        {
+          "store": "nightmare",
+          "map_seed": 3002,
+          "order_seed": 4002,
+          "scores": {
+            "bot_v41": 45,
+            "bot_queue_v1": 45,
+            "bot": 45
+          }
+        },
+        {
+          "store": "nightmare",
+          "map_seed": 3003,
+          "order_seed": 4003,
+          "scores": {
+            "bot_v41": 39,
+            "bot_queue_v1": 44,
+            "bot": 39
+          }
+        },
+        {
+          "store": "nightmare",
+          "map_seed": 3004,
+          "order_seed": 4004,
+          "scores": {
+            "bot_v41": 54,
+            "bot_queue_v1": 70,
+            "bot": 145
+          }
+        },
+        {
+          "store": "nightmare",
+          "map_seed": 3005,
+          "order_seed": 4005,
+          "scores": {
+            "bot_v41": 22,
+            "bot_queue_v1": 22,
+            "bot": 22
+          }
+        },
+        {
+          "store": "nightmare",
+          "map_seed": 3006,
+          "order_seed": 4006,
+          "scores": {
+            "bot_v41": 89,
+            "bot_queue_v1": 21,
+            "bot": 60
+          }
+        },
+        {
+          "store": "nightmare",
+          "map_seed": 3007,
+          "order_seed": 4007,
+          "scores": {
+            "bot_v41": 152,
+            "bot_queue_v1": 146,
+            "bot": 47
+          }
+        },
+        {
+          "store": "nightmare",
+          "map_seed": 3008,
+          "order_seed": 4008,
+          "scores": {
+            "bot_v41": 54,
+            "bot_queue_v1": 52,
+            "bot": 52
+          }
+        },
+        {
+          "store": "nightmare",
+          "map_seed": 3009,
+          "order_seed": 4009,
+          "scores": {
+            "bot_v41": 19,
+            "bot_queue_v1": 19,
+            "bot": 19
+          }
+        }
+      ]
+    },
+    {
+      "label": "parking-validation-4000",
+      "ruleset": "trucks-5249cb9ed78446a2",
+      "transport": "in-process GameSession; not CLI subprocess or ranked play",
+      "source_sha256": {
+        "bot_v41": "d974bdce3f612a766a52224ca86db8d92cbb716ad79a3a479e16ba3935a70680",
+        "bot_queue_v1": "6bb3db59cdc6466eb866943acf8ec9a5b22fdbc4de0362adeb0383f7b65b901d",
+        "bot": "1c96cc7b4ae4b33437cce71d0c595dd7c8071d6277b68aad4962b6a6200c0963"
+      },
+      "seed_pairs": [
+        [
+          4000,
+          5000
+        ],
+        [
+          4001,
+          5001
+        ],
+        [
+          4002,
+          5002
+        ],
+        [
+          4003,
+          5003
+        ],
+        [
+          4004,
+          5004
+        ],
+        [
+          4005,
+          5005
+        ],
+        [
+          4006,
+          5006
+        ],
+        [
+          4007,
+          5007
+        ],
+        [
+          4008,
+          5008
+        ],
+        [
+          4009,
+          5009
+        ]
+      ],
+      "metrics": {
+        "bot_v41": {
+          "errors": 0,
+          "decision_ms_max": 60.46807900008844
+        },
+        "bot_queue_v1": {
+          "errors": 0,
+          "decision_ms_max": 43.409866999923
+        },
+        "bot": {
+          "errors": 0,
+          "decision_ms_max": 74.29841699990902
+        }
+      },
+      "cases": [
+        {
+          "store": "easy",
+          "map_seed": 4000,
+          "order_seed": 5000,
+          "scores": {
+            "bot_v41": 120,
+            "bot_queue_v1": 120,
+            "bot": 120
+          }
+        },
+        {
+          "store": "easy",
+          "map_seed": 4001,
+          "order_seed": 5001,
+          "scores": {
+            "bot_v41": 129,
+            "bot_queue_v1": 129,
+            "bot": 129
+          }
+        },
+        {
+          "store": "easy",
+          "map_seed": 4002,
+          "order_seed": 5002,
+          "scores": {
+            "bot_v41": 131,
+            "bot_queue_v1": 131,
+            "bot": 131
+          }
+        },
+        {
+          "store": "easy",
+          "map_seed": 4003,
+          "order_seed": 5003,
+          "scores": {
+            "bot_v41": 128,
+            "bot_queue_v1": 128,
+            "bot": 128
+          }
+        },
+        {
+          "store": "easy",
+          "map_seed": 4004,
+          "order_seed": 5004,
+          "scores": {
+            "bot_v41": 119,
+            "bot_queue_v1": 119,
+            "bot": 119
+          }
+        },
+        {
+          "store": "easy",
+          "map_seed": 4005,
+          "order_seed": 5005,
+          "scores": {
+            "bot_v41": 106,
+            "bot_queue_v1": 106,
+            "bot": 106
+          }
+        },
+        {
+          "store": "easy",
+          "map_seed": 4006,
+          "order_seed": 5006,
+          "scores": {
+            "bot_v41": 127,
+            "bot_queue_v1": 127,
+            "bot": 127
+          }
+        },
+        {
+          "store": "easy",
+          "map_seed": 4007,
+          "order_seed": 5007,
+          "scores": {
+            "bot_v41": 133,
+            "bot_queue_v1": 133,
+            "bot": 133
+          }
+        },
+        {
+          "store": "easy",
+          "map_seed": 4008,
+          "order_seed": 5008,
+          "scores": {
+            "bot_v41": 125,
+            "bot_queue_v1": 125,
+            "bot": 125
+          }
+        },
+        {
+          "store": "easy",
+          "map_seed": 4009,
+          "order_seed": 5009,
+          "scores": {
+            "bot_v41": 120,
+            "bot_queue_v1": 120,
+            "bot": 120
+          }
+        },
+        {
+          "store": "medium",
+          "map_seed": 4000,
+          "order_seed": 5000,
+          "scores": {
+            "bot_v41": 162,
+            "bot_queue_v1": 162,
+            "bot": 162
+          }
+        },
+        {
+          "store": "medium",
+          "map_seed": 4001,
+          "order_seed": 5001,
+          "scores": {
+            "bot_v41": 149,
+            "bot_queue_v1": 149,
+            "bot": 149
+          }
+        },
+        {
+          "store": "medium",
+          "map_seed": 4002,
+          "order_seed": 5002,
+          "scores": {
+            "bot_v41": 163,
+            "bot_queue_v1": 163,
+            "bot": 163
+          }
+        },
+        {
+          "store": "medium",
+          "map_seed": 4003,
+          "order_seed": 5003,
+          "scores": {
+            "bot_v41": 15,
+            "bot_queue_v1": 160,
+            "bot": 15
+          }
+        },
+        {
+          "store": "medium",
+          "map_seed": 4004,
+          "order_seed": 5004,
+          "scores": {
+            "bot_v41": 83,
+            "bot_queue_v1": 83,
+            "bot": 83
+          }
+        },
+        {
+          "store": "medium",
+          "map_seed": 4005,
+          "order_seed": 5005,
+          "scores": {
+            "bot_v41": 145,
+            "bot_queue_v1": 145,
+            "bot": 145
+          }
+        },
+        {
+          "store": "medium",
+          "map_seed": 4006,
+          "order_seed": 5006,
+          "scores": {
+            "bot_v41": 164,
+            "bot_queue_v1": 164,
+            "bot": 164
+          }
+        },
+        {
+          "store": "medium",
+          "map_seed": 4007,
+          "order_seed": 5007,
+          "scores": {
+            "bot_v41": 18,
+            "bot_queue_v1": 18,
+            "bot": 18
+          }
+        },
+        {
+          "store": "medium",
+          "map_seed": 4008,
+          "order_seed": 5008,
+          "scores": {
+            "bot_v41": 132,
+            "bot_queue_v1": 78,
+            "bot": 132
+          }
+        },
+        {
+          "store": "medium",
+          "map_seed": 4009,
+          "order_seed": 5009,
+          "scores": {
+            "bot_v41": 161,
+            "bot_queue_v1": 150,
+            "bot": 161
+          }
+        },
+        {
+          "store": "hard",
+          "map_seed": 4000,
+          "order_seed": 5000,
+          "scores": {
+            "bot_v41": 157,
+            "bot_queue_v1": 157,
+            "bot": 157
+          }
+        },
+        {
+          "store": "hard",
+          "map_seed": 4001,
+          "order_seed": 5001,
+          "scores": {
+            "bot_v41": 172,
+            "bot_queue_v1": 172,
+            "bot": 172
+          }
+        },
+        {
+          "store": "hard",
+          "map_seed": 4002,
+          "order_seed": 5002,
+          "scores": {
+            "bot_v41": 144,
+            "bot_queue_v1": 144,
+            "bot": 144
+          }
+        },
+        {
+          "store": "hard",
+          "map_seed": 4003,
+          "order_seed": 5003,
+          "scores": {
+            "bot_v41": 176,
+            "bot_queue_v1": 176,
+            "bot": 176
+          }
+        },
+        {
+          "store": "hard",
+          "map_seed": 4004,
+          "order_seed": 5004,
+          "scores": {
+            "bot_v41": 155,
+            "bot_queue_v1": 155,
+            "bot": 155
+          }
+        },
+        {
+          "store": "hard",
+          "map_seed": 4005,
+          "order_seed": 5005,
+          "scores": {
+            "bot_v41": 41,
+            "bot_queue_v1": 41,
+            "bot": 41
+          }
+        },
+        {
+          "store": "hard",
+          "map_seed": 4006,
+          "order_seed": 5006,
+          "scores": {
+            "bot_v41": 183,
+            "bot_queue_v1": 183,
+            "bot": 183
+          }
+        },
+        {
+          "store": "hard",
+          "map_seed": 4007,
+          "order_seed": 5007,
+          "scores": {
+            "bot_v41": 174,
+            "bot_queue_v1": 174,
+            "bot": 174
+          }
+        },
+        {
+          "store": "hard",
+          "map_seed": 4008,
+          "order_seed": 5008,
+          "scores": {
+            "bot_v41": 43,
+            "bot_queue_v1": 43,
+            "bot": 43
+          }
+        },
+        {
+          "store": "hard",
+          "map_seed": 4009,
+          "order_seed": 5009,
+          "scores": {
+            "bot_v41": 167,
+            "bot_queue_v1": 167,
+            "bot": 167
+          }
+        },
+        {
+          "store": "expert",
+          "map_seed": 4000,
+          "order_seed": 5000,
+          "scores": {
+            "bot_v41": 16,
+            "bot_queue_v1": 16,
+            "bot": 16
+          }
+        },
+        {
+          "store": "expert",
+          "map_seed": 4001,
+          "order_seed": 5001,
+          "scores": {
+            "bot_v41": 170,
+            "bot_queue_v1": 170,
+            "bot": 170
+          }
+        },
+        {
+          "store": "expert",
+          "map_seed": 4002,
+          "order_seed": 5002,
+          "scores": {
+            "bot_v41": 189,
+            "bot_queue_v1": 189,
+            "bot": 189
+          }
+        },
+        {
+          "store": "expert",
+          "map_seed": 4003,
+          "order_seed": 5003,
+          "scores": {
+            "bot_v41": 160,
+            "bot_queue_v1": 164,
+            "bot": 160
+          }
+        },
+        {
+          "store": "expert",
+          "map_seed": 4004,
+          "order_seed": 5004,
+          "scores": {
+            "bot_v41": 21,
+            "bot_queue_v1": 21,
+            "bot": 21
+          }
+        },
+        {
+          "store": "expert",
+          "map_seed": 4005,
+          "order_seed": 5005,
+          "scores": {
+            "bot_v41": 144,
+            "bot_queue_v1": 144,
+            "bot": 144
+          }
+        },
+        {
+          "store": "expert",
+          "map_seed": 4006,
+          "order_seed": 5006,
+          "scores": {
+            "bot_v41": 195,
+            "bot_queue_v1": 195,
+            "bot": 195
+          }
+        },
+        {
+          "store": "expert",
+          "map_seed": 4007,
+          "order_seed": 5007,
+          "scores": {
+            "bot_v41": 186,
+            "bot_queue_v1": 186,
+            "bot": 186
+          }
+        },
+        {
+          "store": "expert",
+          "map_seed": 4008,
+          "order_seed": 5008,
+          "scores": {
+            "bot_v41": 144,
+            "bot_queue_v1": 144,
+            "bot": 144
+          }
+        },
+        {
+          "store": "expert",
+          "map_seed": 4009,
+          "order_seed": 5009,
+          "scores": {
+            "bot_v41": 183,
+            "bot_queue_v1": 183,
+            "bot": 183
+          }
+        },
+        {
+          "store": "nightmare",
+          "map_seed": 4000,
+          "order_seed": 5000,
+          "scores": {
+            "bot_v41": 34,
+            "bot_queue_v1": 43,
+            "bot": 43
+          }
+        },
+        {
+          "store": "nightmare",
+          "map_seed": 4001,
+          "order_seed": 5001,
+          "scores": {
+            "bot_v41": 49,
+            "bot_queue_v1": 51,
+            "bot": 51
+          }
+        },
+        {
+          "store": "nightmare",
+          "map_seed": 4002,
+          "order_seed": 5002,
+          "scores": {
+            "bot_v41": 27,
+            "bot_queue_v1": 49,
+            "bot": 49
+          }
+        },
+        {
+          "store": "nightmare",
+          "map_seed": 4003,
+          "order_seed": 5003,
+          "scores": {
+            "bot_v41": 68,
+            "bot_queue_v1": 132,
+            "bot": 132
+          }
+        },
+        {
+          "store": "nightmare",
+          "map_seed": 4004,
+          "order_seed": 5004,
+          "scores": {
+            "bot_v41": 96,
+            "bot_queue_v1": 25,
+            "bot": 25
+          }
+        },
+        {
+          "store": "nightmare",
+          "map_seed": 4005,
+          "order_seed": 5005,
+          "scores": {
+            "bot_v41": 19,
+            "bot_queue_v1": 19,
+            "bot": 19
+          }
+        },
+        {
+          "store": "nightmare",
+          "map_seed": 4006,
+          "order_seed": 5006,
+          "scores": {
+            "bot_v41": 46,
+            "bot_queue_v1": 143,
+            "bot": 58
+          }
+        },
+        {
+          "store": "nightmare",
+          "map_seed": 4007,
+          "order_seed": 5007,
+          "scores": {
+            "bot_v41": 42,
+            "bot_queue_v1": 85,
+            "bot": 85
+          }
+        },
+        {
+          "store": "nightmare",
+          "map_seed": 4008,
+          "order_seed": 5008,
+          "scores": {
+            "bot_v41": 22,
+            "bot_queue_v1": 22,
+            "bot": 22
+          }
+        },
+        {
+          "store": "nightmare",
+          "map_seed": 4009,
+          "order_seed": 5009,
+          "scores": {
+            "bot_v41": 24,
+            "bot_queue_v1": 21,
+            "bot": 24
+          }
+        }
+      ]
+    }
+  ]
+}

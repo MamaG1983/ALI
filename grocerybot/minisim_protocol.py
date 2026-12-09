@@ -68,13 +68,15 @@ def run(botmod, store, seed, none_rub=False):
     score = 0
     just_closed = set()
     for k in ("STATIC_CACHE", "LAST_POS", "LAST_ACT", "STUCK_COUNT",
+              "PREV_TARGET", "PREV_COMMIT", "TABU",
               "PREV2_POS", "BOUNCE_COUNT", "FORCE_DELIVERY"):
         getattr(botmod, k, {}).clear()
     botmod.STATS.update({"errors": 0, "not_ok": 0, "slowest": 0.0})
     slow = 0.0
     for rnd in range(rounds):
         just_closed.clear()
-        state = {"type": "game_state", "round": rnd, "grid": {"width": w, "height": h, "walls": [list(c) for c in walls]},
+        state = {"type": "game_state", "round": rnd, "max_rounds": rounds,
+                 "grid": {"width": w, "height": h, "walls": [list(c) for c in walls]},
                  "items": items, "trucks": trucks, "bots": bots, "score": score}
         import copy
         t0 = time.monotonic()
@@ -141,3 +143,4 @@ if __name__ == "__main__":
     res = [run(mod, store, s, none_rub) for s in range(seeds)]
     print(f"{sys.argv[1]} {store}: scores={[r[0] for r in res]} mean={sum(r[0] for r in res)/len(res):.1f} "
           f"slowest={max(r[1] for r in res):.3f}s errors={res[-1][2]}")
+

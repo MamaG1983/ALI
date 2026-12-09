@@ -1,0 +1,450 @@
+{
+  "source_commit": "44f7724da6b128bcf8dfc2f882b32e66109fbb9d",
+  "source_sha256": "6bb3db59cdc6466eb866943acf8ec9a5b22fdbc4de0362adeb0383f7b65b901d",
+  "note": "Checks are from an instrumented in-process run of the original PR bot. A check can repeat in one round due to retries; it does not itself prove a retreat occurred. Scores matched the original uninstrumented reports.",
+  "cases": [
+    {
+      "map_seed": 101,
+      "order_seed": 1101,
+      "module": "bot_v41",
+      "score": 80,
+      "last_score": 305,
+      "lower_id_retreat_checks": []
+    },
+    {
+      "map_seed": 101,
+      "order_seed": 1101,
+      "module": "queue",
+      "score": 68,
+      "last_score": 258,
+      "lower_id_retreat_checks": [
+        {
+          "round": 171,
+          "bot": 1,
+          "opponent": 6,
+          "bot_position": [
+            18,
+            7
+          ],
+          "opponent_position": [
+            18,
+            8
+          ],
+          "bot_priority": 3,
+          "opponent_priority": 0
+        }
+      ]
+    },
+    {
+      "map_seed": 1003,
+      "order_seed": 2003,
+      "module": "bot_v41",
+      "score": 106,
+      "last_score": 316,
+      "lower_id_retreat_checks": []
+    },
+    {
+      "map_seed": 1003,
+      "order_seed": 2003,
+      "module": "queue",
+      "score": 46,
+      "last_score": 164,
+      "lower_id_retreat_checks": [
+        {
+          "round": 133,
+          "bot": 3,
+          "opponent": 4,
+          "bot_position": [
+            18,
+            5
+          ],
+          "opponent_position": [
+            18,
+            6
+          ],
+          "bot_priority": 2,
+          "opponent_priority": 0
+        },
+        {
+          "round": 134,
+          "bot": 11,
+          "opponent": 19,
+          "bot_position": [
+            9,
+            5
+          ],
+          "opponent_position": [
+            9,
+            6
+          ],
+          "bot_priority": 2,
+          "opponent_priority": 0
+        },
+        {
+          "round": 142,
+          "bot": 11,
+          "opponent": 19,
+          "bot_position": [
+            9,
+            5
+          ],
+          "opponent_position": [
+            9,
+            6
+          ],
+          "bot_priority": 2,
+          "opponent_priority": 0
+        },
+        {
+          "round": 147,
+          "bot": 11,
+          "opponent": 19,
+          "bot_position": [
+            9,
+            5
+          ],
+          "opponent_position": [
+            9,
+            6
+          ],
+          "bot_priority": 2,
+          "opponent_priority": 0
+        },
+        {
+          "round": 154,
+          "bot": 11,
+          "opponent": 19,
+          "bot_position": [
+            9,
+            4
+          ],
+          "opponent_position": [
+            9,
+            5
+          ],
+          "bot_priority": 1,
+          "opponent_priority": 0
+        },
+        {
+          "round": 161,
+          "bot": 11,
+          "opponent": 19,
+          "bot_position": [
+            9,
+            3
+          ],
+          "opponent_position": [
+            9,
+            4
+          ],
+          "bot_priority": 1,
+          "opponent_priority": 0
+        },
+        {
+          "round": 167,
+          "bot": 11,
+          "opponent": 19,
+          "bot_position": [
+            9,
+            3
+          ],
+          "opponent_position": [
+            9,
+            4
+          ],
+          "bot_priority": 1,
+          "opponent_priority": 0
+        },
+        {
+          "round": 173,
+          "bot": 11,
+          "opponent": 19,
+          "bot_position": [
+            9,
+            3
+          ],
+          "opponent_position": [
+            9,
+            4
+          ],
+          "bot_priority": 1,
+          "opponent_priority": 0
+        }
+      ]
+    },
+    {
+      "map_seed": 1005,
+      "order_seed": 2005,
+      "module": "bot_v41",
+      "score": 40,
+      "last_score": 107,
+      "lower_id_retreat_checks": []
+    },
+    {
+      "map_seed": 1005,
+      "order_seed": 2005,
+      "module": "queue",
+      "score": 39,
+      "last_score": 107,
+      "lower_id_retreat_checks": [
+        {
+          "round": 57,
+          "bot": 10,
+          "opponent": 16,
+          "bot_position": [
+            8,
+            1
+          ],
+          "opponent_position": [
+            9,
+            1
+          ],
+          "bot_priority": 4,
+          "opponent_priority": 0
+        },
+        {
+          "round": 57,
+          "bot": 10,
+          "opponent": 16,
+          "bot_position": [
+            8,
+            1
+          ],
+          "opponent_position": [
+            9,
+            1
+          ],
+          "bot_priority": 4,
+          "opponent_priority": 0
+        },
+        {
+          "round": 57,
+          "bot": 10,
+          "opponent": 16,
+          "bot_position": [
+            8,
+            1
+          ],
+          "opponent_position": [
+            9,
+            1
+          ],
+          "bot_priority": 4,
+          "opponent_priority": 0
+        },
+        {
+          "round": 58,
+          "bot": 10,
+          "opponent": 16,
+          "bot_position": [
+            8,
+            1
+          ],
+          "opponent_position": [
+            9,
+            1
+          ],
+          "bot_priority": 4,
+          "opponent_priority": 0
+        },
+        {
+          "round": 58,
+          "bot": 10,
+          "opponent": 16,
+          "bot_position": [
+            8,
+            1
+          ],
+          "opponent_position": [
+            9,
+            1
+          ],
+          "bot_priority": 4,
+          "opponent_priority": 0
+        },
+        {
+          "round": 58,
+          "bot": 10,
+          "opponent": 16,
+          "bot_position": [
+            8,
+            1
+          ],
+          "opponent_position": [
+            9,
+            1
+          ],
+          "bot_priority": 4,
+          "opponent_priority": 0
+        },
+        {
+          "round": 59,
+          "bot": 10,
+          "opponent": 16,
+          "bot_position": [
+            8,
+            1
+          ],
+          "opponent_position": [
+            9,
+            1
+          ],
+          "bot_priority": 4,
+          "opponent_priority": 0
+        },
+        {
+          "round": 59,
+          "bot": 10,
+          "opponent": 16,
+          "bot_position": [
+            8,
+            1
+          ],
+          "opponent_position": [
+            9,
+            1
+          ],
+          "bot_priority": 4,
+          "opponent_priority": 0
+        }
+      ]
+    },
+    {
+      "map_seed": 1006,
+      "order_seed": 2006,
+      "module": "bot_v41",
+      "score": 59,
+      "last_score": 267,
+      "lower_id_retreat_checks": []
+    },
+    {
+      "map_seed": 1006,
+      "order_seed": 2006,
+      "module": "queue",
+      "score": 50,
+      "last_score": 197,
+      "lower_id_retreat_checks": [
+        {
+          "round": 69,
+          "bot": 10,
+          "opponent": 13,
+          "bot_position": [
+            9,
+            4
+          ],
+          "opponent_position": [
+            9,
+            5
+          ],
+          "bot_priority": 4,
+          "opponent_priority": 0
+        },
+        {
+          "round": 71,
+          "bot": 10,
+          "opponent": 13,
+          "bot_position": [
+            9,
+            3
+          ],
+          "opponent_position": [
+            9,
+            4
+          ],
+          "bot_priority": 4,
+          "opponent_priority": 0
+        },
+        {
+          "round": 73,
+          "bot": 10,
+          "opponent": 13,
+          "bot_position": [
+            9,
+            2
+          ],
+          "opponent_position": [
+            9,
+            3
+          ],
+          "bot_priority": 4,
+          "opponent_priority": 0
+        },
+        {
+          "round": 75,
+          "bot": 10,
+          "opponent": 13,
+          "bot_position": [
+            9,
+            1
+          ],
+          "opponent_position": [
+            9,
+            2
+          ],
+          "bot_priority": 4,
+          "opponent_priority": 0
+        },
+        {
+          "round": 80,
+          "bot": 0,
+          "opponent": 3,
+          "bot_position": [
+            9,
+            1
+          ],
+          "opponent_position": [
+            9,
+            2
+          ],
+          "bot_priority": 4,
+          "opponent_priority": 0
+        },
+        {
+          "round": 80,
+          "bot": 0,
+          "opponent": 3,
+          "bot_position": [
+            9,
+            1
+          ],
+          "opponent_position": [
+            9,
+            2
+          ],
+          "bot_priority": 4,
+          "opponent_priority": 0
+        },
+        {
+          "round": 80,
+          "bot": 0,
+          "opponent": 3,
+          "bot_position": [
+            9,
+            1
+          ],
+          "opponent_position": [
+            9,
+            2
+          ],
+          "bot_priority": 4,
+          "opponent_priority": 0
+        },
+        {
+          "round": 81,
+          "bot": 0,
+          "opponent": 3,
+          "bot_position": [
+            9,
+            1
+          ],
+          "opponent_position": [
+            9,
+            2
+          ],
+          "bot_priority": 4,
+          "opponent_priority": 0
+        }
+      ]
+    }
+  ]
+}

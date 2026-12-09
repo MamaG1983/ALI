@@ -1,0 +1,11 @@
+--- a/grocerybot/bot.py
++++ b/grocerybot/bot.py
+@@ -445,7 +445,7 @@
+                 head_on = blocker is not None and blocker in desire and desire[blocker] == pos
+                 # If the higher-ID bot is boxed in by a queue, the lower-ID
+                 # bot must retreat instead; otherwise neither can give way.
+-                boxed = (head_on and intent[bid][2] > intent[blocker][2] and not any(
++                boxed = (head_on and STUCK_COUNT.get(bid, 0) >= 2 and intent[bid][2] > intent[blocker][2] and not any(
+                     n != pos and n not in blocked and n not in occupant
+                     for n in neighbours(position[blocker], width, height)))
+                 yield_here = head_on and (bid > blocker or boxed)

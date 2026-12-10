@@ -68,7 +68,8 @@ def run(botmod, store, seed, none_rub=False):
     score = 0
     just_closed = set()
     for k in ("STATIC_CACHE", "LAST_POS", "LAST_ACT", "STUCK_COUNT",
-              "PREV_TARGET", "PREV_COMMIT", "TABU"):
+              "PREV_TARGET", "PREV_COMMIT", "TABU",
+              "PREV2_POS", "BOUNCE_COUNT", "FORCE_DELIVERY"):
         getattr(botmod, k, {}).clear()
     botmod.STATS.update({"errors": 0, "not_ok": 0, "slowest": 0.0})
     slow = 0.0

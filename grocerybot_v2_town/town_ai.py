@@ -76,11 +76,18 @@ class Roads:
         y = math.radians(la2 - la1)
         return 6371000 * math.hypot(x, y)
 
-    def precompute(self, home):
-        """Background: free-flow seconds between every pair of customer addresses."""
+    def precompute(self, home, n=None):
+        """Free-flow seconds between every pair of customer addresses.
+
+        Runs a fixed number of sources per call (n), so the result at each tick
+        does not depend on machine speed or load. State lives on self."""
+        if not hasattr(self, "_pre_i"):
+            self._pre_i, self._ratios = 0, []
         targets = set(self.addr) | {home}
-        ratios = []
-        for a in self.addr:
+        ratios = self._ratios
+        end = len(self.addr) if n is None else min(len(self.addr), self._pre_i + n)
+        todo, self._pre_i = self.addr[self._pre_i:end], end
+        for a in todo:
             d = self._dijkstra(a)
             row = {b: d[b] for b in targets if b in d}
             for b, s in row.items():
@@ -108,7 +115,6 @@ class Roads:
                 if nc < dist.get(b, 1e18):
                     dist[b] = nc
                     push(q, (nc, b))
-            time.sleep(0) if len(dist) % 4000 == 0 else None
         return dist
 
     def estimate(self, a, b):
@@ -251,7 +257,7 @@ class Policy:
         self.t0 = time.time()
         self.to_home = self.roads.tree(self.home, reverse=True)
         self.from_home = self.roads.tree(self.home)
-        threading.Thread(target=self.roads.precompute, args=(self.home,), daemon=True).start()
+        self.pre_per_tick = 4     # address trees per tick: deterministic, ~0.1 s
         self.dep_est = {}
         self.park_row = self.shop.h // 2
         sh = self.shop
@@ -339,6 +345,9 @@ class Policy:
             return None
         tick = st["tick"]
         t_start = time.time()
+        if self.roads.__dict__.get("_pre_i", 0) < len(self.roads.addr):
+            self.roads.precompute(self.home, self.pre_per_tick)
+            t_start = time.time()
         orders = {o["id"]: o for o in st["orders"]}
         trucks = [t for t in st["trucks"] if t["owner"] == self.me]
         rush_now = bool(st.get("rush_hour"))
@@ -633,6 +642,7 @@ class Policy:
         inv = {bid: list(b["inventory"]) for bid, b in bots.items()}
         item_pos = {it["id"]: tuple(it["position"]) for it in shop.items}
         left_need = {tid: Counter(c) for tid, c in need.items()}
+        start_pos = dict(pos)
         for rnd in range(self.rules.get("bot_actions_per_tick", 2)):
             before = len(acts)
             done_ids = {a["bot"] for a in acts}
@@ -645,6 +655,8 @@ class Policy:
                     fields[targets] = shop.field(targets, crowd)
                 p = pos[bid]
                 occ = {q for k, q in pos.items() if k != bid and q != shop.spawn}
+                if p != start_pos[bid]:
+                    occ.add(start_pos[bid])   # no stepping straight back in the same tick (livelock)
                 here = fields[targets].get(p, 1e9)
                 prog = self.progress.get(bid)
                 if prog is None or prog[0] != targets or here < prog[1]:

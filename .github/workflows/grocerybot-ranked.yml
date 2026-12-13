@@ -1,0 +1,59 @@
+name: Grocery Bot ranked
+on:
+  schedule:
+    - cron: '35 14,18 * * *'
+      timezone: Europe/Oslo
+  workflow_dispatch:
+    inputs:
+      practice:
+        description: Kjør en lokal treningskamp uten API-nøkkel
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: grocerybot-ranked
+  cancel-in-progress: false
+
+jobs:
+  ranked:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Klargjør v2-boten
+        run: |
+          unzip -q grocerybot-v2.zip -d "$RUNNER_TEMP/bot"
+          cd "$RUNNER_TEMP/bot/grocerybot-v2"
+          test -f grocerybot.toml
+          python3 -S -c 'import ai, network, policy, shop'
+      - name: Last ned og kontroller spillklienten
+        run: |
+          cd "$RUNNER_TEMP"
+          sha=974111109173084a99ad628aba794b55d9f0e6967f1af8d8ec11817010da719d
+          curl -fsS --retry 3 --max-time 60 "https://grocerybot.no/grocerybot.pyz?sha256=$sha" -o grocerybot.pyz
+          echo "$sha  grocerybot.pyz" | sha256sum --check
+      - name: Test boten i en treningskamp
+        if: github.event_name == 'workflow_dispatch' && inputs.practice
+        run: |
+          cd "$RUNNER_TEMP/bot/grocerybot-v2"
+          python3 -u "$RUNNER_TEMP/grocerybot.pyz" practice --difficulty medium --seed 7
+      - name: Meld på og spill ranked
+        if: github.event_name == 'schedule' || !inputs.practice
+        env:
+          GROCERYBOT_API_KEY: ${{ secrets.GROCERYBOT_API_KEY }}
+          TZ: Europe/Oslo
+        run: |
+          if [ -z "$GROCERYBOT_API_KEY" ]; then
+            echo "::error::GROCERYBOT_API_KEY mangler i Actions secrets."
+            exit 1
+          fi
+          cd "$RUNNER_TEMP/bot/grocerybot-v2"
+          python3 -u "$RUNNER_TEMP/grocerybot.pyz" ranked

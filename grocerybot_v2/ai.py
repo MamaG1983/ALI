@@ -30,7 +30,9 @@ PARAMS = {
     "stock_cap": 24,
     "bay_eta": 4,
     "horizon": 10,
-    "still_ticks": 3,       # most items robots hold for trucks that are not docked yet
+    "still_ticks": 3,
+    "stall_ticks": 5,      # no loading for this many ticks while trucks wait -> shake robots loose
+    "shake_ticks": 3,       # most items robots hold for trucks that are not docked yet
 }
 
 
@@ -217,6 +219,9 @@ class Bot:
         self.last_pos = {}
         self.owned = {}
         self.runs = {}
+        self.prog_val = None
+        self.prog_tick = 0
+        self.shake_until = -1
 
     def _parking_cells(self):
         s = self.shop
@@ -285,8 +290,45 @@ class Bot:
             t["_eta"], t["_claim_eta"] = self.truck_eta(t)
         self.update_plans()
         out = self.truck_actions()
-        out += self.robot_actions()
-        return out
+        robot = self.robot_actions()
+        robot = self.stall_guard(robot)
+        return out + robot
+
+    def stall_guard(self, robot):
+        """If no item has been loaded for a while although trucks wait, shake the robots loose."""
+        st = self.st
+        loaded = sum(len(o["items_delivered"]) for o in st["orders"] if o.get("by") == self.me)
+        val = (loaded, sum(len(t["queue"]) for t in self.trucks.values()), sum(1 for t in self.trucks.values() if t["status"] != "docked"))
+        if val != self.prog_val:
+            self.prog_val, self.prog_tick = val, self.tick
+        if not any(t["status"] == "docked" and t["queue"] for t in self.trucks.values()):
+            self.prog_tick = self.tick
+        if self.tick - self.prog_tick >= self.p["stall_ticks"] and self.tick > self.shake_until:
+            self.shake_until = self.tick + self.p["shake_ticks"]
+            self.prog_tick = self.tick
+            self.runs = {}
+            self.goal = {}
+            self.bay_assign = {}
+        if self.tick > self.shake_until:
+            return robot
+        dirs = [("move_down", 0, 1), ("move_left", -1, 0), ("move_right", 1, 0), ("move_up", 0, -1)]
+        occ = {tuple(b["position"]) for b in st["bots"]}
+        acts = []
+        for b in sorted(st["bots"], key=lambda b: b["id"]):
+            x, y = b["position"]
+            for k in range(2):
+                opts = [d for d in dirs if self.shop.free((x + d[1], y + d[2])) and (x + d[1], y + d[2]) not in occ]
+                down = [d for d in opts if d[0] == "move_down"]
+                if down and y <= 3:
+                    d = down[0]
+                elif opts:
+                    d = opts[stable_int(self.tick, b["id"], k) % len(opts)]
+                else:
+                    acts.append({"bot": b["id"], "action": "wait"})
+                    continue
+                acts.append({"bot": b["id"], "action": d[0]})
+                occ.discard((x, y)); x, y = x + d[1], y + d[2]; occ.add((x, y))
+        return acts
 
     # ---------------------------- truck timing -------------------------------------------
     def truck_eta(self, t):
@@ -565,7 +607,8 @@ class Bot:
             shop = self.shop
             bays = shop.bays[tid]
             dm = shop.to_bay(tid)
-            cand = [c for c in dm if c not in bays and dm[c] <= 5 and c[1] >= 2]
+            exits = {(bx + dx, by + 1) for cs in shop.bays.values() for bx, by in cs for dx in (-1, 0, 1)}
+            cand = [c for c in dm if c not in self.bay_cells and c not in exits and dm[c] <= 5 and c[1] >= 2]
             cand.sort(key=lambda c: (dm[c], c))
             cells = cand[:12]
             self.stage_cells[tid] = cells

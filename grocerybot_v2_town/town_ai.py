@@ -257,9 +257,7 @@ class Policy:
         self.t0 = time.time()
         self.to_home = self.roads.tree(self.home, reverse=True)
         self.from_home = self.roads.tree(self.home)
-        self.truck_prog = {}      # truck id -> (items loaded for its queue, tick it last changed)
-        self.stall_ticks = 30
-        self.pre_per_tick = 4    # address trees per tick: deterministic, ~0.1 s
+        self.pre_per_tick = 4     # address trees per tick: deterministic, ~0.1 s
         self.dep_est = {}
         self.park_row = self.shop.h // 2
         sh = self.shop
@@ -418,14 +416,6 @@ class Policy:
             elif waiting and not touched and slack <= self.margin + 0.1 * T and max(later) > tick + 3:
                 go = True
             if tick + T + 12 >= self.ticks:
-                go = True
-            # Safety net: if loading for this truck has made no progress for a long
-            # time (a stuck robot or an unpickable item), leave with what is ready.
-            prog = sum(len(orders[o]["items_delivered"]) for o in t["queue"])
-            last = self.truck_prog.get(t["id"])
-            if last is None or last[0] != prog:
-                self.truck_prog[t["id"]] = (prog, tick)
-            elif tick - last[1] >= self.stall_ticks:
                 go = True
             if go:
                 actions.append({"type": "dispatch", "truck": t["id"], "stops": seq})

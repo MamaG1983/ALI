@@ -1,0 +1,437 @@
+{
+ "player": "you",
+ "name": "You",
+ "town": {
+  "id": "kongsberg",
+  "name": "Kongsberg",
+  "shop": "kongsberg-10-1-d10"
+ },
+ "tick": 600,
+ "ticks": 600,
+ "finished": true,
+ "summary": {
+  "score": 1147,
+  "delivered": 9,
+  "onTime": 9,
+  "late": 0,
+  "undelivered": 0,
+  "claimed": 9,
+  "satisfaction": 100,
+  "pointsLostToLateness": 0,
+  "undeliveredPenalty": 0,
+  "rushBonus": 50,
+  "averageLateSeconds": 0,
+  "overrunTicks": {
+   "claim": 0,
+   "prep": 4,
+   "wait": 0,
+   "drive": 0.4
+  },
+  "trips": 9,
+  "ordersPerTrip": 1.0,
+  "truckCapacity": 5,
+  "trucks": 5,
+  "robots": 20,
+  "truckTimeOnRoad": 0.091,
+  "idleTruckTicksWithOpenOrders": 2408,
+  "robotActivity": 0.025,
+  "timeouts": 0,
+  "reconnects": [],
+  "rejected": {}
+ },
+ "insights": [
+  "Most time over the customers' expectations went to picking and loading: 4 ticks in total.",
+  "Trucks left with 1.0 orders per trip on average (capacity 5).",
+  "Trucks spent 9% of the match on the road; robots acted in 2% of robot-ticks (20 robots).",
+  "Empty trucks sat at the shop for 2408 truck-ticks while orders were open."
+ ],
+ "orders": [
+  {
+   "id": "O001",
+   "address": "Klems gate",
+   "status": "delivered",
+   "truck": "t1",
+   "items": 4,
+   "reward": 124,
+   "points": 148,
+   "rushBonus": 24,
+   "satisfaction": 100,
+   "placed": 0,
+   "claimed": 0,
+   "firstLoad": 22,
+   "loaded": 28,
+   "deployed": 28,
+   "delivered": 39.3926048,
+   "expectedBy": 64,
+   "lateSeconds": 0.0,
+   "lateSteps": 0,
+   "pointsLostToLateness": 0,
+   "parts": {
+    "claim": {
+     "actual": 0,
+     "allowed": 8,
+     "over": -8
+    },
+    "prep": {
+     "actual": 28,
+     "allowed": 42,
+     "over": -14
+    },
+    "wait": {
+     "actual": 0,
+     "allowed": 0,
+     "over": 0
+    },
+    "drive": {
+     "actual": 11.4,
+     "allowed": 14,
+     "over": -2.6
+    }
+   }
+  },
+  {
+   "id": "O050",
+   "address": "Uelands gate",
+   "status": "delivered",
+   "truck": "t1",
+   "items": 5,
+   "reward": 125,
+   "points": 125,
+   "rushBonus": 0,
+   "satisfaction": 100,
+   "placed": 57,
+   "claimed": 57,
+   "firstLoad": 82,
+   "loaded": 91,
+   "deployed": 91,
+   "delivered": 106.3617725,
+   "expectedBy": 125,
+   "lateSeconds": 0.0,
+   "lateSteps": 0,
+   "pointsLostToLateness": 0,
+   "parts": {
+    "claim": {
+     "actual": 0,
+     "allowed": 8,
+     "over": -8
+    },
+    "prep": {
+     "actual": 34,
+     "allowed": 45,
+     "over": -11
+    },
+    "wait": {
+     "actual": 0,
+     "allowed": 0,
+     "over": 0
+    },
+    "drive": {
+     "actual": 15.4,
+     "allowed": 15,
+     "over": 0.4
+    }
+   }
+  },
+  {
+   "id": "O083",
+   "address": "Dyrmyrgata 12",
+   "status": "delivered",
+   "truck": "t1",
+   "items": 6,
+   "reward": 104,
+   "points": 104,
+   "rushBonus": 0,
+   "satisfaction": 100,
+   "placed": 117,
+   "claimed": 118,
+   "firstLoad": 132,
+   "loaded": 158,
+   "deployed": 158,
+   "delivered": 160.54178925000002,
+   "expectedBy": 176,
+   "lateSeconds": 0.0,
+   "lateSteps": 0,
+   "pointsLostToLateness": 0,
+   "parts": {
+    "claim": {
+     "actual": 1,
+     "allowed": 8,
+     "over": -7
+    },
+    "prep": {
+     "actual": 40,
+     "allowed": 48,
+     "over": -8
+    },
+    "wait": {
+     "actual": 0,
+     "allowed": 0,
+     "over": 0
+    },
+    "drive": {
+     "actual": 2.5,
+     "allowed": 3,
+     "over": -0.5
+    }
+   }
+  },
+  {
+   "id": "O108",
+   "address": "Weiss gate",
+   "status": "delivered",
+   "truck": "t1",
+   "items": 4,
+   "reward": 107,
+   "points": 107,
+   "rushBonus": 0,
+   "satisfaction": 100,
+   "placed": 162,
+   "claimed": 164,
+   "firstLoad": 187,
+   "loaded": 191,
+   "deployed": 191,
+   "delivered": 194.09632255,
+   "expectedBy": 216,
+   "lateSeconds": 0.0,
+   "lateSteps": 0,
+   "pointsLostToLateness": 0,
+   "parts": {
+    "claim": {
+     "actual": 2,
+     "allowed": 8,
+     "over": -6
+    },
+    "prep": {
+     "actual": 27,
+     "allowed": 42,
+     "over": -15
+    },
+    "wait": {
+     "actual": 0,
+     "allowed": 0,
+     "over": 0
+    },
+    "drive": {
+     "actual": 3.1,
+     "allowed": 4,
+     "over": -0.9
+    }
+   }
+  },
+  {
+   "id": "O128",
+   "address": "Holsts gate",
+   "status": "delivered",
+   "truck": "t1",
+   "items": 4,
+   "reward": 118,
+   "points": 118,
+   "rushBonus": 0,
+   "satisfaction": 100,
+   "placed": 198,
+   "claimed": 198,
+   "firstLoad": 212,
+   "loaded": 232,
+   "deployed": 232,
+   "delivered": 252.19561465,
+   "expectedBy": 272,
+   "lateSeconds": 0.0,
+   "lateSteps": 0,
+   "pointsLostToLateness": 0,
+   "parts": {
+    "claim": {
+     "actual": 0,
+     "allowed": 8,
+     "over": -8
+    },
+    "prep": {
+     "actual": 34,
+     "allowed": 42,
+     "over": -8
+    },
+    "wait": {
+     "actual": 0,
+     "allowed": 0,
+     "over": 0
+    },
+    "drive": {
+     "actual": 20.2,
+     "allowed": 24,
+     "over": -3.8
+    }
+   }
+  },
+  {
+   "id": "O167",
+   "address": "R\u00f8mckes vei",
+   "status": "delivered",
+   "truck": "t1",
+   "items": 4,
+   "reward": 134,
+   "points": 160,
+   "rushBonus": 26,
+   "satisfaction": 100,
+   "placed": 270,
+   "claimed": 271,
+   "firstLoad": 292,
+   "loaded": 308,
+   "deployed": 308,
+   "delivered": 326.73378985,
+   "expectedBy": 340,
+   "lateSeconds": 0.0,
+   "lateSteps": 0,
+   "pointsLostToLateness": 0,
+   "parts": {
+    "claim": {
+     "actual": 1,
+     "allowed": 8,
+     "over": -7
+    },
+    "prep": {
+     "actual": 37,
+     "allowed": 42,
+     "over": -5
+    },
+    "wait": {
+     "actual": 0,
+     "allowed": 0,
+     "over": 0
+    },
+    "drive": {
+     "actual": 18.7,
+     "allowed": 20,
+     "over": -1.3
+    }
+   }
+  },
+  {
+   "id": "O210",
+   "address": "Grynm\u00f8lleveien",
+   "status": "delivered",
+   "truck": "t1",
+   "items": 7,
+   "reward": 112,
+   "points": 112,
+   "rushBonus": 0,
+   "satisfaction": 100,
+   "placed": 348,
+   "claimed": 350,
+   "firstLoad": 366,
+   "loaded": 405,
+   "deployed": 405,
+   "delivered": 429.36373045,
+   "expectedBy": 437,
+   "lateSeconds": 0.0,
+   "lateSteps": 0,
+   "pointsLostToLateness": 0,
+   "parts": {
+    "claim": {
+     "actual": 2,
+     "allowed": 8,
+     "over": -6
+    },
+    "prep": {
+     "actual": 55,
+     "allowed": 51,
+     "over": 4
+    },
+    "wait": {
+     "actual": 0,
+     "allowed": 0,
+     "over": 0
+    },
+    "drive": {
+     "actual": 24.4,
+     "allowed": 30,
+     "over": -5.6
+    }
+   }
+  },
+  {
+   "id": "O268",
+   "address": "Baneveien",
+   "status": "delivered",
+   "truck": "t1",
+   "items": 4,
+   "reward": 125,
+   "points": 125,
+   "rushBonus": 0,
+   "satisfaction": 100,
+   "placed": 453,
+   "claimed": 454,
+   "firstLoad": 471,
+   "loaded": 481,
+   "deployed": 481,
+   "delivered": 492.13565955,
+   "expectedBy": 518,
+   "lateSeconds": 0.0,
+   "lateSteps": 0,
+   "pointsLostToLateness": 0,
+   "parts": {
+    "claim": {
+     "actual": 1,
+     "allowed": 8,
+     "over": -7
+    },
+    "prep": {
+     "actual": 27,
+     "allowed": 42,
+     "over": -15
+    },
+    "wait": {
+     "actual": 0,
+     "allowed": 0,
+     "over": 0
+    },
+    "drive": {
+     "actual": 11.1,
+     "allowed": 15,
+     "over": -3.9
+    }
+   }
+  },
+  {
+   "id": "O294",
+   "address": "\u00d8degaardveien",
+   "status": "delivered",
+   "truck": "t1",
+   "items": 4,
+   "reward": 148,
+   "points": 148,
+   "rushBonus": 0,
+   "satisfaction": 100,
+   "placed": 501,
+   "claimed": 503,
+   "firstLoad": 526,
+   "loaded": 539,
+   "deployed": 539,
+   "delivered": 569.2439618000001,
+   "expectedBy": 593,
+   "lateSeconds": 0.0,
+   "lateSteps": 0,
+   "pointsLostToLateness": 0,
+   "parts": {
+    "claim": {
+     "actual": 2,
+     "allowed": 8,
+     "over": -6
+    },
+    "prep": {
+     "actual": 36,
+     "allowed": 42,
+     "over": -6
+    },
+    "wait": {
+     "actual": 0,
+     "allowed": 0,
+     "over": 0
+    },
+    "drive": {
+     "actual": 30.2,
+     "allowed": 42,
+     "over": -11.8
+    }
+   }
+  }
+ ]
+}

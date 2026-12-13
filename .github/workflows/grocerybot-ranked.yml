@@ -34,7 +34,10 @@ jobs:
       - name: Klargjør v2-boten
         run: |
           mkdir -p "$RUNNER_TEMP/bot"
-          cp -r grocerybot/v2_town "$RUNNER_TEMP/bot/grocerybot-v2"
+          # Best measured bot first (PR #9), else the patched town_ai from PR #8.
+          if [ -f grocerybot_v2_town/town_ai.py ]; then src=grocerybot_v2_town; else src=grocerybot/v2_town; fi
+          echo "Bot folder: $src"
+          cp -r "$src" "$RUNNER_TEMP/bot/grocerybot-v2"
           cd "$RUNNER_TEMP/bot/grocerybot-v2"
           test -f grocerybot.toml
           python3 -m py_compile town_ai.py

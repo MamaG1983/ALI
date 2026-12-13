@@ -1,8 +1,7 @@
 name: Grocery Bot ranked
 on:
-  schedule:
-    - cron: '35 14,18 * * *'
-      timezone: Europe/Oslo
+  # Automatic schedule turned off 13 Dec 2026: ranked is run by hand from a Codespace
+  # (grocerybot_v2/, town_ai.py). Two clients with the same API token fight over the seat.
   workflow_dispatch:
     inputs:
       practice:

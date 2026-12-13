@@ -1,4 +1,4 @@
 schema_version = 1
 
 [grocerybot]
-command = ["python3", "-u", "ai.py"]
+command = ["python3", "-u", "town_ai.py"]

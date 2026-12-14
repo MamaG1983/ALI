@@ -33,6 +33,7 @@ STUCK_COUNT: dict[int, int] = {}
 PREV_TARGET: dict[int, tuple] = {}  # bot -> (truck_id, item_type) it was heading for last round
 PREV_COMMIT: dict[int, dict] = {}   # bot -> {item_type: truck_id} it was delivering to last round
 RIGHT_OF_WAY: dict[int, int] = {}   # bot -> round it was given right of way after a long wait
+TABU: dict[int, tuple[tuple[int, int], int]] = {}
 
 
 def log(*args) -> None:
@@ -347,6 +348,7 @@ def decide_actions(state):
         PREV_TARGET.clear()
         PREV_COMMIT.clear()
         RIGHT_OF_WAY.clear()
+        TABU.clear()
 
     bots = state["bots"]
     position = {b["id"]: tuple(b["position"]) for b in bots}
@@ -521,6 +523,27 @@ def decide_actions(state):
         waits = set()   # bots that want to move but are told to wait this round
         failed = set()
         res = {}  # (cell, t) -> bot id
+        occupant = {pos: bid for bid, pos in position.items()}
+        next_cell = dict(position)
+        retry = []
+        wanted_cells = set()
+        reserved = set()
+
+        def free(bid, cell):
+            if cell in blocked:
+                return False
+            other = occupant.get(cell)
+            return other is None or other == bid
+
+        def crowd(cell, bid):
+            other = occupant.get(cell)
+            if other is not None and other != bid:
+                return 4
+            if (cell, 1) in res:
+                return 2
+            return 0
+
+        desire = {}
         for bid, pos in position.items():
             if pos != spawn:
                 res[(pos, 0)] = bid
@@ -532,9 +555,17 @@ def decide_actions(state):
                 if pos != spawn:
                     res[(pos, 1)] = bid
                 continue
+            if it[0] == "go":
+                dmap, stop = it[1], (it[3] if len(it) > 3 else 0)
+            else:
+                dmap, stop = None, 0
+            cur = dmap.get(pos, INF) if dmap is not None else INF
             nbrs = neighbours(pos, width, height)
-            better = sorted((n for n in nbrs if dmap.get(n, INF) < cur),
-                            key=lambda n: (dmap[n], crowd(n, bid), (n[0] * 7 + n[1] + rnd + bid) % 5))
+            better = sorted(
+                (n for n in nbrs if dmap is not None and dmap.get(n, INF) < cur),
+                key=lambda n: (dmap[n], crowd(n, bid), (n[0] * 7 + n[1] + rnd + bid) % 5),
+            )
+            desire[bid] = better[0] if better else pos
             choice = next((n for n in better if free(bid, n)), None)
             if choice is None:
                 wanted_cells.update(better)
@@ -543,7 +574,11 @@ def decide_actions(state):
                 head_on = blocker is not None and blocker in desire and desire[blocker] == pos
                 # If the higher-ID bot is boxed in by a queue, the lower-ID
                 # bot must retreat instead; otherwise neither can give way.
-                boxed = (head_on and intent[bid][2] > intent[blocker][2] and not any(
+                bid_priority = intent[bid][2] if intent[bid][0] == "go" else 9
+                blocker_priority = intent[blocker][2] if (
+                    blocker is not None and intent[blocker][0] == "go"
+                ) else 9
+                boxed = (head_on and bid_priority > blocker_priority and not any(
                     n != pos and n not in blocked and n not in occupant
                     for n in neighbours(position[blocker], width, height)))
                 yield_here = head_on and (bid > blocker or boxed)
@@ -554,13 +589,16 @@ def decide_actions(state):
                     wanted_cells.update(side)
                     opts = [n for n in side if free(bid, n)] or ([back] if free(bid, back) else [])
                     if opts:
-                        choice = min(opts, key=lambda n: (crowd(n, bid), dmap.get(n, INF)))
+                        choice = min(opts, key=lambda n: (
+                            crowd(n, bid),
+                            dmap.get(n, INF) if dmap is not None else INF,
+                        ))
                         TABU[bid] = (pos, rnd + 3)
                 if choice is None and head_on and not yield_here and bid < blocker and STUCK_COUNT.get(bid, 0) < 4:
                     pass  # the other bot gives way
                 elif choice is None:
                     undecided = any(occupant.get(n) is not None and occupant[n] not in next_cell for n in better)
-                    if undecided and _ < 2:
+                    if undecided and attempt < 2:
                         retry.append(bid)
                         continue
                 if STUCK_COUNT.get(bid, 0) >= 6:
@@ -571,9 +609,15 @@ def decide_actions(state):
                         choice = opts[(rnd * 7 + bid * 13) % len(opts)]
                 yielding_other = head_on and not yield_here and bid < blocker and STUCK_COUNT.get(bid, 0) < 4
                 if choice is None and STUCK_COUNT.get(bid, 0) >= 2 and not yielding_other:
-                    side = [n for n in nbrs if free(bid, n) and dmap.get(n, INF) <= cur + 1]
+                    side = [n for n in nbrs if free(bid, n) and (
+                        dmap is not None and dmap.get(n, INF) <= cur + 1
+                    )]
                     if side:
-                        choice = min(side, key=lambda n: (dmap.get(n, INF), crowd(n, bid), (rnd + bid + n[0]) % 3))
+                        choice = min(side, key=lambda n: (
+                            dmap.get(n, INF),
+                            crowd(n, bid),
+                            (rnd + bid + n[0]) % 3,
+                        ))
             if choice is None:
                 next_cell[bid] = pos
                 reserved.add(pos)
@@ -661,6 +705,7 @@ def main() -> None:
             PREV_TARGET.clear()
             PREV_COMMIT.clear()
             RIGHT_OF_WAY.clear()
+            TABU.clear()
             LAST_POS.clear()
             LAST_ACT.clear()
             STUCK_COUNT.clear()

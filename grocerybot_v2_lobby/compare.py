@@ -9,6 +9,7 @@ usage:
       [--cand-env TA_X=1,TA_Y=2] [--seats 9] [--seeds 601,602] [--towns bergen,oslo] [--jobs 4]
 """
 import argparse
+import hashlib
 import json
 import os
 import statistics as st
@@ -18,6 +19,24 @@ from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RANKED_TOWNS = "bergen,bodo,oslo,tromso,trondheim"  # Grimstad and Molde do not fit 9 shops
+
+
+CACHE = os.environ.get("LOBBY_CACHE", os.path.join(HERE, ".cache"))
+
+
+def cached_lobby(town, seed, seats):
+    """Lobbies are deterministic: reuse a result if the same bot files played the same match."""
+    h = hashlib.sha256(json.dumps([town, seed, seats]).encode())
+    for path in sorted({s.split("=", 1)[1].split(":", 1)[0] for s in seats}):
+        h.update(open(path, "rb").read())
+    path = os.path.join(CACHE, h.hexdigest()[:24] + ".json")
+    if os.path.exists(path):
+        return json.load(open(path))
+    result = lobby(town, seed, seats)
+    if "error" not in result:
+        os.makedirs(CACHE, exist_ok=True)
+        json.dump(result, open(path, "w"))
+    return result
 
 
 def lobby(town, seed, seats):
@@ -47,7 +66,7 @@ def main():
             mixed = [cand if i == k else s for i, s in enumerate(base)]
             jobs.append((town, seed, k, base, mixed))
     with ThreadPoolExecutor(a.jobs) as pool:
-        futures = [(j, pool.submit(lobby, j[0], j[1], j[3]), pool.submit(lobby, j[0], j[1], j[4])) for j in jobs]
+        futures = [(j, pool.submit(cached_lobby, j[0], j[1], j[3]), pool.submit(cached_lobby, j[0], j[1], j[4])) for j in jobs]
         diffs = []
         for (town, seed, k, _, _), fb, fc in futures:
             b, c = fb.result(), fc.result()

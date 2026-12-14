@@ -12,12 +12,6 @@ from collections import Counter, deque
 
 MOVES = {"move_up": (0, -1), "move_down": (0, 1), "move_left": (-1, 0), "move_right": (1, 0)}
 TRUCK_FACTOR, TRUCK_MAX_KMH, DEFAULT_CAL = 1.15, 80, 1.28
-PRECOMPUTE_STEPS = int(__import__("os").environ.get("TA_STEPS", "12"))  # addresses per tick
-DEADLINE_GUARD = False
-_env = __import__("os").environ
-STALL = int(_env.get("TA_STALL", "20"))      # ticks without loading progress before a docked truck leaves with what is ready
-ROBOT_WD = int(_env.get("TA_RWD", "6"))      # ticks a robot with a task may stand still before it random-walks
-WAIT_OFF_BAYS = __import__("os").environ.get("TA_WAIT", "1") == "1"  # robots wait away from bays when their truck is out
 
 
 def log(*a):
@@ -82,15 +76,18 @@ class Roads:
         y = math.radians(la2 - la1)
         return 6371000 * math.hypot(x, y)
 
-    def precompute(self, home):
+    def precompute(self, home, n=None):
         """Free-flow seconds between every pair of customer addresses.
 
-        A generator: it yields after each address, so the caller runs a fixed number
-        of steps per tick. The result no longer depends on how fast the machine is."""
+        Runs a fixed number of sources per call (n), so the result at each tick
+        does not depend on machine speed or load. State lives on self."""
+        if not hasattr(self, "_pre_i"):
+            self._pre_i, self._ratios = 0, []
         targets = set(self.addr) | {home}
-        ratios = []
-        for a in sorted(self.addr):
-            yield
+        ratios = self._ratios
+        end = len(self.addr) if n is None else min(len(self.addr), self._pre_i + n)
+        todo, self._pre_i = self.addr[self._pre_i:end], end
+        for a in todo:
             d = self._dijkstra(a)
             row = {b: d[b] for b in targets if b in d}
             for b, s in row.items():
@@ -247,7 +244,7 @@ class Policy:
         self.factor_key = None
         self.routed = {}
         self.tasks = {}          # robot id -> {"truck": tid, "picks": [(item_id, type)]}
-        self.lam = 5.5            # points per truck-tick of driving
+        self.lam = 7.0            # points per truck-tick of driving (5.5 -> 7.0: +550 in 5-player lobbies, 14.12)
         self.min_gain = 0.0
         self.min_trip = 0.0
         self.idle_relief = 1.0
@@ -260,22 +257,14 @@ class Policy:
         self.t0 = time.time()
         self.to_home = self.roads.tree(self.home, reverse=True)
         self.from_home = self.roads.tree(self.home)
-        self._pre = self.roads.precompute(self.home)  # advanced PRECOMPUTE_STEPS addresses per tick
+        self.pre_per_tick = 4     # address trees per tick: deterministic, ~0.1 s
         self.dep_est = {}
         self.park_row = self.shop.h // 2
         sh = self.shop
         self.park_cells = [(x, y) for y in (sh.h - 2, sh.h - 3) for x in range(1, sh.w - 1) if sh.free((x, y)) and (x, y) != sh.spawn]
         self.progress = {}
         self.park_set = set(self.park_cells)
-        # Shelf-adjacent cells are pick spots; waiting robots keep off them and off the bay rows.
-        self.pick_spots = {c for _iid, cells in ((i, cs) for lst in sh.by_type.values() for i, cs in lst) for c in cells}
-        self.wait_cells = [(x, y) for y in range(3, sh.h - 1) for x in range(1, sh.w - 1)
-                           if sh.free((x, y)) and (x, y) not in self.pick_spots and (x, y) != sh.spawn]
         self.stuck = Counter()
-        self.load_mark = {}
-        self.still = Counter()
-        self.lastpos = {}
-        self.wander = {}
 
     # ---------- time estimates (ticks) ----------
     def mult(self, rush):
@@ -356,13 +345,9 @@ class Policy:
             return None
         tick = st["tick"]
         t_start = time.time()
-        if self._pre is not None:
-            for _ in range(PRECOMPUTE_STEPS):
-                try:
-                    next(self._pre)
-                except StopIteration:
-                    self._pre = None
-                    break
+        if self.roads.__dict__.get("_pre_i", 0) < len(self.roads.addr):
+            self.roads.precompute(self.home, self.pre_per_tick)
+            t_start = time.time()
         orders = {o["id"]: o for o in st["orders"]}
         trucks = [t for t in st["trucks"] if t["owner"] == self.me]
         rush_now = bool(st.get("rush_hour"))
@@ -432,14 +417,6 @@ class Policy:
                 go = True
             if tick + T + 12 >= self.ticks:
                 go = True
-            if STALL and waiting:
-                prog = sum(len(orders[o]["items_delivered"]) for o in t["queue"])
-                mk = self.load_mark.get(t["id"])
-                if mk is None or mk[0] != prog:
-                    self.load_mark[t["id"]] = (prog, tick)
-                elif tick - mk[1] >= STALL:
-                    go = True
-                    self.load_mark.pop(t["id"], None)
             if go:
                 actions.append({"type": "dispatch", "truck": t["id"], "stops": seq})
                 dispatched.add(t["id"])
@@ -454,8 +431,8 @@ class Policy:
         cands = cands[:self.max_cands]
         taken = set()
         for tid in sorted(plans, key=lambda k: (plans[k]["dep"], k)):
-            if DEADLINE_GUARD and time.time() - t_start > self.budget:
-                break  # emergency only: the planning work is already bounded by max_cands
+            if time.time() - t_start > self.budget:
+                break
             p = plans[tid]
             if p["slots"] <= 0:
                 continue
@@ -661,24 +638,11 @@ class Policy:
                 self.tasks[bid] = {"truck": tid, "picks": picks}
         # 4. Execute two action rounds.
         acts = []
-        wander_now = set()
-        if ROBOT_WD:
-            for bid, b in bots.items():
-                p = tuple(b["position"])
-                if bid in self.tasks and p == self.lastpos.get(bid) and p != shop.spawn:
-                    self.still[bid] += 1
-                else:
-                    self.still[bid] = 0
-                self.lastpos[bid] = p
-                if self.still[bid] >= ROBOT_WD:
-                    self.wander[bid] = tick + 3
-                    self.still[bid] = 0
-                if self.wander.get(bid, -1) >= tick:
-                    wander_now.add(bid)
         pos = {bid: tuple(b["position"]) for bid, b in bots.items()}
         inv = {bid: list(b["inventory"]) for bid, b in bots.items()}
         item_pos = {it["id"]: tuple(it["position"]) for it in shop.items}
         left_need = {tid: Counter(c) for tid, c in need.items()}
+        start_pos = dict(pos)
         for rnd in range(self.rules.get("bot_actions_per_tick", 2)):
             before = len(acts)
             done_ids = {a["bot"] for a in acts}
@@ -691,6 +655,8 @@ class Policy:
                     fields[targets] = shop.field(targets, crowd)
                 p = pos[bid]
                 occ = {q for k, q in pos.items() if k != bid and q != shop.spawn}
+                if p != start_pos[bid]:
+                    occ.add(start_pos[bid])   # no stepping straight back in the same tick (livelock)
                 here = fields[targets].get(p, 1e9)
                 prog = self.progress.get(bid)
                 if prog is None or prog[0] != targets or here < prog[1]:
@@ -707,12 +673,6 @@ class Policy:
 
             for bid in sorted(bots):
                 occupied = {p for k, p in pos.items() if k != bid and p != shop.spawn}
-                if bid in wander_now:
-                    p = pos[bid]
-                    opts = [m for m, (dx, dy) in sorted(MOVES.items()) if shop.free((p[0] + dx, p[1] + dy)) and (p[0] + dx, p[1] + dy) not in occupied]
-                    if opts:
-                        self.move(acts, bid, opts[(bid * 7 + tick * 3 + rnd) % len(opts)], pos)
-                    continue
                 task = self.tasks.get(bid)
                 p = pos[bid]
                 if task:
@@ -734,13 +694,8 @@ class Policy:
                     if not any(useful[x] for x in inv[bid]):
                         del self.tasks[bid]
                         continue
-                    t = tmap.get(tid)
-                    if WAIT_OFF_BAYS and not (t and t["status"] == "docked"):
-                        # Truck away: wait in a corridor below the bays instead of blocking them.
-                        if p[1] <= 2 or p in self.pick_spots:
-                            nav(bid, self.wait_cells)
-                        continue
                     if p in cells:
+                        t = tmap.get(tid)
                         if t and t["status"] == "docked":
                             acts.append({"bot": bid, "action": "load", "truck": tid})
                             rest = []

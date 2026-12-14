@@ -57,3 +57,22 @@ viser da at tiden går til plukking/lasting og lastede lastebiler som venter ved
 butikkgulvet. Dette er neste forbedring; nye versjoner måles på nye skjulte seeds.
 
 Ikke testet: kamper mot flere ekte motstandere.
+
+---
+
+## Versjon 14.12.2026 (lam 5,5 → 7,0)
+
+`self.lam` (verdien av en lastebil-tick) er hevet fra 5,5 til 7,0, så boten velger
+kortere og raskere turer. Målt i prosess med motoren fra CLI 0.1.0, medium, mot innebygd
+`reference`, alle 7 rangerte byer:
+
+| Oppsett | Seeds | lam 5,5 | lam 7,0 |
+|---|---|---:|---:|
+| 5 spillere (4 × reference) | 11 | 22 946 | 23 699 |
+| 5 spillere, nye seeds | 21, 22 | 23 954 | **24 347** (dårligste 21 733 → 22 640) |
+| 2 spillere | 11, 12 | 20 290 | 20 346 |
+| 2 spillere, nye seeds | 21, 22 | 19 842 | 19 734 |
+
+Ranked spilles i lobbyer med flere spillere, der gevinsten er størst. I 2-spillerkamper
+er endringen nøytral. Forkastet: lam 4, 8 og 11, pick_rate, margin, flere kandidater og
+et reservelager av varer hos ledige roboter (−900 til −1 350).

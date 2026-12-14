@@ -244,7 +244,7 @@ class Policy:
         self.factor_key = None
         self.routed = {}
         self.tasks = {}          # robot id -> {"truck": tid, "picks": [(item_id, type)]}
-        self.lam = 5.5            # points per truck-tick of driving
+        self.lam = 7.0            # points per truck-tick of driving (5.5 -> 7.0: +550 in 5-player lobbies, 14.12)
         self.min_gain = 0.0
         self.min_trip = 0.0
         self.idle_relief = 1.0

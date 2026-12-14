@@ -1,7 +1,11 @@
 name: Grocery Bot ranked
 on:
-  # Automatic schedule turned off 13 Dec 2026: ranked is run by hand from a Codespace
-  # (grocerybot_v2/, town_ai.py). Two clients with the same API token fight over the seat.
+  # Ranked 15:00 and 19:00 Oslo time. Check-in opens 15 minutes before; the client waits for it.
+  # This workflow is the ONLY client that should use the API token: do not also run
+  # grocerybot ranked from a Codespace or laptop, two clients fight over the seat.
+  schedule:
+    - cron: '35 14,18 * * *'
+      timezone: Europe/Oslo
   workflow_dispatch:
     inputs:
       practice:
@@ -29,10 +33,14 @@ jobs:
           python-version: '3.12'
       - name: Klargjør v2-boten
         run: |
-          unzip -q grocerybot-v2.zip -d "$RUNNER_TEMP/bot"
+          mkdir -p "$RUNNER_TEMP/bot"
+          # Best measured bot first (PR #9), else the patched town_ai from PR #8.
+          if [ -f grocerybot_v2_town/town_ai.py ]; then src=grocerybot_v2_town; else src=grocerybot/v2_town; fi
+          echo "Bot folder: $src"
+          cp -r "$src" "$RUNNER_TEMP/bot/grocerybot-v2"
           cd "$RUNNER_TEMP/bot/grocerybot-v2"
           test -f grocerybot.toml
-          python3 -S -c 'import ai, network, policy, shop'
+          python3 -m py_compile town_ai.py
       - name: Last ned og kontroller spillklienten
         run: |
           cd "$RUNNER_TEMP"

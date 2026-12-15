@@ -1,11 +1,13 @@
 name: Grocery Bot ranked
 on:
-  # Ranked 15:00 and 19:00 Oslo time. Check-in opens 15 minutes before; the client waits for it.
+  # Ranked 15:00 and 19:00 Oslo time; check-in opens 15 minutes before.
+  # GitHub starts scheduled runs late or not at all, and the client exits at once when
+  # check-in is not open yet, so we start early (UTC, both winter and summer offsets)
+  # and the ranked step retries until it gets into the lobby.
   # This workflow is the ONLY client that should use the API token: do not also run
   # grocerybot ranked from a Codespace or laptop, two clients fight over the seat.
   schedule:
-    - cron: '35 14,18 * * *'
-      timezone: Europe/Oslo
+    - cron: '7,27 12,13,16,17 * * *'
   workflow_dispatch:
     inputs:
       practice:
@@ -63,4 +65,20 @@ jobs:
             exit 1
           fi
           cd "$RUNNER_TEMP/bot/grocerybot-v2"
-          python3 -u "$RUNNER_TEMP/grocerybot.pyz" ranked
+          # Retry while check-in is not open yet, for at most 50 minutes.
+          deadline=$(( $(date +%s) + 3000 ))
+          while :; do
+            set +e
+            python3 -u "$RUNNER_TEMP/grocerybot.pyz" ranked 2>&1 | tee out.txt
+            rc=${PIPESTATUS[0]}
+            set -e
+            if grep -q "when check-in opens" out.txt; then
+              if [ "$(date +%s)" -ge "$deadline" ]; then
+                echo "Check-in did not open within 50 minutes; nothing played in this run."
+                exit 0
+              fi
+              sleep 60
+              continue
+            fi
+            exit "$rc"
+          done

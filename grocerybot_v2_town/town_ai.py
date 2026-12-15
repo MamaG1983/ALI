@@ -244,7 +244,7 @@ class Policy:
         self.factor_key = None
         self.routed = {}
         self.tasks = {}          # robot id -> {"truck": tid, "picks": [(item_id, type)]}
-        self.lam = 7.0            # points per truck-tick of driving (5.5 -> 7.0: +550 in 5-player lobbies, 14.12)
+        self.lam = 5.5            # points per truck-tick of driving
         self.min_gain = 0.0
         self.min_trip = 0.0
         self.idle_relief = 1.0
@@ -413,8 +413,6 @@ class Policy:
             go = False
             if not waiting and (len(ready) >= 5 or slack <= self.margin + 0.1 * T):
                 go = True
-            elif not waiting and tick - max(orders[o]["ready_at_tick"] for o in ready) >= 5:
-                go = True   # fully loaded for 5 ticks: more orders are unlikely to come soon enough
             elif waiting and not touched and slack <= self.margin + 0.1 * T and max(later) > tick + 3:
                 go = True
             if tick + T + 12 >= self.ticks:

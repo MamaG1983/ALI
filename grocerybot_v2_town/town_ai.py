@@ -124,33 +124,59 @@ class Roads:
         return self.hav(a, b) * self.k
 
     def fastest(self, src, dst, factor, closed):
-        """Traffic-aware fastest path src -> dst (node list) with the current traffic field."""
+        """Minimum modeled cost using bidirectional Dijkstra on directed roads."""
         if src == dst:
             return [src]
-        dist, prev = {src: 0.0}, {}
-        q = [(0.0, src)]
-        fwd, wait, pop, push = self.fwd, self.wait, heapq.heappop, heapq.heappush
-        while q:
-            c, n = pop(q)
-            if n == dst:
+        cost_f, cost_r = {src: 0.0}, {dst: 0.0}
+        prev, after = {}, {}
+        qf, qr = [(0.0, src)], [(0.0, dst)]
+        best, meet = math.inf, None
+        fwd, rev, wait = self.fwd, self.rev, self.wait
+        get_factor, pop, push = factor.get, heapq.heappop, heapq.heappush
+        inf = math.inf
+        while qf and qr:
+            # Stale heap heads must not hide the next unsettled distance.
+            while qf and qf[0][0] > cost_f[qf[0][1]]:
+                pop(qf)
+            while qr and qr[0][0] > cost_r[qr[0][1]]:
+                pop(qr)
+            if not qf or not qr or qf[0][0] + qr[0][0] >= best:
                 break
-            if c > dist[n]:
-                continue
-            w = wait.get(n, 0)
-            for b, s in fwd.get(n, ()):
-                if (n, b) in closed:
-                    continue
-                f = factor.get((n, b), 1.0)
-                nc = c + s / f + w
-                if nc < dist.get(b, 1e18):
-                    dist[b], prev[b] = nc, n
-                    push(q, (nc, b))
-        if dst not in prev:
+            if qf[0][0] <= qr[0][0]:
+                c, n = pop(qf)
+                w = wait.get(n, 0)
+                for b, seconds in fwd.get(n, ()):
+                    edge = (n, b)
+                    if edge in closed:
+                        continue
+                    nc = c + seconds / get_factor(edge, 1.0) + w
+                    if nc < cost_f.get(b, inf):
+                        cost_f[b], prev[b] = nc, n
+                        push(qf, (nc, b))
+                        joined = nc + cost_r.get(b, inf)
+                        if joined < best:
+                            best, meet = joined, b
+            else:
+                c, n = pop(qr)
+                for a, seconds in rev.get(n, ()):
+                    edge = (a, n)
+                    if edge in closed:
+                        continue
+                    nc = c + seconds / get_factor(edge, 1.0) + wait.get(a, 0)
+                    if nc < cost_r.get(a, inf):
+                        cost_r[a], after[a] = nc, n
+                        push(qr, (nc, a))
+                        joined = nc + cost_f.get(a, inf)
+                        if joined < best:
+                            best, meet = joined, a
+        if meet is None:
             return None
-        path = [dst]
+        path = [meet]
         while path[-1] != src:
             path.append(prev[path[-1]])
         path.reverse()
+        while path[-1] != dst:
+            path.append(after[path[-1]])
         return path
 
 

@@ -23,14 +23,17 @@ Samme som ranked-boten, men hvert svar har med `plan`: robotenes flyttinger fra 
 ticken gjentatt i 2 ticks (`TA_PLAN`). Går et svar tapt, fortsetter robotene samme vei
 i stedet for å stå stille. Ugyldige flyttinger avvises av serveren. Endringen: `plan.diff`.
 
-7 rangerte byer, seeds 11 og 12, mot reference (14 kamper):
+Bygget på ranked-boten slik den er nå (`lam` 5,5). 7 rangerte byer mot reference, 5 % tapte svar:
 
-| | Ingen tapte svar | 5 % tapte svar |
-|---|---:|---:|
-| Ranked-boten | 20 324 | 19 652 |
-| Med plan | 20 324 (identisk) | **20 080** |
+| Seeds | Uten plan | Med plan | Forskjell |
+|---|---:|---:|---:|
+| 11, 12 (14 kamper) | 20 055 | 20 007 | −48 |
+| 13, 14 (14 kamper) | 19 061 | 19 423 | +362 |
+| 11, 12 på `lam` 7-versjonen | 19 652 | 20 080 | +428 |
 
-Planen henter inn 64 % av tapet og endrer ingenting når alle svar kommer frem.
+Uten tapte svar er boten identisk (11, 12: 20 268 begge). Tapte svar koster 200–1 200
+poeng ved 5 %, og planen henter i snitt inn rundt 250 av dem, men med stor spredning.
+Gevinsten finnes bare hvis svar faktisk går tapt i ranked, og det vet vi ikke ennå.
 
 ## Selvspill, grunnlinje
 

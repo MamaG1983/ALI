@@ -18,6 +18,8 @@ _env = __import__("os").environ
 STALL = int(_env.get("TA_STALL", "20"))      # ticks without loading progress before a docked truck leaves with what is ready
 ROBOT_WD = int(_env.get("TA_RWD", "6"))      # ticks a robot with a task may stand still before it random-walks
 WAIT_OFF_BAYS = __import__("os").environ.get("TA_WAIT", "1") == "1"  # robots wait away from bays when their truck is out
+UNASSIGN_LOSS_POINTS = 5
+ENDGAME_MARGIN_TICKS = 12
 
 
 def log(*a):
@@ -276,6 +278,8 @@ class Policy:
         self.still = Counter()
         self.lastpos = {}
         self.wander = {}
+        self.rush_hint_tick = None
+        self.rush_hint = False
 
     # ---------- time estimates (ticks) ----------
     def mult(self, rush):
@@ -295,9 +299,23 @@ class Policy:
         return s * self.mult(rush) / self.ts
 
     def rush_at(self, tick):
+        if tick == self.rush_hint_tick:
+            return self.rush_hint
         r = self.rules
         clock = r["clock_start"] + (r["day_end"] - r["clock_start"]) * tick / self.ticks
         return any(a <= clock < b for a, b in r["rush_hours"])
+
+    def claim_efficiency(self, seq, depart, orders):
+        _seq, (pts, total_ticks, arrivals) = self.best_order(list(seq), depart, orders)
+        if arrivals and (total_ticks >= self.ticks - depart or arrivals[-1] >= self.ticks - 1):
+            pts = -50
+        return pts / max(1.0, total_ticks)
+
+    def unassign_loss(self, o, wait_arrival):
+        deadline = self.deadline(o)
+        on_time = self.points(o, deadline)
+        late = self.points(o, wait_arrival)
+        return max(0.0, on_time - late)
 
     def deadline(self, o):
         if o.get("deadline_tick") is not None:
@@ -356,6 +374,8 @@ class Policy:
             return None
         tick = st["tick"]
         t_start = time.time()
+        self.rush_hint_tick = tick
+        self.rush_hint = bool(st.get("rush_hour"))
         if self._pre is not None:
             for _ in range(PRECOMPUTE_STEPS):
                 try:
@@ -446,7 +466,13 @@ class Policy:
                 plans.pop(t["id"], None)
                 for oid in waiting:
                     if not orders[oid]["items_delivered"]:
-                        actions.append({"type": "unassign", "order": oid, "truck": t["id"]})
+                        o = orders[oid]
+                        deadline = self.deadline(o)
+                        wait_ready = ready_est(o)
+                        _, (_, _, wait_arrivals) = self.best_order([oid], wait_ready, orders)
+                        wait_arrival = wait_arrivals[-1] if wait_arrivals else tick + T
+                        if wait_arrival > deadline and self.unassign_loss(o, wait_arrival) > UNASSIGN_LOSS_POINTS:
+                            actions.append({"type": "unassign", "order": oid, "truck": t["id"]})
 
         # ---- claims: build the best batch for each claimable truck ----
         cands = [o for o in orders.values() if o["status"] == "open" and o["expires_tick"] > tick + 1]
@@ -476,10 +502,15 @@ class Policy:
                 for o in pool:
                     d = dep_with(len(o["items_required"]))
                     v = self.value([o["id"]], d, orders)
-                    best = max(best, (v, o["id"])) if best else (v, o["id"])
+                    eff = self.claim_efficiency([o["id"]], d, orders)
+                    expires = o["expires_tick"] - tick
+                    _, (_, total_ticks, arrivals) = self.best_order([o["id"]], d, orders)
+                    if expires <= 1 or arrivals[-1] >= self.ticks - 1 or d + total_ticks + ENDGAME_MARGIN_TICKS >= self.ticks:
+                        continue
+                    best = max(best, (eff, v, o["id"])) if best else (eff, v, o["id"])
                 if best is None:
                     continue
-                seed_v, seed = best
+                _seed_eff, seed_v, seed = best
                 # Grow from the seed; accept the batch if its total is positive.
                 seq, extra, added = [seed], len(orders[seed]["items_required"]), [seed]
                 cur = seed_v
@@ -492,6 +523,13 @@ class Policy:
                         continue
                     d = dep_with(extra + len(o["items_required"]))
                     v, s2 = self.insert_best(seq, o["id"], d, orders)
+                    _, (_, total_ticks, arrivals) = self.best_order(s2, d, orders)
+                    if o["expires_tick"] <= tick + 1:
+                        continue
+                    if arrivals and arrivals[-1] >= self.ticks - 1:
+                        continue
+                    if d + total_ticks + ENDGAME_MARGIN_TICKS >= self.ticks:
+                        continue
                     if best is None or v > best[0]:
                         best = (v, s2, o)
                 if best is None or best[0] - cur <= self.min_gain:

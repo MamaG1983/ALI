@@ -1,0 +1,15 @@
+20a21,23
+> PLAN_TICKS = int(__import__("os").environ.get("TA_PLAN", "2"))  # fallback action lists sent with each reply
+> 
+> 
+496c499,506
+<         return {"tick": tick, "actions": actions}
+---
+>         reply = {"tick": tick, "actions": actions}
+>         if PLAN_TICKS > 0:
+>             # Fallback if a reply is lost: keep robots walking the way they were going.
+>             # Planned actions are validated when they run; a move that no longer fits is rejected.
+>             moves = [a for a in actions if a.get("action", "").startswith("move_")]
+>             if moves:
+>                 reply["plan"] = [list(moves) for _ in range(PLAN_TICKS)]
+>         return reply

@@ -54,7 +54,7 @@ jobs:
           cd "$RUNNER_TEMP/bot/grocerybot-v2"
           python3 -u "$RUNNER_TEMP/grocerybot.pyz" practice --difficulty medium --seed 7
       - name: Meld på og spill ranked
-        if: github.event_name == 'schedule' || !inputs.practice
+        if: ${{ !inputs.practice }}
         env:
           GROCERYBOT_API_KEY: ${{ secrets.GROCERYBOT_API_KEY }}
           TZ: Europe/Oslo

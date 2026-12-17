@@ -10,9 +10,13 @@ on:
   workflow_dispatch:
     inputs:
       practice:
-        description: Kjør en lokal treningskamp uten API-nøkkel
+        description: Kjør en lokal benchmark i alle ranked-byene uten API-nøkkel
         type: boolean
         default: true
+      seeds:
+        description: Seeds for benchmarken (f.eks. 101-104 eller 1,4,9)
+        type: string
+        default: '101-104'
 
 permissions:
   contents: read
@@ -48,11 +52,22 @@ jobs:
           sha=974111109173084a99ad628aba794b55d9f0e6967f1af8d8ec11817010da719d
           curl -fsS --retry 3 --max-time 60 "https://grocerybot.no/grocerybot.pyz?sha256=$sha" -o grocerybot.pyz
           echo "$sha  grocerybot.pyz" | sha256sum --check
-      - name: Test boten i en treningskamp
+      - name: Benchmark i alle ranked-byene
         if: github.event_name == 'workflow_dispatch' && inputs.practice
+        env:
+          SEEDS: ${{ inputs.seeds }}
         run: |
+          # Ranked is played in a random qualifier town, never Kongsberg, so a single
+          # Kongsberg practice match says little. Score every ranked town on fixed seeds.
           cd "$RUNNER_TEMP/bot/grocerybot-v2"
-          python3 -u "$RUNNER_TEMP/grocerybot.pyz" practice --difficulty medium --seed 7
+          out="$RUNNER_TEMP/bench"
+          mkdir -p "$out"
+          for town in bergen bodo grimstad molde oslo tromso trondheim; do
+            python3 -u "$RUNNER_TEMP/grocerybot.pyz" benchmark --town "$town" \
+              --seeds "${SEEDS:-101-104}" --baseline none --json > "$out/$town.json" 2> "$out/$town.err" &
+          done
+          wait
+          python3 "$GITHUB_WORKSPACE/.github/scripts/bench_summary.py" "$out" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Meld på og spill ranked
         if: ${{ !inputs.practice }}
         env:

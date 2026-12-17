@@ -1,13 +1,12 @@
 name: Grocery Bot ranked
 on:
   # Ranked 15:00 and 19:00 Oslo time; check-in opens 15 minutes before.
-  # GitHub starts scheduled runs late or not at all, and the client exits at once when
-  # check-in is not open yet, so we start early (UTC, both winter and summer offsets)
-  # and the ranked step retries until it gets into the lobby.
+  # No GitHub cron: it started late or not at all, and its 8 early starts a day each
+  # waited up to 50 minutes and used up the Actions minutes. A Claude scheduled task
+  # starts this workflow with practice=false at 14:40 and 18:40 Oslo time instead,
+  # and only when no run of it is already active.
   # This workflow is the ONLY client that should use the API token: do not also run
   # grocerybot ranked from a Codespace or laptop, two clients fight over the seat.
-  schedule:
-    - cron: '7,27 12,13,16,17 * * *'
   workflow_dispatch:
     inputs:
       practice:
@@ -55,7 +54,7 @@ jobs:
           cd "$RUNNER_TEMP/bot/grocerybot-v2"
           python3 -u "$RUNNER_TEMP/grocerybot.pyz" practice --difficulty medium --seed 7
       - name: Meld på og spill ranked
-        if: github.event_name == 'schedule' || !inputs.practice
+        if: ${{ !inputs.practice }}
         env:
           GROCERYBOT_API_KEY: ${{ secrets.GROCERYBOT_API_KEY }}
           TZ: Europe/Oslo

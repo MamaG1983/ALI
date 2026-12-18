@@ -34,6 +34,13 @@ class ClaimTests(unittest.TestCase):
         claims=[a for a in policy.act(state)['actions'] if a.get('type')=='claim']
         self.assertEqual(claims,[{'type':'claim','order':'o1','truck':'t2'}])
 
+    def test_do_not_defer_to_truck_that_cannot_deliver_before_end(self):
+        policy, state = fixture()
+        state['tick'] = 578
+        state['orders'][0].update(released_tick=578, expires_tick=623, deadline_tick=650)
+        claims = [a for a in policy.act(state)['actions'] if a.get('type') == 'claim']
+        self.assertEqual(claims, [{'type':'claim','order':'o1','truck':'t1'}])
+
     def test_new_claims_reserve_picking_work(self):
         policy,state=fixture()
         policy.act(state)

@@ -6,8 +6,6 @@ on:
   # and the ranked step retries until it gets into the lobby.
   # This workflow is the ONLY client that should use the API token: do not also run
   # grocerybot ranked from a Codespace or laptop, two clients fight over the seat.
-  schedule:
-    - cron: '7,27 12,13,16,17 * * *'
   workflow_dispatch:
     inputs:
       practice:

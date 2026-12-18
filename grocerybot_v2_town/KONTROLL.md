@@ -76,3 +76,23 @@ kortere og raskere turer. Målt i prosess med motoren fra CLI 0.1.0, medium, mot
 Ranked spilles i lobbyer med flere spillere, der gevinsten er størst. I 2-spillerkamper
 er endringen nøytral. Forkastet: lam 4, 8 og 11, pick_rate, margin, flere kandidater og
 et reservelager av varer hos ledige roboter (−900 til −1 350).
+
+---
+
+## Versjon 18.12.2026 (lam 7,0 tatt inn i ranked-boten)
+
+Ranked-jobben bruker denne mappen, men lam 7,0 fra 14.12 lå bare i `grocerybot_v2/`.
+Ranked 18.12 (lam 5,5): 4. av 5, 18 769 poeng, 42 tapte kappløp om ordrer, rating −38.
+
+Målt med motoren fra CLI 0.1.0 (SHA-256 974111109173…), medium, 5 spillere
+(boten + 4 × reference), alle 7 rangerte byer, nye seeds 201–202 (14 kamper, parvis):
+
+| Variant | Snitt | Mot lam 5,5 | Bedre i | Tapte kappløp |
+|---|---:|---:|---:|---:|
+| lam 5,5 (forrige) | 23 204 | – | – | 18,1 |
+| **lam 7,0** | **23 638** | +434 (standardfeil 164) | 10 av 14 | 15,4 |
+| lam 7,0 + hopp over ferske ordrer en annen butikk når 25 % raskere | 23 813 | +610 (175) | 11 av 14 | 2,5 |
+
+Kappløpsfilteret kutter tapte kappløp kraftig, men gevinsten utover lam 7,0 er
++176 (standardfeil 224, bedre i 7 av 14), altså ikke påvist. Det er ikke tatt inn.
+Reference-motstandere er mye svakere enn ekte ranked-boter, så tallene er relative.

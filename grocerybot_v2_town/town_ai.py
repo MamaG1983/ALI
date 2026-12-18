@@ -280,6 +280,8 @@ class Policy:
         self.routed = {}
         self.tasks = {}          # robot id -> {"truck": tid, "picks": [(item_id, type)]}
         self.lam = 7.0            # points per truck-tick of driving (5.5 -> 7.0, measured 14.12 and 18.12)
+        self.claim_risk_weight = 2.0  # points per tick of losing claim travel advantage
+        self.claim_risk_cap = .45     # maximum fraction of order reward discounted
         self.min_gain = 0.0
         self.min_trip = 0.0
         self.idle_relief = 1.0
@@ -518,7 +520,7 @@ class Policy:
                 if mine is None or rival is None:
                     return 0.0
                 # A losing bid is less attractive than a similarly valuable safe order.
-                return min(.65 * o["reward"], 4.0 * max(0.0, mine - rival) / self.ts)
+                return min(self.claim_risk_cap * o["reward"], self.claim_risk_weight * max(0.0, mine - rival) / self.ts)
 
             def defer(o):
                 node = o["node"]
@@ -526,9 +528,17 @@ class Policy:
                 rival = rival_eta.get(node)
                 if mine is None or rival is None or mine <= rival + self.ts:
                     return False
-                # Let a later eligible truck bid if it has a clear winning position.
-                return any(own_eta.get(other, {}).get(node, math.inf) + self.ts / 2 < rival
-                           for other in future)
+                # Only defer to a truck that can both win and actually deliver.
+                # Claim ETA is not delivery ETA: a returning truck must first go home.
+                prep = tick + 7 + (self.backlog + len(o["items_required"])) / self.pick_rate
+                for other in future:
+                    if own_eta.get(other, {}).get(node, math.inf) + self.ts / 2 >= rival:
+                        continue
+                    dep = max(plans[other]["dep"], prep)
+                    arrive = self.simulate([o["id"]], dep, orders)[2][0]
+                    if arrive < self.ticks - 1:
+                        return True
+                return False
 
             pool = [o for o in cands if o["id"] not in taken and not defer(o)]
             if not pool:

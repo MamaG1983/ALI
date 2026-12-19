@@ -123,6 +123,37 @@ class Roads:
             return s
         return self.hav(a, b) * self.k
 
+    def claim_tree(self, sources, targets, factors, closed):
+        """Multi-source, current-traffic ETA to candidate delivery nodes.
+
+        Initial costs include the remaining part of a moving truck's edge.
+        Expected junction waits approximate the engine's time-dependent waits.
+        """
+        dist = {}
+        for node, seconds in sources:
+            dist[node] = min(dist.get(node, math.inf), seconds)
+        q = [(seconds, node) for node, seconds in dist.items()]
+        heapq.heapify(q)
+        remaining = set(targets)
+        found = {}
+        while q and remaining:
+            cost, node = heapq.heappop(q)
+            if cost != dist[node]:
+                continue
+            if node in remaining:
+                found[node] = cost
+                remaining.remove(node)
+            wait = self.wait.get(node, 0)
+            for nxt, seconds in self.fwd.get(node, ()):
+                edge = (node, nxt)
+                if edge in closed:
+                    continue
+                nc = cost + seconds / factors.get(edge, 1.0) + wait
+                if nc < dist.get(nxt, math.inf):
+                    dist[nxt] = nc
+                    heapq.heappush(q, (nc, nxt))
+        return found
+
     def fastest(self, src, dst, factor, closed):
         """Traffic-aware fastest path src -> dst (node list) with the current traffic field."""
         if src == dst:
@@ -249,6 +280,7 @@ class Policy:
         self.min_trip = 0.0
         self.idle_relief = 1.0
         self.max_cands = 40
+        self.claim_risk_weight = 18.0
         self.budget = 0.35
         self.margin = 4
         self.pick_eta = 12
@@ -427,75 +459,125 @@ class Policy:
                     if not orders[oid]["items_delivered"]:
                         actions.append({"type": "unassign", "order": oid, "truck": t["id"]})
 
-        # ---- claims: build the best batch for each claimable truck ----
-        cands = [o for o in orders.values() if o["status"] == "open" and o["expires_tick"] > tick + 1]
-        cands.sort(key=lambda o: o.get("drive_seconds", 1e9))
-        cands = cands[:self.max_cands]
-        taken = set()
-        for tid in sorted(plans, key=lambda k: (plans[k]["dep"], k)):
-            if time.time() - t_start > self.budget:
-                break
-            p = plans[tid]
-            if p["slots"] <= 0:
-                continue
-            pool = [o for o in cands if o["id"] not in taken]
-            if not pool:
-                break
-            dep0 = p["dep"]
-
-            def dep_with(extra):
-                return max(dep0, tick + 7 + (self.backlog + extra) / self.pick_rate)
-
-            seq = list(p["seq"])
-            base = self.value(seq, dep0, orders) if seq else 0.0
-            added, extra = [], 0
-            if not seq:
-                # Seed: the order (or nearby pair) giving the best stand-alone trip value.
-                best = None
-                for o in pool:
-                    d = dep_with(len(o["items_required"]))
-                    v = self.value([o["id"]], d, orders)
-                    best = max(best, (v, o["id"])) if best else (v, o["id"])
-                if best is None:
-                    continue
-                seed_v, seed = best
-                # Grow from the seed; accept the batch if its total is positive.
-                seq, extra, added = [seed], len(orders[seed]["items_required"]), [seed]
-                cur = seed_v
-            else:
-                cur = base
-            while len(seq) < len(p["seq"]) + p["slots"] and len(seq) < 5:
-                best = None
-                for o in pool:
-                    if o["id"] in added:
-                        continue
-                    d = dep_with(extra + len(o["items_required"]))
-                    v, s2 = self.insert_best(seq, o["id"], d, orders)
-                    if best is None or v > best[0]:
-                        best = (v, s2, o)
-                if best is None or best[0] - cur <= self.min_gain:
-                    break
-                cur, seq = best[0], best[1]
-                added.append(best[2]["id"])
-                extra += len(best[2]["items_required"])
-            if not added:
-                continue
-            if not p["seq"]:
-                # An idle truck's time is cheap: accept a weaker first trip when many trucks wait.
-                idle = sum(1 for t in trucks if t["status"] == "docked" and not t["queue"])
-                T_est = self.best_order(seq, dep_with(extra), orders)[1][1]
-                if cur + self.lam * T_est * self.idle_relief * max(0, idle - 1) / 4 <= self.min_trip:
-                    continue
-            for oid in added:
-                actions.append({"type": "claim", "order": oid, "truck": tid})
-                taken.add(oid)
-            p["seq"] = seq
+        # ---- claims: competition-aware truck/order assignment ----
+        actions.extend(self.claims(st, plans, trucks, orders, t_start))
 
         # ---- shop robots ----
         actions.extend(self.robots(st, trucks, orders, dispatched))
         # ---- routes ----
         actions.extend(self.routes(st, trucks, orders))
         return {"tick": tick, "actions": actions}
+
+    def claim_source(self, truck):
+        edge = truck.get("edge")
+        if edge:
+            edge = tuple(edge)
+            remaining = self.roads.base.get(edge, 0.0) * (1 - truck.get("progress", 0.0))
+            return edge[1], remaining / self.factor.get(edge, 1.0)
+        return truck["node"], 0.0
+
+    def claim_penalties(self, st, plans, trucks, candidates):
+        """Soft risk, not a rejection filter: rival queues/capacity are private."""
+        rivals = [t for t in st["trucks"] if t["owner"] != self.me
+                  and t["status"] in ("docked", "returning")]
+        if not rivals:
+            return {}
+        targets = {o["node"] for o in candidates}
+        closed = {tuple(e) for ev in st.get("events", []) for e in ev.get("edges", [])}
+        rival_eta = self.roads.claim_tree(
+            [self.claim_source(t) for t in rivals], targets, self.factor, closed)
+        own_cache, penalties = {}, {}
+        for t in trucks:
+            tid = t["id"]
+            if tid not in plans or plans[tid]["slots"] <= 0:
+                continue
+            source = self.claim_source(t)
+            if source not in own_cache:
+                own_cache[source] = self.roads.claim_tree([source], targets, self.factor, closed)
+            times = own_cache[source]
+            for o in candidates:
+                ours, theirs = times.get(o["node"]), rival_eta.get(o["node"])
+                if ours is None:
+                    penalties[tid, o["id"]] = self.claim_risk_weight
+                elif theirs is not None:
+                    # Arrival ties and modest disadvantages are uncertain, not fatal.
+                    gap = (ours - theirs) / max(ours, theirs, 20.0)
+                    penalties[tid, o["id"]] = self.claim_risk_weight * min(1.0, max(0.0, 0.2 + gap))
+        return penalties
+
+    def claims(self, st, plans, trucks, orders, t_start):
+        tick = st["tick"]
+        cands = [o for o in orders.values() if o["status"] == "open" and o["expires_tick"] > tick + 1]
+        cands.sort(key=lambda o: (o.get("drive_seconds", 1e9), o["id"]))
+        cands = cands[:self.max_cands]
+        active = {tid for tid, p in plans.items() if p["slots"] > 0}
+        if not cands or not active:
+            return []
+        risk = self.claim_penalties(st, plans, trucks, cands)
+        actions, taken, reserved_work = [], set(), 0
+        idle = sum(1 for t in trucks if t["status"] == "docked" and not t["queue"])
+
+        def departure(p, extra):
+            return max(p["dep"], tick + 7 + (self.backlog + reserved_work + extra) / self.pick_rate)
+
+        # Compare all available trucks on the same pool before choosing the next batch.
+        # Each accepted proposal adds its workload before evaluating the next truck.
+        while active and time.time() - t_start <= self.budget:
+            pool = [o for o in cands if o["id"] not in taken]
+            if not pool:
+                break
+            chosen = None
+            for tid in sorted(active):
+                p = plans[tid]
+                seq = p["seq"]
+                base = self.value(seq, p["dep"], orders) if seq else 0.0
+                for o in pool:
+                    oid = o["id"]
+                    d = departure(p, len(o["items_required"]))
+                    v, _ = self.insert_best(seq, oid, d, orders)
+                    marginal = v - base - risk.get((tid, oid), 0.0)
+                    # Prefer earlier departure only as a deterministic tie-break.
+                    key = (marginal, -d, tid, oid)
+                    if chosen is None or key > chosen[0]:
+                        chosen = (key, tid)
+            if chosen is None:
+                break
+            tid = chosen[1]
+            active.remove(tid)
+            p, seq = plans[tid], list(plans[tid]["seq"])
+            cur = self.value(seq, p["dep"], orders) if seq else 0.0
+            added, extra, accumulated_risk = [], 0, 0.0
+            while len(added) < p["slots"] and len(seq) < 5:
+                best = None
+                for o in pool:
+                    oid = o["id"]
+                    if oid in added:
+                        continue
+                    d = departure(p, extra + len(o["items_required"]))
+                    v, s2 = self.insert_best(seq, oid, d, orders)
+                    penalty = risk.get((tid, oid), 0.0)
+                    adjusted = v - accumulated_risk - penalty
+                    key = (adjusted, oid)
+                    if best is None or key > best[0]:
+                        best = key, s2, o, penalty
+                if best is None or (seq and best[0][0] - cur <= self.min_gain):
+                    break
+                cur, seq = best[0][0], best[1]
+                added.append(best[2]["id"])
+                extra += len(best[2]["items_required"])
+                accumulated_risk += best[3]
+            if not added:
+                continue
+            if not p["seq"]:
+                T_est = self.best_order(seq, departure(p, extra), orders)[1][1]
+                if cur + self.lam * T_est * self.idle_relief * max(0, idle - 1) / 4 <= self.min_trip:
+                    continue
+            for oid in added:
+                actions.append({"type": "claim", "order": oid, "truck": tid})
+                taken.add(oid)
+            reserved_work += extra
+            p["seq"] = seq
+        return actions
 
     def value(self, seq, dep, orders):
         _, (pts, T, _) = self.best_order(list(seq), dep, orders)
@@ -515,7 +597,7 @@ class Policy:
     def update_traffic(self, st):
         tr = st.get("traffic") or {}
         slow = tr.get("slow_edges") or []
-        key = (len(slow), tuple(slow[0]) if slow else None, tuple(slow[-1]) if slow else None, bool(st.get("rush_hour")))
+        key = (st["tick"] // self.rules.get("traffic", {}).get("every", 20), len(slow), tuple(slow[0]) if slow else None, tuple(slow[-1]) if slow else None, bool(st.get("rush_hour")))
         if key != self.factor_key:
             self.factor = {(a, b): f for a, b, f in slow}
             self.factor_key = key
@@ -755,3 +837,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

@@ -1,11 +1,15 @@
 name: Grocery Bot ranked
 on:
   # Ranked 15:00 and 19:00 Oslo time; check-in opens 15 minutes before.
-  # GitHub starts scheduled runs late or not at all, and the client exits at once when
-  # check-in is not open yet, so we start early (UTC, both winter and summer offsets)
-  # and the ranked step retries until it gets into the lobby.
+  # Start 20 minutes before check-in opens, using Europe/Oslo for automatic CET/CEST shifts.
+  # GitHub may delay scheduled runs; the ranked step retries until it gets into the lobby.
   # This workflow is the ONLY client that should use the API token: do not also run
   # grocerybot ranked from a Codespace or laptop, two clients fight over the seat.
+  schedule:
+    - cron: '40 14 * * *'
+      timezone: 'Europe/Oslo'
+    - cron: '40 18 * * *'
+      timezone: 'Europe/Oslo'
   workflow_dispatch:
     inputs:
       practice:

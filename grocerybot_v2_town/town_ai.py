@@ -123,6 +123,41 @@ class Roads:
             return s
         return self.hav(a, b) * self.k
 
+    def claim_times(self, sources, goals, factor, closed, until):
+        """Approximate current travel seconds, starting at one or more trucks.
+
+        Uses only observed traffic/closures and expected signal waits. A bounded
+        search returns only settled destinations; missing estimates are unknown.
+        """
+        dist = {}
+        q = []
+        for node, remaining in sources:
+            if remaining < dist.get(node, math.inf):
+                dist[node] = remaining
+                heapq.heappush(q, (remaining, node))
+        pending = set(goals)
+        result = {}
+        steps = 0
+        while q and pending:
+            if steps % 64 == 0 and time.monotonic() >= until:
+                break
+            steps += 1
+            cost, node = heapq.heappop(q)
+            if cost != dist[node]:
+                continue
+            if node in pending:
+                result[node] = cost
+                pending.remove(node)
+            wait = self.wait.get(node, 0)
+            for dest, seconds in self.fwd.get(node, ()):
+                if (node, dest) in closed:
+                    continue
+                nc = cost + seconds / factor.get((node, dest), 1.0) + wait
+                if nc < dist.get(dest, math.inf):
+                    dist[dest] = nc
+                    heapq.heappush(q, (nc, dest))
+        return result
+
     def fastest(self, src, dst, factor, closed):
         """Traffic-aware fastest path src -> dst (node list) with the current traffic field."""
         if src == dst:
@@ -245,6 +280,8 @@ class Policy:
         self.routed = {}
         self.tasks = {}          # robot id -> {"truck": tid, "picks": [(item_id, type)]}
         self.lam = 7.0            # points per truck-tick of driving (5.5 -> 7.0, measured 14.12 and 18.12)
+        self.claim_risk_weight = 2.0  # points per tick of losing claim travel advantage
+        self.claim_risk_cap = .45     # maximum fraction of order reward discounted
         self.min_gain = 0.0
         self.min_trip = 0.0
         self.idle_relief = 1.0
@@ -339,6 +376,41 @@ class Policy:
                 best = (v, s)
         return best
 
+    def claim_competition(self, st, plans, candidates):
+        """Server contests use current truck position, not future departure.
+
+        Rival queues are private, so eligible-looking rivals are a conservative
+        estimate, not proof that they can or will claim a particular order.
+        """
+        rivals = [t for t in st["trucks"] if t["owner"] != self.me
+                  and t["status"] in ("docked", "returning")]
+        if not rivals or not candidates or not plans:
+            return {}, {}
+        goals = {o["node"] for o in candidates}
+        factor = {(a, b): f for a, b, f in st.get("traffic", {}).get("slow_edges", [])}
+        closed = {tuple(e) for ev in st.get("events", []) for e in ev.get("edges", [])}
+        until = time.monotonic() + .10
+
+        def anchor(t):
+            edge = t.get("edge")
+            if not edge:
+                return t["node"], 0.0
+            a, b = edge
+            rem = 1 - min(1.0, max(0.0, t.get("progress", 0)))
+            return b, rem * self.roads.base.get((a, b), 0) / factor.get((a, b), 1.0)
+
+        rival_eta = self.roads.claim_times([anchor(t) for t in rivals], goals, factor, closed, until)
+        own_eta, cache = {}, {}
+        for t in st["trucks"]:
+            tid = t["id"]
+            if t["owner"] != self.me or tid not in plans or plans[tid]["slots"] <= 0:
+                continue
+            node, remaining = anchor(t)
+            if node not in cache:
+                cache[node] = self.roads.claim_times([(node, 0.0)], goals, factor, closed, until)
+            own_eta[tid] = {dest: seconds + remaining for dest, seconds in cache[node].items()}
+        return own_eta, rival_eta
+
     # ---------- main ----------
     def act(self, st):
         if st.get("type") != "state":
@@ -432,15 +504,45 @@ class Policy:
         cands.sort(key=lambda o: o.get("drive_seconds", 1e9))
         cands = cands[:self.max_cands]
         taken = set()
+        own_eta, rival_eta = self.claim_competition(st, plans, cands)
+        future = {tid for tid, p in plans.items() if p["slots"] > 0}
         for tid in sorted(plans, key=lambda k: (plans[k]["dep"], k)):
+            future.discard(tid)
             if time.time() - t_start > self.budget:
                 break
             p = plans[tid]
             if p["slots"] <= 0:
                 continue
-            pool = [o for o in cands if o["id"] not in taken]
+            def drawback(o):
+                node = o["node"]
+                mine = own_eta.get(tid, {}).get(node)
+                rival = rival_eta.get(node)
+                if mine is None or rival is None:
+                    return 0.0
+                # A losing bid is less attractive than a similarly valuable safe order.
+                return min(self.claim_risk_cap * o["reward"], self.claim_risk_weight * max(0.0, mine - rival) / self.ts)
+
+            def defer(o):
+                node = o["node"]
+                mine = own_eta.get(tid, {}).get(node)
+                rival = rival_eta.get(node)
+                if mine is None or rival is None or mine <= rival + self.ts:
+                    return False
+                # Only defer to a truck that can both win and actually deliver.
+                # Claim ETA is not delivery ETA: a returning truck must first go home.
+                prep = tick + 7 + (self.backlog + len(o["items_required"])) / self.pick_rate
+                for other in future:
+                    if own_eta.get(other, {}).get(node, math.inf) + self.ts / 2 >= rival:
+                        continue
+                    dep = max(plans[other]["dep"], prep)
+                    arrive = self.simulate([o["id"]], dep, orders)[2][0]
+                    if arrive < self.ticks - 1:
+                        return True
+                return False
+
+            pool = [o for o in cands if o["id"] not in taken and not defer(o)]
             if not pool:
-                break
+                continue
             dep0 = p["dep"]
 
             def dep_with(extra):
@@ -454,7 +556,7 @@ class Policy:
                 best = None
                 for o in pool:
                     d = dep_with(len(o["items_required"]))
-                    v = self.value([o["id"]], d, orders)
+                    v = self.value([o["id"]], d, orders) - drawback(o)
                     best = max(best, (v, o["id"])) if best else (v, o["id"])
                 if best is None:
                     continue
@@ -471,6 +573,7 @@ class Policy:
                         continue
                     d = dep_with(extra + len(o["items_required"]))
                     v, s2 = self.insert_best(seq, o["id"], d, orders)
+                    v -= drawback(o) + sum(drawback(orders[oid]) for oid in added)
                     if best is None or v > best[0]:
                         best = (v, s2, o)
                 if best is None or best[0] - cur <= self.min_gain:
@@ -490,6 +593,9 @@ class Policy:
                 actions.append({"type": "claim", "order": oid, "truck": tid})
                 taken.add(oid)
             p["seq"] = seq
+            # Commit virtual picking demand before pricing the next truck's trip.
+            # Next tick, rebuild from confirmed queues so rejected claims disappear.
+            self.backlog += extra
 
         # ---- shop robots ----
         actions.extend(self.robots(st, trucks, orders, dispatched))
@@ -755,3 +861,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

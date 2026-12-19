@@ -1,0 +1,138 @@
+[
+  {
+    "town": "molde",
+    "seed": 41,
+    "module": "town_ai_backlog",
+    "opponents": "reference",
+    "score": 22293,
+    "delivered": 187,
+    "on_time": 124,
+    "claims": 218,
+    "contested": 24,
+    "rejected": {
+      "Contested claim won by another action": 24
+    },
+    "max_ms": 276.5,
+    "over_750ms": 0,
+    "seconds": 58.2
+  },
+  {
+    "town": "molde",
+    "seed": 41,
+    "module": "town_ai_base",
+    "opponents": "reference",
+    "score": 22841,
+    "delivered": 192,
+    "on_time": 132,
+    "claims": 212,
+    "contested": 14,
+    "rejected": {
+      "Contested claim won by another action": 14
+    },
+    "max_ms": 356.5,
+    "over_750ms": 0,
+    "seconds": 101.8
+  },
+  {
+    "town": "molde",
+    "seed": 41,
+    "module": "town_ai_joint",
+    "opponents": "reference",
+    "score": 21612,
+    "delivered": 184,
+    "on_time": 118,
+    "claims": 211,
+    "contested": 15,
+    "rejected": {
+      "Contested claim won by another action": 15
+    },
+    "max_ms": 361.6,
+    "over_750ms": 0,
+    "seconds": 73.5
+  },
+  {
+    "town": "molde",
+    "seed": 41,
+    "module": "town_ai_risk",
+    "opponents": "reference",
+    "score": 22588,
+    "delivered": 188,
+    "on_time": 145,
+    "claims": 216,
+    "contested": 24,
+    "rejected": {
+      "Contested claim won by another action": 24
+    },
+    "max_ms": 197.4,
+    "over_750ms": 0,
+    "seconds": 87.2
+  },
+  {
+    "town": "molde",
+    "seed": 42,
+    "module": "town_ai_backlog",
+    "opponents": "reference",
+    "score": 24185,
+    "delivered": 198,
+    "on_time": 133,
+    "claims": 215,
+    "contested": 16,
+    "rejected": {
+      "Contested claim won by another action": 16
+    },
+    "max_ms": 139.2,
+    "over_750ms": 0,
+    "seconds": 69.0
+  },
+  {
+    "town": "molde",
+    "seed": 42,
+    "module": "town_ai_base",
+    "opponents": "reference",
+    "score": 24577,
+    "delivered": 202,
+    "on_time": 148,
+    "claims": 219,
+    "contested": 15,
+    "rejected": {
+      "Contested claim won by another action": 15
+    },
+    "max_ms": 553.6,
+    "over_750ms": 0,
+    "seconds": 133.4
+  },
+  {
+    "town": "molde",
+    "seed": 42,
+    "module": "town_ai_joint",
+    "opponents": "reference",
+    "score": 24150,
+    "delivered": 199,
+    "on_time": 130,
+    "claims": 222,
+    "contested": 18,
+    "rejected": {
+      "Contested claim won by another action": 18
+    },
+    "max_ms": 156.1,
+    "over_750ms": 0,
+    "seconds": 50.0
+  },
+  {
+    "town": "molde",
+    "seed": 42,
+    "module": "town_ai_risk",
+    "opponents": "reference",
+    "score": 23093,
+    "delivered": 190,
+    "on_time": 133,
+    "claims": 213,
+    "contested": 19,
+    "rejected": {
+      "Contested claim won by another action": 19
+    },
+    "max_ms": 365.0,
+    "over_750ms": 0,
+    "seconds": 91.1
+  }
+]

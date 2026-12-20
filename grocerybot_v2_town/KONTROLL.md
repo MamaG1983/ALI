@@ -96,3 +96,22 @@ Målt med motoren fra CLI 0.1.0 (SHA-256 974111109173…), medium, 5 spillere
 Kappløpsfilteret kutter tapte kappløp kraftig, men gevinsten utover lam 7,0 er
 +176 (standardfeil 224, bedre i 7 av 14), altså ikke påvist. Det er ikke tatt inn.
 Reference-motstandere er mye svakere enn ekte ranked-boter, så tallene er relative.
+
+---
+
+## Versjon 20.12.2026 (lam 7,0 → 6,0)
+
+Målt i lobbyer med 5 kopier av ranked-boten (kandidaten i ett sete, dagens bot i de fire
+andre), alle 7 rangerte byer, medium, motoren fra CLI 0.1.0. Plass 1 er best.
+
+| Lam | Seeds 31–32 (14 lobbyer): plass / poeng | Seeds 41–43 (21 nye lobbyer): plass / poeng |
+|---|---|---|
+| 5,0 | 2,93 / 19 714 | |
+| 5,5 | 2,79 / 19 902 | |
+| **6,0** | **2,29 / 20 381** | **3,19 / 19 666** |
+| 6,5 | 2,43 / 20 105 | |
+| 7,0 (før) | 2,93 / 20 019 | 3,62 / 19 404 |
+| 8,5 | 3,57 / 18 900 | |
+
+På de nye seedene var lam 6 bedre plassert i 8 lobbyer, dårligere i 2 og lik i 11.
+Ekte ranked (16.–19.12, lam 7): plass 4/9, 2/8, 4/5, 1/8, 9/9, 5/9.

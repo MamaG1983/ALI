@@ -6,10 +6,10 @@ on:
   # This workflow is the ONLY client that should use the API token: do not also run
   # grocerybot ranked from a Codespace or laptop, two clients fight over the seat.
   schedule:
-    - cron: '35 14 * * *'
-      timezone: 'Europe/Oslo'
-    - cron: '35 18 * * *'
-      timezone: 'Europe/Oslo'
+    # GitHub schedule expressions run in UTC. These hourly windows cover both
+    # CET and CEST; the gate below selects 14:50 and 18:50 Europe/Oslo.
+    - cron: '50 12-14 * * *'
+    - cron: '50 16-18 * * *'
   workflow_dispatch:
     inputs:
       practice:
@@ -51,13 +51,20 @@ jobs:
           fi
       - name: Klargjør v2-boten
         run: |
+          set -euo pipefail
           mkdir -p "$RUNNER_TEMP/bot"
-          # Best measured bot first (PR #9), else the patched town_ai from PR #8.
-          if [ -f grocerybot_v2_town/town_ai.py ]; then src=grocerybot_v2_town; else src=grocerybot/v2_town; fi
+          # Prefer the currently measured town bot, then the repository fallback.
+          if [ -f grocerybot_v2_town/town_ai.py ] && [ -f grocerybot_v2_town/grocerybot.toml ]; then
+            src=grocerybot_v2_town
+          elif [ -f grocerybot/v2_town/town_ai.py ] && [ -f grocerybot/v2_town/grocerybot.toml ]; then
+            src=grocerybot/v2_town
+          else
+            echo "::error::Fant ingen gyldig grocerybot-v2-kilde i repoet."
+            exit 1
+          fi
           echo "Bot folder: $src"
           cp -r "$src" "$RUNNER_TEMP/bot/grocerybot-v2"
           cd "$RUNNER_TEMP/bot/grocerybot-v2"
-          test -f grocerybot.toml
           python3 -m py_compile town_ai.py
       - name: Last ned og kontroller spillklienten
         run: |
@@ -65,45 +72,63 @@ jobs:
           sha=974111109173084a99ad628aba794b55d9f0e6967f1af8d8ec11817010da719d
           curl -fsS --retry 3 --max-time 60 "https://grocerybot.no/grocerybot.pyz?sha256=$sha" -o grocerybot.pyz
           echo "$sha  grocerybot.pyz" | sha256sum --check
+      - name: Kontroller norsk planlagt tid
+        id: window
+        if: github.event_name == 'schedule'
+        env:
+          TZ: Europe/Oslo
+        run: |
+          set -euo pipefail
+          current="$(date '+%H:%M')"
+          hour="${current%:*}"
+          minute="${current#*:}"
+          now=$((10#$hour * 60 + 10#$minute))
+          if (( now >= 885 && now <= 910 )) || (( now >= 1125 && now <= 1150)); then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "Utgående UTC-planlagt kjøring nådde ikke 14:50 eller 18:50 Oslo-tid ($current)."
+          fi
       - name: Benchmark i alle ranked-byene
         if: github.event_name == 'workflow_dispatch' && inputs.practice
         env:
           SEEDS: ${{ inputs.seeds }}
         run: |
+          set -euo pipefail
+          if [[ ! "$SEEDS" =~ ^[0-9]+([-.,][0-9]+)*$ ]]; then
+            echo "::error::Ugyldig seed-list: bruk for eksempel 101-104 eller 1,4,9."
+            exit 1
+          fi
           # Ranked is played in a random qualifier town, never Kongsberg, so a single
           # Kongsberg practice match says little. Score every ranked town on fixed seeds.
           cd "$RUNNER_TEMP/bot/grocerybot-v2"
           out="$RUNNER_TEMP/bench"
           mkdir -p "$out"
+          failed=0
+          declare -a pids=()
           for town in bergen bodo grimstad molde oslo tromso trondheim; do
             python3 -u "$RUNNER_TEMP/grocerybot.pyz" benchmark --town "$town" \
               --seeds "${SEEDS:-101-104}" --baseline none --json > "$out/$town.json" 2> "$out/$town.err" &
+            pids+=("$!")
           done
-          wait
+          for pid in "${pids[@]}"; do
+            if ! wait "$pid"; then
+              failed=1
+            fi
+          done
+          if [ "$failed" -ne 0 ]; then
+            echo "::error::Én eller flere benchmark-kampanjer feilet."
+            cat "$out"/*.err >&2
+            exit 1
+          fi
           python3 "$GITHUB_WORKSPACE/.github/scripts/bench_summary.py" "$out" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Meld på og spill ranked
-        if: github.event_name == 'schedule' || !inputs.practice
+        if: (github.event_name == 'workflow_dispatch' && !inputs.practice) || (github.event_name == 'schedule' && steps.window.outputs.run == 'true')
         env:
           GROCERYBOT_API_KEY: ${{ secrets.GROCERYBOT_API_KEY }}
           TZ: Europe/Oslo
-          SCHEDULE_CRON: ${{ github.event.schedule }}
         run: |
-          if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
-            case "$SCHEDULE_CRON" in
-              '35 14 * * *') slot_start=875; slot_end=900 ;;
-              '35 18 * * *') slot_start=1115; slot_end=1140 ;;
-              *) echo "::error::Ukjent planlagt cron: $SCHEDULE_CRON"; exit 1 ;;
-            esac
-            hour=$(date +%H)
-            minute=$(date +%M)
-            now_minutes=$((10#$hour * 60 + 10#$minute))
-            if (( now_minutes < slot_start || now_minutes >= slot_end )); then
-              message="GitHub startet schedule '$SCHEDULE_CRON' kl. $(date '+%H:%M %Z'), utenfor dagens ranked-vindu. Hopper over for å unngå å spille feil slot."
-              echo "::warning::$message"
-              echo "$message Ingen kamp ble spilt." >> "$GITHUB_STEP_SUMMARY"
-              exit 0
-            fi
-          fi
+          set -euo pipefail
           if [ -z "$GROCERYBOT_API_KEY" ]; then
             echo "::error::GROCERYBOT_API_KEY mangler i Actions secrets."
             exit 1

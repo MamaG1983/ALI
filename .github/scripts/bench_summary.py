@@ -11,11 +11,17 @@ rows = []
 for f in sorted(pathlib.Path(sys.argv[1]).glob("*.json")):
     try:
         data = json.loads(f.read_text())
-    except (OSError, ValueError):
+        rs = data["rows"]
+        if not isinstance(rs, list) or not rs:
+            raise ValueError("rows is missing or empty")
+        sc = [r["score"] for r in rs]
+        for r in rs:
+            r["delivered"]
+            r["onTime"]
+            r["missedTicks"]
+    except (OSError, ValueError, KeyError, TypeError):
         print(f"| {f.stem} | feilet | | | | |")
         continue
-    rs = data["rows"]
-    sc = [r["score"] for r in rs]
     rows.append(sc)
     print_row = (
         f"| {f.stem} | {sum(sc) / len(sc):,.0f} | {min(sc):,} "

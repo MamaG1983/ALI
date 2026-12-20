@@ -2,7 +2,7 @@ name: Grocery Bot ranked
 on:
   # Ranked 15:00 and 19:00 Oslo time; check-in opens 15 minutes before.
   # Start 10 minutes before check-in opens, using Europe/Oslo for automatic CET/CEST shifts.
-  # GitHub may delay scheduled runs; the ranked step retries until it gets into the lobby.
+  # GitHub may delay scheduled runs; if one misses its slot, skip it instead of waiting for tomorrow.
   # This workflow is the ONLY client that should use the API token: do not also run
   # grocerybot ranked from a Codespace or laptop, two clients fight over the seat.
   schedule:
@@ -76,7 +76,24 @@ jobs:
         env:
           GROCERYBOT_API_KEY: ${{ secrets.GROCERYBOT_API_KEY }}
           TZ: Europe/Oslo
+          SCHEDULE_CRON: ${{ github.event.schedule }}
         run: |
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
+            case "$SCHEDULE_CRON" in
+              '35 14 * * *') slot_start=875; slot_end=900 ;;
+              '35 18 * * *') slot_start=1115; slot_end=1140 ;;
+              *) echo "::error::Ukjent planlagt cron: $SCHEDULE_CRON"; exit 1 ;;
+            esac
+            hour=$(date +%H)
+            minute=$(date +%M)
+            now_minutes=$((10#$hour * 60 + 10#$minute))
+            if (( now_minutes < slot_start || now_minutes >= slot_end )); then
+              message="GitHub startet schedule '$SCHEDULE_CRON' kl. $(date '+%H:%M %Z'), utenfor dagens ranked-vindu. Hopper over for å unngå å spille feil slot."
+              echo "::warning::$message"
+              echo "$message Ingen kamp ble spilt." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+          fi
           if [ -z "$GROCERYBOT_API_KEY" ]; then
             echo "::error::GROCERYBOT_API_KEY mangler i Actions secrets."
             exit 1

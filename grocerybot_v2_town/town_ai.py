@@ -731,13 +731,124 @@ class Policy:
         acts.append({"bot": bid, "action": mv})
 
 
+class Diag:
+    """Read-only match statistics, printed to stderr at game over. Never affects play:
+    it runs after each reply is sent, and any error just switches it off."""
+    BUCKETS = (200, 400, 700)          # free-flow seconds from our shop
+
+    def __init__(self, start):
+        self.me = start["you"]
+        self.open = {}                 # order id -> (released_tick, drive_seconds) while open
+        self.fate = Counter()          # (bucket, ours|rival|expired)
+        self.rival_age = []            # ticks from release to a rival claim
+        self.our_age = []              # ticks from release to our claim
+        self.claimed = {}              # our claims sent last tick: order -> age
+        self.lost = Counter()          # bucket of contested losses
+        self.lost_age = Counter()      # release age of contested losses (0, 1, 2+)
+        self.truck = Counter()         # truck-ticks per state
+        self.trips = []                # orders per dispatched trip
+        self.scores = {}
+        self.expires = {}              # order id -> expires_tick
+
+    def bucket(self, secs):
+        return sum(secs >= b for b in self.BUCKETS)
+
+    def update(self, st, reply):
+        tick = st["tick"]
+        mine = {o["id"] for o in st["orders"] if o.get("by") == self.me}
+        now_open = {o["id"]: o for o in st["orders"] if o["status"] == "open"}
+        for oid, (rel, secs) in list(self.open.items()):
+            if oid in now_open:
+                continue
+            b = self.bucket(secs)
+            if oid in mine:
+                self.fate[b, "ours"] += 1
+            elif tick >= self.expires.get(oid, 1e9):
+                self.fate[b, "expired"] += 1
+            else:
+                self.fate[b, "rival"] += 1
+                self.rival_age.append(tick - 1 - rel)
+            del self.open[oid]
+        for oid, o in now_open.items():
+            if oid not in self.open:
+                self.open[oid] = (o["released_tick"], o.get("drive_seconds") or 1e9)
+                self.expires[oid] = o["expires_tick"]
+        lost_now = sum(r.get("reason", "").startswith("Contested") for r in st.get("rejected") or [])
+        if self.claimed:
+            won = {oid for oid in self.claimed if oid in mine}
+            for oid, (age, secs) in self.claimed.items():
+                if oid in won:
+                    self.our_age.append(age)
+                elif oid not in now_open:
+                    self.lost[self.bucket(secs)] += 1
+                    self.lost_age[min(age, 2)] += 1
+        self.lost_reported = getattr(self, "lost_reported", 0) + lost_now
+        self.claimed = {}
+        orders = {o["id"]: o for o in st["orders"]}
+        for a in (reply or {}).get("actions", []):
+            if a.get("type") == "claim" and a.get("order") in now_open:
+                o = now_open[a["order"]]
+                self.claimed[a["order"]] = (tick - o["released_tick"], o.get("drive_seconds") or 1e9)
+            elif a.get("type") == "dispatch":
+                self.trips.append(len(a.get("stops", [])))
+        for t in st["trucks"]:
+            if t["owner"] != self.me:
+                continue
+            if t["status"] == "docked":
+                q = [orders[o] for o in t["queue"] if o in orders]
+                if not q:
+                    s = "docked_empty"
+                elif all(o.get("ready_at_tick") is not None for o in q):
+                    s = "docked_ready"
+                else:
+                    s = "docked_loading"
+            else:
+                s = "returning" if t.get("returning") else "out"
+            self.truck[s] += 1
+        if tick % 150 == 149 or tick in (59, 99):
+            sc = st.get("scores") or {}
+            top = max((v for k, v in sc.items() if k != self.me), default=0)
+            self.scores[tick + 1] = (sc.get(self.me, 0), top)
+
+    def report(self, msg):
+        def med(xs):
+            return sorted(xs)[len(xs) // 2] if xs else None
+        names = ["<200s", "200-400s", "400-700s", ">700s"]
+        log("DIAG ---- match statistics (read-only, no effect on play) ----")
+        for b, n in enumerate(names):
+            tot = sum(self.fate[b, k] for k in ("ours", "rival", "expired"))
+            log(f"DIAG orders {n:>9}: {tot:4d} released  ours {self.fate[b, 'ours']:4d}  rival {self.fate[b, 'rival']:4d}"
+                f"  expired {self.fate[b, 'expired']:4d}  contested lost {self.lost[b]:4d}")
+        log(f"DIAG claim age (ticks after release): ours median {med(self.our_age)}, rival median {med(self.rival_age)};"
+            f" rival claims at age 0: {sum(a <= 0 for a in self.rival_age)}/{len(self.rival_age)}")
+        log(f"DIAG contested lost by our claim age: 0={self.lost_age[0]} 1={self.lost_age[1]} 2+={self.lost_age[2]}"
+            f" (engine count {getattr(self, 'lost_reported', 0)})")
+        tt = sum(self.truck.values()) or 1
+        log("DIAG truck time: " + "  ".join(f"{k} {100 * v / tt:.0f}%" for k, v in sorted(self.truck.items())))
+        if self.trips:
+            log(f"DIAG trips {len(self.trips)}, orders per trip {sum(self.trips) / len(self.trips):.2f}")
+        log("DIAG score vs best rival: " + "  ".join(f"t{k}: {a}/{b}" for k, (a, b) in sorted(self.scores.items())))
+        self.done = True
+        self.results(msg)
+
+    def results(self, msg):
+        res = msg.get("results") or []
+        if res:
+            log("DIAG results: " + "  ".join(f"{r.get('name')}: {r.get('delivered')} del/{r.get('onTime')} on time/{r.get('score')}" for r in res))
+
+
 def main():
     policy = None
+    diag = None
     for line in sys.stdin:
         msg = json.loads(line)
         kind = msg.get("type")
         if kind == "match_start":
             policy = Policy(msg)
+            try:
+                diag = Diag(msg)
+            except Exception:
+                diag = None
         elif kind == "state":
             if policy is None:
                 print(json.dumps({"tick": msg["tick"], "actions": []}), flush=True)
@@ -749,7 +860,23 @@ def main():
                 traceback.print_exc(file=sys.stderr)
                 reply = {"tick": msg["tick"], "actions": []}
             print(json.dumps(reply), flush=True)
+            if diag is not None:
+                try:
+                    diag.update(msg, reply)
+                    if msg["tick"] >= (msg.get("planned_ticks") or 600) - 1 and not getattr(diag, "done", False):
+                        diag.report(msg)
+                except Exception as exc:
+                    log(f"DIAG off: {exc!r}")
+                    diag = None
         elif kind == "game_over":
+            if diag is not None:
+                try:
+                    if getattr(diag, "done", False):
+                        diag.results(msg)
+                    else:
+                        diag.report(msg)
+                except Exception as exc:
+                    log(f"DIAG report failed: {exc!r}")
             break
 
 

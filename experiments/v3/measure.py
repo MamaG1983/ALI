@@ -21,5 +21,7 @@ class Measured(strategy.Policy):
             Path(__file__).with_name("metrics.json").write_text(json.dumps(
                 dict(idle=self.idle, actions=self.count, ns=self.samples)))
 
+        return reply
+
 strategy.Policy = Measured
 strategy.main()

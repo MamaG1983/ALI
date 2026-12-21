@@ -1,0 +1,41 @@
+name: MamaG V3 offline comparison
+on:
+  push:
+    branches: [codex/mamag-v3-20261222]
+    paths: ['.github/workflows/mamag-v3.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: true
+      matrix:
+        town: [bergen, bodo, grimstad, molde, oslo, tromso, trondheim]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check original and candidate
+        run: |
+          sha256sum --check .github/ranked-bot.sha256
+          cmp grocerybot_v2_town/grocerybot.toml experiments/v3/grocerybot.toml
+          sha256sum experiments/v3/*.py
+          python3 experiments/v3/test_v3.py
+      - name: Verify simulator
+        run: |
+          sha=974111109173084a99ad628aba794b55d9f0e6967f1af8d8ec11817010da719d
+          curl -fsS --max-time 60 "https://grocerybot.no/grocerybot.pyz?sha256=$sha" -o client.pyz
+          echo "$sha  client.pyz" | sha256sum --check
+      - name: Compare offline
+        run: python3 experiments/v3/compare.py client.pyz ${{ matrix.town }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: paired-${{ matrix.town }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/

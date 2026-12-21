@@ -1,7 +1,5 @@
 name: Grocery Bot ranked
 on:
-  # Ranked 15:00 and 19:00 Oslo time; check-in opens 15 minutes before.
-  # Start 10 minutes before check-in opens, using Europe/Oslo for automatic CET/CEST shifts.
   # GitHub may delay scheduled runs; if one misses its slot, skip it instead of waiting for tomorrow.
   # This workflow is the ONLY client that should use the API token: do not also run
   # grocerybot ranked from a Codespace or laptop, two clients fight over the seat.
@@ -49,6 +47,9 @@ jobs:
             echo "Ranked stoppet: boten stemmer ikke med godkjent hash i .github/ranked-bot.sha256." >> "$GITHUB_STEP_SUMMARY"
             exit 1
           fi
+      - name: Lokal preflight av godkjent ranked-bot
+        if: github.event_name == 'schedule' || !inputs.practice
+        run: python3 .github/scripts/ranked_preflight.py
       - name: Klargjør v2-boten
         run: |
           set -euo pipefail
@@ -63,7 +64,15 @@ jobs:
             exit 1
           fi
           echo "Bot folder: $src"
-          cp -r "$src" "$RUNNER_TEMP/bot/grocerybot-v2"
+          dst="$RUNNER_TEMP/bot/grocerybot-v2"
+          if [[ "${{ github.event_name }}" == workflow_dispatch && "${{ inputs.practice }}" == true ]]; then
+            cp -r "$src" "$dst"
+          else
+            mkdir "$dst"
+            cp grocerybot_v2_town/{town_ai.py,grocerybot.toml} "$dst/"
+            cmp "$dst/town_ai.py" grocerybot_v2_town/town_ai.py
+            cmp "$dst/grocerybot.toml" grocerybot_v2_town/grocerybot.toml
+          fi
           cd "$RUNNER_TEMP/bot/grocerybot-v2"
           python3 -m py_compile town_ai.py
       - name: Last ned og kontroller spillklienten
@@ -138,29 +147,6 @@ jobs:
             exit 1
           fi
           cd "$RUNNER_TEMP/bot/grocerybot-v2"
-          # Retry while check-in is not open yet, for at most 15 minutes.
-          deadline=$(( $(date +%s) + 900 ))
-          attempt=0
-          while :; do
-            attempt=$((attempt + 1))
-            echo "[$(date '+%Y-%m-%d %H:%M:%S %Z')] Ranked-forsøk $attempt"
-            set +e
-            python3 -u "$RUNNER_TEMP/grocerybot.pyz" ranked 2>&1 | tee out.txt
-            rc=${PIPESTATUS[0]}
-            set -e
-            if grep -q "when check-in opens" out.txt; then
-              if [ "$(date +%s)" -ge "$deadline" ]; then
-                echo "::error::Innsjekking åpnet ikke innen 15 minutter. Ingen kamp ble spilt."
-                echo "Ranked mislyktes: innsjekking åpnet ikke innen 15 minutter." >> "$GITHUB_STEP_SUMMARY"
-                exit 1
-              fi
-              echo "Innsjekking er ikke åpen ennå. Prøver igjen om 60 sekunder."
-              sleep 60
-              continue
-            fi
-            if [ "$rc" -ne 0 ]; then
-              echo "::error::Ranked-klienten avsluttet med kode $rc."
-            fi
-            echo "Ranked-klienten avsluttet med kode $rc etter $attempt forsøk." >> "$GITHUB_STEP_SUMMARY"
-            exit "$rc"
-          done
+          log="$RUNNER_TEMP/ranked-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.log"
+          echo "Starter ranked én gang. Ingen automatisk omkjøring." >> "$GITHUB_STEP_SUMMARY"
+          python3 -u "$RUNNER_TEMP/grocerybot.pyz" ranked 2>&1 | tee "$log"

@@ -7,6 +7,7 @@ import sys
 from statistics import mean
 
 Path = pathlib.Path
+subprocess.run([sys.executable, "experiments/v3/test_measure.py"], check=True)
 cli = Path(sys.argv[1]).resolve()
 town = sys.argv[2]
 out = Path("results") / town
@@ -25,6 +26,8 @@ for seed in range(101, 111):
         (folder/"command.json").write_text(json.dumps(cmd))
         with (folder/"raw.json").open("w") as stdout, (folder/"log.txt").open("w") as stderr:
             subprocess.run(cmd, cwd=folder, stdout=stdout, stderr=stderr, check=True, timeout=900)
+        if "Invalid bot output" in (folder/"log.txt").read_text():
+            raise ValueError("Invalid bot output")
         r, = json.loads((folder/"raw.json").read_text())["rows"]
         if "seed" in r and int(r["seed"]) != seed:
             raise ValueError("Wrong seed")

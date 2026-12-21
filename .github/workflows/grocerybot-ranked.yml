@@ -7,7 +7,7 @@ on:
   # grocerybot ranked from a Codespace or laptop, two clients fight over the seat.
   schedule:
     # GitHub schedule expressions run in UTC. These hourly windows cover both
-    # CET and CEST; the gate below selects 14:50 and 18:50 Europe/Oslo.
+    # CET and CEST; the gate below keeps only starts at 14:45–14:58 and 18:45–18:58 Europe/Oslo.
     - cron: '50 12-14 * * *'
     - cron: '50 16-18 * * *'
   workflow_dispatch:
@@ -83,11 +83,11 @@ jobs:
           hour="${current%:*}"
           minute="${current#*:}"
           now=$((10#$hour * 60 + 10#$minute))
-          if (( now >= 885 && now <= 910 )) || (( now >= 1125 && now <= 1150)); then
+          if (( now >= 885 && now <= 898 )) || (( now >= 1125 && now <= 1138 )); then
             echo "run=true" >> "$GITHUB_OUTPUT"
           else
             echo "run=false" >> "$GITHUB_OUTPUT"
-            echo "Utgående UTC-planlagt kjøring nådde ikke 14:50 eller 18:50 Oslo-tid ($current)."
+            echo "Utgående UTC-planlagt kjøring var utenfor 14:45–14:58 eller 18:45–18:58 Oslo-tid ($current). Hopper over."
           fi
       - name: Benchmark i alle ranked-byene
         if: github.event_name == 'workflow_dispatch' && inputs.practice
@@ -105,16 +105,20 @@ jobs:
           out="$RUNNER_TEMP/bench"
           mkdir -p "$out"
           failed=0
-          declare -a pids=()
-          for town in bergen bodo grimstad molde oslo tromso trondheim; do
-            python3 -u "$RUNNER_TEMP/grocerybot.pyz" benchmark --town "$town" \
-              --seeds "${SEEDS:-101-104}" --baseline none --json > "$out/$town.json" 2> "$out/$town.err" &
-            pids+=("$!")
-          done
-          for pid in "${pids[@]}"; do
-            if ! wait "$pid"; then
-              failed=1
-            fi
+          # Two towns at a time: the runner has 2 cores and the bot has a per-tick time budget.
+          towns=(bergen bodo grimstad molde oslo tromso trondheim)
+          for ((i = 0; i < ${#towns[@]}; i += 2)); do
+            declare -a pids=()
+            for town in "${towns[@]:i:2}"; do
+              python3 -u "$RUNNER_TEMP/grocerybot.pyz" benchmark --town "$town" \
+                --seeds "${SEEDS:-101-104}" --baseline none --json > "$out/$town.json" 2> "$out/$town.err" &
+              pids+=("$!")
+            done
+            for pid in "${pids[@]}"; do
+              if ! wait "$pid"; then
+                failed=1
+              fi
+            done
           done
           if [ "$failed" -ne 0 ]; then
             echo "::error::Én eller flere benchmark-kampanjer feilet."
@@ -134,8 +138,8 @@ jobs:
             exit 1
           fi
           cd "$RUNNER_TEMP/bot/grocerybot-v2"
-          # Retry while check-in is not open yet, for at most 50 minutes.
-          deadline=$(( $(date +%s) + 3000 ))
+          # Retry while check-in is not open yet, for at most 15 minutes.
+          deadline=$(( $(date +%s) + 900 ))
           attempt=0
           while :; do
             attempt=$((attempt + 1))
@@ -146,8 +150,8 @@ jobs:
             set -e
             if grep -q "when check-in opens" out.txt; then
               if [ "$(date +%s)" -ge "$deadline" ]; then
-                echo "::error::Innsjekking åpnet ikke innen 50 minutter. Ingen kamp ble spilt."
-                echo "Ranked mislyktes: innsjekking åpnet ikke innen 50 minutter." >> "$GITHUB_STEP_SUMMARY"
+                echo "::error::Innsjekking åpnet ikke innen 15 minutter. Ingen kamp ble spilt."
+                echo "Ranked mislyktes: innsjekking åpnet ikke innen 15 minutter." >> "$GITHUB_STEP_SUMMARY"
                 exit 1
               fi
               echo "Innsjekking er ikke åpen ennå. Prøver igjen om 60 sekunder."

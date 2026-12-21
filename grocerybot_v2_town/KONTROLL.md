@@ -115,3 +115,31 @@ andre), alle 7 rangerte byer, medium, motoren fra CLI 0.1.0. Plass 1 er best.
 
 På de nye seedene var lam 6 bedre plassert i 8 lobbyer, dårligere i 2 og lik i 11.
 Ekte ranked (16.–19.12, lam 7): plass 4/9, 2/8, 4/5, 1/8, 9/9, 5/9.
+
+---
+
+## 21.12.2026: forsøk på ny grunnstrategi (ingen endring i boten)
+
+Ny testarena: kandidaten mot en blandet liga på 8 seter (5 i Grimstad og Molde):
+lam 7 ×2, lam 6, Reference ×1, ai13 og to aggressive kopier (lam 3, min_gain −40).
+Alle 7 byer, seeds 31–32, 14 lobbyer per kandidat. Plass 1 er best.
+
+| Kandidat | Plass | Poeng | Tapte kappløp |
+|---|---|---|---|
+| **lam 7 (ranked-boten)** | **2,29** | **22 015** | 55 |
+| Hopp over ordrer der en rival med ledig bil er ≥ 10 % nærmere | 2,71 | 21 643 | 10 |
+| Samme, 25 % nærmere, ordre yngre enn 3 tick | 2,64 | 21 511 | 16 |
+
+Uten de aggressive motstanderne (første liga) var lam 7 og lam 6 like
+(2,57 / 22 807 mot 2,50 / 22 772).
+
+Funn:
+- Forsinkelse koster under 2 % av poengene. Poengsummen er i praksis antall leverte ordre × ~128.
+- Systemet er begrenset av ordretilgangen. Bilene står ~20 tick ved butikken fordi bestillingene
+  kommer etter at bilen har kommet inn, ikke fordi robotene er trege
+  (de har allerede plukket ~3 roboter × 3 varer når bilen kommer).
+- Tapte kappløp koster nesten ingenting. Å unngå dem mister ordre man ellers ville vunnet.
+- Forkastet: å fylle bilen med svakere ordre (min_gain −30: plass 3,71; −70: 4,07),
+  fordeling av plukk (4,57 / 3,57), ledige roboter som forhåndsplukker populære varer
+  (oppholdet ved butikken økte fra 22 til 27 tick) og avgangsregler (støy).
+- De aggressive kopiene taper klart mot lam 7 (~19 000 mot ~22 500), så aggressiv kapring er ikke svaret.

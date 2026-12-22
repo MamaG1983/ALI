@@ -28,7 +28,9 @@ Grocery Bot v2 (grocerybot.no), en ranked bot-konkurranse.
 5. **Start ranked bare i vinduet.**
    - Workflowen tillater planlagte kjøringer bare 14:45–14:58 og 18:45–18:58 Oslo-tid.
    - Manuell dispatch (`practice=false`) bør starte ca. 14:35–14:50 eller 18:35–18:50.
-   - Ranked-steget venter i maks 15 minutter på at innsjekkingen åpner.
+   - Klienten venter selv når innsjekkingen åpner innen en time. Er den lenger unna, gir ranked-steget opp etter 15 minutter.
+   - `.github/scripts/play_ranked.py` prøver igjen ved midlertidige feil, men aldri ved ugyldig nøkkel eller endelig avvisning.
+     Jobben blir grønn bare når en kamp er spilt.
    - Kanseller ikke en kjøring som allerede står i «Meld på og spill ranked».
 
 ## Bevisstandard for strategiendringer

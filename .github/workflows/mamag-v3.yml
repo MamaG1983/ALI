@@ -27,6 +27,7 @@ jobs:
           cmp grocerybot_v2_town/grocerybot.toml experiments/v3/grocerybot.toml
           sha256sum experiments/v3/*.py
           python3 experiments/v3/test_v3.py
+          python3 experiments/v3/test_measure.py
       - name: Verify simulator
         run: |
           sha=974111109173084a99ad628aba794b55d9f0e6967f1af8d8ec11817010da719d

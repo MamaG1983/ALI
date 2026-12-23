@@ -143,3 +143,28 @@ Funn:
   fordeling av plukk (4,57 / 3,57), ledige roboter som forhåndsplukker populære varer
   (oppholdet ved butikken økte fra 22 til 27 tick) og avgangsregler (støy).
 - De aggressive kopiene taper klart mot lam 7 (~19 000 mot ~22 500), så aggressiv kapring er ikke svaret.
+
+---
+
+## 22.12.2026: «raskere start» (forkastet, ingen endring i boten)
+
+Bakgrunn: DIAG fra ranked 22.12 viste at vi lå langt bak ved tick 60 i begge kampene
+(15:00: 842 mot 2 259; 19:00: 413 mot 2 182), men hadde tatt det igjen ved tick 150.
+
+Test: parret test i blandet liga (8 seter: lam 7 ×2, lam 6, lam 8,5, Reference, aggressiv ×2),
+5 byer × seeds 1–2 = 10 kamppar. Kandidaten begrenser ordrer per tur før tick 50.
+
+| Kandidat | Poeng mot lam 7 | Bedre i | Plass (base → kandidat) |
+|---|---|---|---|
+| Maks 2 ordrer per tur før tick 50 | −1 129 ± 251 | 1/10 | 2,5 → 3,7 |
+| Maks 1 ordre per tur før tick 50 | −1 781 ± 374 | 1/10 | 2,3 → 4,4 |
+
+Funn:
+- Den trege starten er ikke et problem. Små tidlige turer koster mer enn de gir; tapet henger igjen
+  lenge etter tick 50. Å samle store lass før første avreise er riktig.
+- I ranked tapte vi poengene senere: 15:00 i midten av kampen (avstanden økte fra 661 ved tick 150
+  til 4 449 ved slutt), 19:00 på slutten (270 bak ved tick 450, 1 616 bak ved slutt).
+- DIAG utvidet (samme dag) med poengkurven mot den endelige beste rivalen hvert 30. tick,
+  vår plass underveis og poeng vunnet per 150 tick. Ren logging: samme poeng på oslo/5 og
+  bergen/7 med og uten, og de gamle DIAG-linjene er uendret.
+  Merk: t600 i kurven er før straffen for ikke-leverte ordrer, så den kan avvike litt fra sluttpoengene.

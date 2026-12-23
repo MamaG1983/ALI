@@ -749,6 +749,8 @@ class Diag:
         self.trips = []                # orders per dispatched trip
         self.scores = {}
         self.expires = {}              # order id -> expires_tick
+        self.names = start.get("player_names") or {}
+        self.curve = {}                # tick -> {player id: score}, every 30 ticks
 
     def bucket(self, secs):
         return sum(secs >= b for b in self.BUCKETS)
@@ -805,6 +807,8 @@ class Diag:
             else:
                 s = "returning" if t.get("returning") else "out"
             self.truck[s] += 1
+        if tick % 30 == 29:
+            self.curve[tick + 1] = dict(st.get("scores") or {})
         if tick % 150 == 149 or tick in (59, 99):
             sc = st.get("scores") or {}
             top = max((v for k, v in sc.items() if k != self.me), default=0)
@@ -828,8 +832,32 @@ class Diag:
         if self.trips:
             log(f"DIAG trips {len(self.trips)}, orders per trip {sum(self.trips) / len(self.trips):.2f}")
         log("DIAG score vs best rival: " + "  ".join(f"t{k}: {a}/{b}" for k, (a, b) in sorted(self.scores.items())))
+        self.curves()
         self.done = True
         self.results(msg)
+
+    def curves(self):
+        """Our score against the final winner (or runner-up if we won) and our rank, every 30 ticks."""
+        if not self.curve:
+            return
+        last = self.curve[max(self.curve)]
+        rivals = sorted((k for k in last if k != self.me), key=lambda k: -last[k])
+        if not rivals:
+            return
+        w = rivals[0]
+        name = self.names.get(w, w)
+        row, gap = [], []
+        prev = (0, 0)
+        for t in sorted(self.curve):
+            sc = self.curve[t]
+            a, b = sc.get(self.me, 0), sc.get(w, 0)
+            rank = 1 + sum(v > a for k, v in sc.items() if k != self.me)
+            row.append(f"t{t}: {a}/{b} #{rank}")
+            if t % 150 == 0:
+                gap.append(f"t{t - 150}-{t}: {a - prev[0]:+d}/{b - prev[1]:+d}")
+                prev = (a, b)
+        log(f"DIAG vs top rival {name}: " + "  ".join(row))
+        log(f"DIAG gained per 150 ticks (ours/{name}): " + "  ".join(gap))
 
     def results(self, msg):
         res = msg.get("results") or []

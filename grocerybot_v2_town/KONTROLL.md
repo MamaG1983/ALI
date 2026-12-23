@@ -168,3 +168,66 @@ Funn:
   vår plass underveis og poeng vunnet per 150 tick. Ren logging: samme poeng på oslo/5 og
   bergen/7 med og uten, og de gamle DIAG-linjene er uendret.
   Merk: t600 i kurven er før straffen for ikke-leverte ordrer, så den kan avvike litt fra sluttpoengene.
+
+---
+
+## 23.12.2026: tid ved kai og plukkdeling (forkastet, ingen endring i boten)
+
+Verktøy: `grocerybot_v2_town/diag/` (blandet liga, `dock_phases.py`, `bottleneck.py`).
+
+### Steg 1: hvor går tiden? (dagens bot, lam 7)
+
+Opphold ved kai, snitt i tick (9 spillere, seed 31):
+
+| | Grimstad (5 seter) | Oslo |
+|---|---|---|
+| Opphold | 18,3 | 20,4 |
+| Ordre i kø ved ankomst / ved avgang | 3,7 / 4,6 | 3,2 / 4,4 |
+| Ankomst → siste ordre kapret | 3,0 | 3,0 |
+| **Siste ordre kapret → alt plukket** | **13,5** | **15,1** |
+| Alt plukket → avgang | 1,8 | 2,3 |
+
+Andel av tiden (Grimstad 31, 5 seter; hele kampen / tick 0–59):
+
+| Robot | Hele | t0–59 | Bil | Hele | t0–59 |
+|---|---|---|---|---|---|
+| går til vare | 16 % | 35 % | på veien | 67 % | 20 % |
+| plukker | 8 % | 10 % | ved kai, plukkes | 28 % | 70 % |
+| går til kai | 22 % | 28 % | ved kai, tom | 1 % | 9 % |
+| ved kai uten å laste | 6 % | 3 % | ved kai, lastetid/klar | 3 % | 1 % |
+| blokkert | 0,5 % | 3,5 % | | | |
+| ledig mens varer mangler | 0,6 % | 0 % | | | |
+| ledig, ingenting å gjøre | 43 % | 15 % | | | |
+
+Oslo 31 med 9 spillere: bilene sto ved kai og plukket 78 % av tick 0–59, og robotene var ledige 51 % av kampen.
+
+Tolkning: oppholdet domineres av plukking av den sist kaprede ordren (~5,5 varer), mens
+halvparten av robotene står ledige. Det er ikke mangel på tildeling (0,6 %), men ventetid på robotturer.
+Rettelse: en første versjon av målingen viste ~10 % «ledig mens varer mangler». Den talte varer som
+ble plukket i samme tick som mangler. Feilen er rettet over.
+
+### Steg 2: plukkdeling (forkastet)
+
+Kandidat: når minst K roboter er ledige, går hver vare til roboten som kan levere den raskest
+til bilens kai (en ledig robot, eller en som allerede plukker til samme bil hvis omveien er kort).
+Ellers brukes dagens grådige plukk (nærmeste robot tar opptil 3 varer).
+
+Parret test i blandet liga (lam 7 ×2, lam 6, Reference, ai13, aggressiv ×2), 7 byer × seeds 31–32
+= 14 par, kandidaten i sete 1, base = dagens bot på samme seeds:
+
+| Kandidat | Poeng mot lam 7 | Bedre i | Plass (base 2,29) |
+|---|---|---|---|
+| K = 8 | −1 206 ± 282 | 2/14 | 3,00 |
+| K = 12 | −1 159 ± 323 | 3/14 | 3,29 |
+| Alltid spre (1 lobby, Grimstad 31) | −1 165 | | |
+
+Kai-tiden gikk opp, ikke ned (Grimstad 31: andel ved kai og plukker 28 % → 32 %). Flere turer med
+én eller to varer gir mer gåing totalt og trengsel ved de tre lastecellene. Tre ulike varianter av
+spredning (20.12 i selvspill, 23.12 to i liga) har alle tapt. Å la hver robot hente opptil 3 varer
+per tur ser ut til å være riktig.
+
+Også prøvd uten effekt: å gi en robot ny oppgave i samme tick som den laster (ingen målbar endring;
+utgangspunktet var målefeilen over). En «raskere start» med færre ordre per tidlig tur ble stoppet
+fordi den var testet og forkastet 22.12.
+
+Seeds brukt: 31 og 32 (alle 7 byer). Kontrollen bør bruke andre seeds.

@@ -1,0 +1,3341 @@
+{
+  "base_solo": {
+    "summary": {
+      "n": 35,
+      "score_sum": 591445,
+      "score_mean": 16898.4,
+      "delivered_sum": 4235,
+      "on_time_sum": 2932,
+      "place_mean": 1.0,
+      "top3": 35,
+      "truck": {
+        "docked_empty": 6.8,
+        "docked_loading": 24.1,
+        "docked_ready": 3.0,
+        "out": 48.8,
+        "returning": 17.3
+      },
+      "trips_sum": 1213
+    },
+    "rows": [
+      {
+        "town": "bergen",
+        "seed": 4,
+        "score": 14669,
+        "delivered": 105,
+        "on_time": 78,
+        "place": 1,
+        "truck": {
+          "docked_empty": 10.7,
+          "docked_loading": 23.6,
+          "docked_ready": 3.4,
+          "out": 42.5,
+          "returning": 19.8
+        },
+        "trips": 34,
+        "orders_per_trip": 3.15
+      },
+      {
+        "town": "bergen",
+        "seed": 1,
+        "score": 14278,
+        "delivered": 104,
+        "on_time": 73,
+        "place": 1,
+        "truck": {
+          "docked_empty": 13.5,
+          "docked_loading": 24.2,
+          "docked_ready": 2.7,
+          "out": 42.8,
+          "returning": 16.9
+        },
+        "trips": 31,
+        "orders_per_trip": 3.39
+      },
+      {
+        "town": "bergen",
+        "seed": 2,
+        "score": 13567,
+        "delivered": 105,
+        "on_time": 67,
+        "place": 1,
+        "truck": {
+          "docked_empty": 8.2,
+          "docked_loading": 24.6,
+          "docked_ready": 4.1,
+          "out": 46.5,
+          "returning": 16.7
+        },
+        "trips": 35,
+        "orders_per_trip": 3.11
+      },
+      {
+        "town": "bergen",
+        "seed": 3,
+        "score": 16457,
+        "delivered": 116,
+        "on_time": 75,
+        "place": 1,
+        "truck": {
+          "docked_empty": 7.1,
+          "docked_loading": 21.9,
+          "docked_ready": 3.6,
+          "out": 48.5,
+          "returning": 18.8
+        },
+        "trips": 34,
+        "orders_per_trip": 3.44
+      },
+      {
+        "town": "bodo",
+        "seed": 2,
+        "score": 17597,
+        "delivered": 131,
+        "on_time": 94,
+        "place": 1,
+        "truck": {
+          "docked_empty": 6.7,
+          "docked_loading": 26.0,
+          "docked_ready": 3.5,
+          "out": 48.6,
+          "returning": 15.2
+        },
+        "trips": 39,
+        "orders_per_trip": 3.46
+      },
+      {
+        "town": "bodo",
+        "seed": 1,
+        "score": 18500,
+        "delivered": 134,
+        "on_time": 89,
+        "place": 1,
+        "truck": {
+          "docked_empty": 6.2,
+          "docked_loading": 22.1,
+          "docked_ready": 2.2,
+          "out": 52.8,
+          "returning": 16.7
+        },
+        "trips": 34,
+        "orders_per_trip": 4.0
+      },
+      {
+        "town": "bergen",
+        "seed": 5,
+        "score": 15234,
+        "delivered": 112,
+        "on_time": 77,
+        "place": 1,
+        "truck": {
+          "docked_empty": 8.0,
+          "docked_loading": 23.9,
+          "docked_ready": 4.0,
+          "out": 46.3,
+          "returning": 17.7
+        },
+        "trips": 39,
+        "orders_per_trip": 2.95
+      },
+      {
+        "town": "bodo",
+        "seed": 3,
+        "score": 19153,
+        "delivered": 141,
+        "on_time": 101,
+        "place": 1,
+        "truck": {
+          "docked_empty": 3.3,
+          "docked_loading": 26.2,
+          "docked_ready": 2.3,
+          "out": 52.1,
+          "returning": 16.1
+        },
+        "trips": 36,
+        "orders_per_trip": 4.0
+      },
+      {
+        "town": "grimstad",
+        "seed": 1,
+        "score": 16702,
+        "delivered": 123,
+        "on_time": 81,
+        "place": 1,
+        "truck": {
+          "docked_empty": 5.5,
+          "docked_loading": 24.5,
+          "docked_ready": 2.0,
+          "out": 51.5,
+          "returning": 16.5
+        },
+        "trips": 35,
+        "orders_per_trip": 3.6
+      },
+      {
+        "town": "grimstad",
+        "seed": 2,
+        "score": 17515,
+        "delivered": 128,
+        "on_time": 100,
+        "place": 1,
+        "truck": {
+          "docked_empty": 5.2,
+          "docked_loading": 23.3,
+          "docked_ready": 2.7,
+          "out": 50.4,
+          "returning": 18.4
+        },
+        "trips": 38,
+        "orders_per_trip": 3.45
+      },
+      {
+        "town": "bodo",
+        "seed": 4,
+        "score": 19095,
+        "delivered": 143,
+        "on_time": 98,
+        "place": 1,
+        "truck": {
+          "docked_empty": 5.1,
+          "docked_loading": 24.8,
+          "docked_ready": 2.8,
+          "out": 51.3,
+          "returning": 16.0
+        },
+        "trips": 37,
+        "orders_per_trip": 3.89
+      },
+      {
+        "town": "bodo",
+        "seed": 5,
+        "score": 19018,
+        "delivered": 140,
+        "on_time": 94,
+        "place": 1,
+        "truck": {
+          "docked_empty": 4.8,
+          "docked_loading": 23.5,
+          "docked_ready": 3.3,
+          "out": 52.1,
+          "returning": 16.3
+        },
+        "trips": 36,
+        "orders_per_trip": 3.89
+      },
+      {
+        "town": "grimstad",
+        "seed": 3,
+        "score": 16898,
+        "delivered": 124,
+        "on_time": 82,
+        "place": 1,
+        "truck": {
+          "docked_empty": 6.0,
+          "docked_loading": 23.2,
+          "docked_ready": 3.3,
+          "out": 50.8,
+          "returning": 16.6
+        },
+        "trips": 37,
+        "orders_per_trip": 3.38
+      },
+      {
+        "town": "grimstad",
+        "seed": 4,
+        "score": 18876,
+        "delivered": 134,
+        "on_time": 85,
+        "place": 1,
+        "truck": {
+          "docked_empty": 2.6,
+          "docked_loading": 22.0,
+          "docked_ready": 2.3,
+          "out": 54.5,
+          "returning": 18.6
+        },
+        "trips": 35,
+        "orders_per_trip": 3.86
+      },
+      {
+        "town": "grimstad",
+        "seed": 5,
+        "score": 18259,
+        "delivered": 128,
+        "on_time": 98,
+        "place": 1,
+        "truck": {
+          "docked_empty": 4.2,
+          "docked_loading": 22.0,
+          "docked_ready": 2.7,
+          "out": 50.5,
+          "returning": 20.7
+        },
+        "trips": 38,
+        "orders_per_trip": 3.42
+      },
+      {
+        "town": "molde",
+        "seed": 1,
+        "score": 18116,
+        "delivered": 122,
+        "on_time": 85,
+        "place": 1,
+        "truck": {
+          "docked_empty": 7.2,
+          "docked_loading": 25.2,
+          "docked_ready": 3.0,
+          "out": 47.8,
+          "returning": 16.8
+        },
+        "trips": 31,
+        "orders_per_trip": 3.94
+      },
+      {
+        "town": "molde",
+        "seed": 2,
+        "score": 17144,
+        "delivered": 121,
+        "on_time": 80,
+        "place": 1,
+        "truck": {
+          "docked_empty": 3.9,
+          "docked_loading": 24.4,
+          "docked_ready": 3.4,
+          "out": 49.3,
+          "returning": 19.0
+        },
+        "trips": 37,
+        "orders_per_trip": 3.38
+      },
+      {
+        "town": "molde",
+        "seed": 3,
+        "score": 17109,
+        "delivered": 118,
+        "on_time": 85,
+        "place": 1,
+        "truck": {
+          "docked_empty": 7.2,
+          "docked_loading": 22.8,
+          "docked_ready": 2.8,
+          "out": 49.9,
+          "returning": 17.3
+        },
+        "trips": 35,
+        "orders_per_trip": 3.4
+      },
+      {
+        "town": "molde",
+        "seed": 4,
+        "score": 17235,
+        "delivered": 120,
+        "on_time": 88,
+        "place": 1,
+        "truck": {
+          "docked_empty": 5.5,
+          "docked_loading": 23.1,
+          "docked_ready": 3.4,
+          "out": 50.5,
+          "returning": 17.4
+        },
+        "trips": 37,
+        "orders_per_trip": 3.38
+      },
+      {
+        "town": "molde",
+        "seed": 5,
+        "score": 16775,
+        "delivered": 118,
+        "on_time": 88,
+        "place": 1,
+        "truck": {
+          "docked_empty": 6.5,
+          "docked_loading": 25.6,
+          "docked_ready": 3.1,
+          "out": 49.7,
+          "returning": 15.1
+        },
+        "trips": 34,
+        "orders_per_trip": 3.56
+      },
+      {
+        "town": "oslo",
+        "seed": 1,
+        "score": 15349,
+        "delivered": 104,
+        "on_time": 60,
+        "place": 1,
+        "truck": {
+          "docked_empty": 11.3,
+          "docked_loading": 20.1,
+          "docked_ready": 2.2,
+          "out": 48.6,
+          "returning": 17.7
+        },
+        "trips": 27,
+        "orders_per_trip": 3.89
+      },
+      {
+        "town": "oslo",
+        "seed": 3,
+        "score": 14552,
+        "delivered": 102,
+        "on_time": 79,
+        "place": 1,
+        "truck": {
+          "docked_empty": 11.3,
+          "docked_loading": 25.0,
+          "docked_ready": 2.8,
+          "out": 44.2,
+          "returning": 16.7
+        },
+        "trips": 33,
+        "orders_per_trip": 3.09
+      },
+      {
+        "town": "oslo",
+        "seed": 2,
+        "score": 16959,
+        "delivered": 115,
+        "on_time": 80,
+        "place": 1,
+        "truck": {
+          "docked_empty": 6.3,
+          "docked_loading": 22.3,
+          "docked_ready": 2.1,
+          "out": 50.6,
+          "returning": 18.6
+        },
+        "trips": 31,
+        "orders_per_trip": 3.74
+      },
+      {
+        "town": "oslo",
+        "seed": 4,
+        "score": 16853,
+        "delivered": 110,
+        "on_time": 75,
+        "place": 1,
+        "truck": {
+          "docked_empty": 9.5,
+          "docked_loading": 23.9,
+          "docked_ready": 2.9,
+          "out": 44.8,
+          "returning": 19.0
+        },
+        "trips": 29,
+        "orders_per_trip": 3.79
+      },
+      {
+        "town": "oslo",
+        "seed": 5,
+        "score": 15256,
+        "delivered": 106,
+        "on_time": 73,
+        "place": 1,
+        "truck": {
+          "docked_empty": 8.9,
+          "docked_loading": 25.1,
+          "docked_ready": 3.3,
+          "out": 45.3,
+          "returning": 17.4
+        },
+        "trips": 32,
+        "orders_per_trip": 3.34
+      },
+      {
+        "town": "tromso",
+        "seed": 1,
+        "score": 16516,
+        "delivered": 122,
+        "on_time": 90,
+        "place": 1,
+        "truck": {
+          "docked_empty": 6.8,
+          "docked_loading": 26.4,
+          "docked_ready": 2.5,
+          "out": 47.6,
+          "returning": 16.7
+        },
+        "trips": 35,
+        "orders_per_trip": 3.49
+      },
+      {
+        "town": "tromso",
+        "seed": 2,
+        "score": 15955,
+        "delivered": 117,
+        "on_time": 77,
+        "place": 1,
+        "truck": {
+          "docked_empty": 9.4,
+          "docked_loading": 25.8,
+          "docked_ready": 2.6,
+          "out": 47.0,
+          "returning": 15.3
+        },
+        "trips": 32,
+        "orders_per_trip": 3.72
+      },
+      {
+        "town": "tromso",
+        "seed": 3,
+        "score": 17608,
+        "delivered": 124,
+        "on_time": 79,
+        "place": 1,
+        "truck": {
+          "docked_empty": 5.7,
+          "docked_loading": 22.9,
+          "docked_ready": 2.6,
+          "out": 50.4,
+          "returning": 18.3
+        },
+        "trips": 35,
+        "orders_per_trip": 3.57
+      },
+      {
+        "town": "tromso",
+        "seed": 4,
+        "score": 17621,
+        "delivered": 127,
+        "on_time": 93,
+        "place": 1,
+        "truck": {
+          "docked_empty": 3.7,
+          "docked_loading": 26.0,
+          "docked_ready": 3.4,
+          "out": 47.4,
+          "returning": 19.4
+        },
+        "trips": 38,
+        "orders_per_trip": 3.34
+      },
+      {
+        "town": "tromso",
+        "seed": 5,
+        "score": 16830,
+        "delivered": 119,
+        "on_time": 82,
+        "place": 1,
+        "truck": {
+          "docked_empty": 6.1,
+          "docked_loading": 25.4,
+          "docked_ready": 3.1,
+          "out": 47.5,
+          "returning": 17.9
+        },
+        "trips": 36,
+        "orders_per_trip": 3.39
+      },
+      {
+        "town": "trondheim",
+        "seed": 1,
+        "score": 16786,
+        "delivered": 123,
+        "on_time": 80,
+        "place": 1,
+        "truck": {
+          "docked_empty": 4.4,
+          "docked_loading": 24.9,
+          "docked_ready": 3.2,
+          "out": 51.1,
+          "returning": 16.4
+        },
+        "trips": 34,
+        "orders_per_trip": 3.65
+      },
+      {
+        "town": "trondheim",
+        "seed": 2,
+        "score": 17711,
+        "delivered": 129,
+        "on_time": 79,
+        "place": 1,
+        "truck": {
+          "docked_empty": 6.1,
+          "docked_loading": 26.4,
+          "docked_ready": 3.1,
+          "out": 48.7,
+          "returning": 15.7
+        },
+        "trips": 34,
+        "orders_per_trip": 3.79
+      },
+      {
+        "town": "trondheim",
+        "seed": 3,
+        "score": 16258,
+        "delivered": 117,
+        "on_time": 90,
+        "place": 1,
+        "truck": {
+          "docked_empty": 9.9,
+          "docked_loading": 25.0,
+          "docked_ready": 3.6,
+          "out": 46.0,
+          "returning": 15.5
+        },
+        "trips": 35,
+        "orders_per_trip": 3.34
+      },
+      {
+        "town": "trondheim",
+        "seed": 4,
+        "score": 17072,
+        "delivered": 125,
+        "on_time": 82,
+        "place": 1,
+        "truck": {
+          "docked_empty": 5.6,
+          "docked_loading": 23.3,
+          "docked_ready": 2.6,
+          "out": 51.4,
+          "returning": 17.1
+        },
+        "trips": 34,
+        "orders_per_trip": 3.68
+      },
+      {
+        "town": "trondheim",
+        "seed": 5,
+        "score": 17922,
+        "delivered": 128,
+        "on_time": 95,
+        "place": 1,
+        "truck": {
+          "docked_empty": 5.1,
+          "docked_loading": 24.3,
+          "docked_ready": 3.1,
+          "out": 50.2,
+          "returning": 17.2
+        },
+        "trips": 36,
+        "orders_per_trip": 3.56
+      }
+    ]
+  },
+  "base_mixed": {
+    "summary": {
+      "n": 28,
+      "score_sum": 612891,
+      "score_mean": 21889.0,
+      "delivered_sum": 5060,
+      "on_time_sum": 4133,
+      "place_mean": 2.36,
+      "top3": 24,
+      "truck": {
+        "docked_empty": 1.4,
+        "docked_loading": 32.3,
+        "docked_ready": 3.0,
+        "out": 49.0,
+        "returning": 14.2
+      },
+      "trips_sum": 1202
+    },
+    "rows": [
+      {
+        "town": "bergen",
+        "seed": 4,
+        "score": 21009,
+        "delivered": 184,
+        "on_time": 139,
+        "place": 3,
+        "truck": {
+          "docked_empty": 0.7,
+          "docked_loading": 34.3,
+          "docked_ready": 2.7,
+          "out": 49.0,
+          "returning": 13.2
+        },
+        "trips": 47,
+        "orders_per_trip": 4.0
+      },
+      {
+        "town": "bergen",
+        "seed": 3,
+        "score": 21905,
+        "delivered": 185,
+        "on_time": 165,
+        "place": 3,
+        "truck": {
+          "docked_empty": 2.6,
+          "docked_loading": 34.6,
+          "docked_ready": 3.2,
+          "out": 42.0,
+          "returning": 17.6
+        },
+        "trips": 41,
+        "orders_per_trip": 4.51
+      },
+      {
+        "town": "bergen",
+        "seed": 2,
+        "score": 22030,
+        "delivered": 187,
+        "on_time": 153,
+        "place": 3,
+        "truck": {
+          "docked_empty": 0.6,
+          "docked_loading": 28.8,
+          "docked_ready": 2.6,
+          "out": 49.0,
+          "returning": 19.0
+        },
+        "trips": 44,
+        "orders_per_trip": 4.3
+      },
+      {
+        "town": "bergen",
+        "seed": 1,
+        "score": 22451,
+        "delivered": 186,
+        "on_time": 148,
+        "place": 1,
+        "truck": {
+          "docked_empty": 0.7,
+          "docked_loading": 31.1,
+          "docked_ready": 2.7,
+          "out": 50.2,
+          "returning": 15.2
+        },
+        "trips": 44,
+        "orders_per_trip": 4.3
+      },
+      {
+        "town": "bodo",
+        "seed": 2,
+        "score": 19245,
+        "delivered": 164,
+        "on_time": 144,
+        "place": 6,
+        "truck": {
+          "docked_empty": 2.5,
+          "docked_loading": 40.3,
+          "docked_ready": 3.7,
+          "out": 42.5,
+          "returning": 11.1
+        },
+        "trips": 39,
+        "orders_per_trip": 4.21
+      },
+      {
+        "town": "bodo",
+        "seed": 1,
+        "score": 21735,
+        "delivered": 185,
+        "on_time": 168,
+        "place": 2,
+        "truck": {
+          "docked_empty": 0.5,
+          "docked_loading": 39.7,
+          "docked_ready": 3.4,
+          "out": 43.8,
+          "returning": 12.6
+        },
+        "trips": 46,
+        "orders_per_trip": 4.09
+      },
+      {
+        "town": "bodo",
+        "seed": 4,
+        "score": 23913,
+        "delivered": 206,
+        "on_time": 167,
+        "place": 1,
+        "truck": {
+          "docked_empty": 0.6,
+          "docked_loading": 38.4,
+          "docked_ready": 2.6,
+          "out": 47.4,
+          "returning": 11.0
+        },
+        "trips": 48,
+        "orders_per_trip": 4.33
+      },
+      {
+        "town": "bodo",
+        "seed": 3,
+        "score": 20528,
+        "delivered": 174,
+        "on_time": 148,
+        "place": 5,
+        "truck": {
+          "docked_empty": 1.6,
+          "docked_loading": 36.5,
+          "docked_ready": 3.2,
+          "out": 47.8,
+          "returning": 10.9
+        },
+        "trips": 41,
+        "orders_per_trip": 4.32
+      },
+      {
+        "town": "grimstad",
+        "seed": 1,
+        "score": 21605,
+        "delivered": 175,
+        "on_time": 140,
+        "place": 3,
+        "truck": {
+          "docked_empty": 2.1,
+          "docked_loading": 27.2,
+          "docked_ready": 2.3,
+          "out": 53.8,
+          "returning": 14.5
+        },
+        "trips": 40,
+        "orders_per_trip": 4.42
+      },
+      {
+        "town": "grimstad",
+        "seed": 2,
+        "score": 21771,
+        "delivered": 179,
+        "on_time": 136,
+        "place": 2,
+        "truck": {
+          "docked_empty": 1.3,
+          "docked_loading": 30.3,
+          "docked_ready": 2.7,
+          "out": 50.1,
+          "returning": 15.6
+        },
+        "trips": 43,
+        "orders_per_trip": 4.23
+      },
+      {
+        "town": "grimstad",
+        "seed": 3,
+        "score": 22945,
+        "delivered": 181,
+        "on_time": 153,
+        "place": 1,
+        "truck": {
+          "docked_empty": 1.4,
+          "docked_loading": 26.5,
+          "docked_ready": 2.7,
+          "out": 54.8,
+          "returning": 14.7
+        },
+        "trips": 41,
+        "orders_per_trip": 4.49
+      },
+      {
+        "town": "grimstad",
+        "seed": 4,
+        "score": 21054,
+        "delivered": 168,
+        "on_time": 138,
+        "place": 3,
+        "truck": {
+          "docked_empty": 1.0,
+          "docked_loading": 28.7,
+          "docked_ready": 2.9,
+          "out": 53.7,
+          "returning": 13.8
+        },
+        "trips": 41,
+        "orders_per_trip": 4.17
+      },
+      {
+        "town": "molde",
+        "seed": 1,
+        "score": 22079,
+        "delivered": 166,
+        "on_time": 116,
+        "place": 1,
+        "truck": {
+          "docked_empty": 0.5,
+          "docked_loading": 26.8,
+          "docked_ready": 2.3,
+          "out": 55.5,
+          "returning": 14.9
+        },
+        "trips": 39,
+        "orders_per_trip": 4.33
+      },
+      {
+        "town": "molde",
+        "seed": 2,
+        "score": 20932,
+        "delivered": 172,
+        "on_time": 144,
+        "place": 3,
+        "truck": {
+          "docked_empty": 1.2,
+          "docked_loading": 32.5,
+          "docked_ready": 3.6,
+          "out": 47.4,
+          "returning": 15.3
+        },
+        "trips": 43,
+        "orders_per_trip": 4.05
+      },
+      {
+        "town": "molde",
+        "seed": 3,
+        "score": 20287,
+        "delivered": 166,
+        "on_time": 129,
+        "place": 3,
+        "truck": {
+          "docked_empty": 0.4,
+          "docked_loading": 28.3,
+          "docked_ready": 4.1,
+          "out": 49.8,
+          "returning": 17.4
+        },
+        "trips": 44,
+        "orders_per_trip": 3.93
+      },
+      {
+        "town": "molde",
+        "seed": 4,
+        "score": 23137,
+        "delivered": 181,
+        "on_time": 134,
+        "place": 1,
+        "truck": {
+          "docked_empty": 2.3,
+          "docked_loading": 25.9,
+          "docked_ready": 2.6,
+          "out": 53.8,
+          "returning": 15.3
+        },
+        "trips": 40,
+        "orders_per_trip": 4.55
+      },
+      {
+        "town": "oslo",
+        "seed": 1,
+        "score": 21919,
+        "delivered": 180,
+        "on_time": 140,
+        "place": 2,
+        "truck": {
+          "docked_empty": 1.6,
+          "docked_loading": 29.2,
+          "docked_ready": 3.0,
+          "out": 47.0,
+          "returning": 19.1
+        },
+        "trips": 44,
+        "orders_per_trip": 4.11
+      },
+      {
+        "town": "oslo",
+        "seed": 2,
+        "score": 23178,
+        "delivered": 182,
+        "on_time": 132,
+        "place": 1,
+        "truck": {
+          "docked_empty": 0.7,
+          "docked_loading": 24.9,
+          "docked_ready": 2.7,
+          "out": 54.5,
+          "returning": 17.2
+        },
+        "trips": 43,
+        "orders_per_trip": 4.33
+      },
+      {
+        "town": "oslo",
+        "seed": 3,
+        "score": 19805,
+        "delivered": 166,
+        "on_time": 139,
+        "place": 4,
+        "truck": {
+          "docked_empty": 4.7,
+          "docked_loading": 40.1,
+          "docked_ready": 5.2,
+          "out": 39.3,
+          "returning": 10.7
+        },
+        "trips": 44,
+        "orders_per_trip": 3.84
+      },
+      {
+        "town": "oslo",
+        "seed": 4,
+        "score": 23140,
+        "delivered": 187,
+        "on_time": 146,
+        "place": 1,
+        "truck": {
+          "docked_empty": 0.8,
+          "docked_loading": 32.1,
+          "docked_ready": 2.6,
+          "out": 51.7,
+          "returning": 12.8
+        },
+        "trips": 41,
+        "orders_per_trip": 4.61
+      },
+      {
+        "town": "tromso",
+        "seed": 1,
+        "score": 20959,
+        "delivered": 179,
+        "on_time": 140,
+        "place": 3,
+        "truck": {
+          "docked_empty": 1.3,
+          "docked_loading": 37.7,
+          "docked_ready": 3.2,
+          "out": 44.7,
+          "returning": 13.1
+        },
+        "trips": 41,
+        "orders_per_trip": 4.37
+      },
+      {
+        "town": "tromso",
+        "seed": 2,
+        "score": 23496,
+        "delivered": 194,
+        "on_time": 170,
+        "place": 1,
+        "truck": {
+          "docked_empty": 2.2,
+          "docked_loading": 28.9,
+          "docked_ready": 3.1,
+          "out": 49.7,
+          "returning": 16.2
+        },
+        "trips": 45,
+        "orders_per_trip": 4.38
+      },
+      {
+        "town": "tromso",
+        "seed": 3,
+        "score": 24016,
+        "delivered": 190,
+        "on_time": 166,
+        "place": 1,
+        "truck": {
+          "docked_empty": 1.1,
+          "docked_loading": 37.6,
+          "docked_ready": 3.0,
+          "out": 45.2,
+          "returning": 13.1
+        },
+        "trips": 45,
+        "orders_per_trip": 4.29
+      },
+      {
+        "town": "tromso",
+        "seed": 4,
+        "score": 20637,
+        "delivered": 176,
+        "on_time": 154,
+        "place": 4,
+        "truck": {
+          "docked_empty": 2.6,
+          "docked_loading": 33.3,
+          "docked_ready": 3.6,
+          "out": 45.6,
+          "returning": 14.9
+        },
+        "trips": 44,
+        "orders_per_trip": 4.02
+      },
+      {
+        "town": "trondheim",
+        "seed": 1,
+        "score": 22747,
+        "delivered": 189,
+        "on_time": 158,
+        "place": 2,
+        "truck": {
+          "docked_empty": 1.1,
+          "docked_loading": 33.8,
+          "docked_ready": 2.4,
+          "out": 51.0,
+          "returning": 11.7
+        },
+        "trips": 43,
+        "orders_per_trip": 4.44
+      },
+      {
+        "town": "trondheim",
+        "seed": 3,
+        "score": 22167,
+        "delivered": 183,
+        "on_time": 151,
+        "place": 2,
+        "truck": {
+          "docked_empty": 0.4,
+          "docked_loading": 27.2,
+          "docked_ready": 2.6,
+          "out": 55.4,
+          "returning": 14.4
+        },
+        "trips": 43,
+        "orders_per_trip": 4.35
+      },
+      {
+        "town": "trondheim",
+        "seed": 2,
+        "score": 23048,
+        "delivered": 199,
+        "on_time": 171,
+        "place": 1,
+        "truck": {
+          "docked_empty": 0.7,
+          "docked_loading": 35.7,
+          "docked_ready": 3.1,
+          "out": 50.2,
+          "returning": 10.2
+        },
+        "trips": 45,
+        "orders_per_trip": 4.49
+      },
+      {
+        "town": "trondheim",
+        "seed": 4,
+        "score": 21153,
+        "delivered": 176,
+        "on_time": 144,
+        "place": 3,
+        "truck": {
+          "docked_empty": 1.3,
+          "docked_loading": 34.1,
+          "docked_ready": 3.6,
+          "out": 48.1,
+          "returning": 12.9
+        },
+        "trips": 43,
+        "orders_per_trip": 4.16
+      }
+    ]
+  },
+  "bay_solo": {
+    "summary": {
+      "n": 35,
+      "score_sum": 588855,
+      "score_mean": 16824.4,
+      "delivered_sum": 4232,
+      "on_time_sum": 2870,
+      "place_mean": 1.0,
+      "top3": 35,
+      "truck": {
+        "docked_empty": 6.5,
+        "docked_loading": 23.7,
+        "docked_ready": 3.0,
+        "out": 49.4,
+        "returning": 17.3
+      },
+      "trips_sum": 1222
+    },
+    "rows": [
+      {
+        "town": "bergen",
+        "seed": 1,
+        "score": 12916,
+        "delivered": 94,
+        "on_time": 71,
+        "place": 1,
+        "truck": {
+          "docked_empty": 16.0,
+          "docked_loading": 23.8,
+          "docked_ready": 3.4,
+          "out": 39.4,
+          "returning": 17.3
+        },
+        "trips": 31,
+        "orders_per_trip": 3.03
+      },
+      {
+        "town": "bergen",
+        "seed": 4,
+        "score": 14450,
+        "delivered": 105,
+        "on_time": 82,
+        "place": 1,
+        "truck": {
+          "docked_empty": 9.4,
+          "docked_loading": 22.6,
+          "docked_ready": 4.0,
+          "out": 44.9,
+          "returning": 19.1
+        },
+        "trips": 35,
+        "orders_per_trip": 3.06
+      },
+      {
+        "town": "bergen",
+        "seed": 2,
+        "score": 14408,
+        "delivered": 109,
+        "on_time": 66,
+        "place": 1,
+        "truck": {
+          "docked_empty": 6.4,
+          "docked_loading": 26.6,
+          "docked_ready": 3.9,
+          "out": 45.9,
+          "returning": 17.2
+        },
+        "trips": 35,
+        "orders_per_trip": 3.14
+      },
+      {
+        "town": "bergen",
+        "seed": 3,
+        "score": 15388,
+        "delivered": 110,
+        "on_time": 70,
+        "place": 1,
+        "truck": {
+          "docked_empty": 6.3,
+          "docked_loading": 21.5,
+          "docked_ready": 3.3,
+          "out": 47.9,
+          "returning": 21.0
+        },
+        "trips": 36,
+        "orders_per_trip": 3.19
+      },
+      {
+        "town": "bodo",
+        "seed": 1,
+        "score": 18026,
+        "delivered": 132,
+        "on_time": 86,
+        "place": 1,
+        "truck": {
+          "docked_empty": 5.5,
+          "docked_loading": 23.9,
+          "docked_ready": 2.7,
+          "out": 52.9,
+          "returning": 15.0
+        },
+        "trips": 33,
+        "orders_per_trip": 4.03
+      },
+      {
+        "town": "bodo",
+        "seed": 2,
+        "score": 18534,
+        "delivered": 136,
+        "on_time": 99,
+        "place": 1,
+        "truck": {
+          "docked_empty": 4.4,
+          "docked_loading": 26.4,
+          "docked_ready": 3.4,
+          "out": 49.2,
+          "returning": 16.5
+        },
+        "trips": 38,
+        "orders_per_trip": 3.58
+      },
+      {
+        "town": "bergen",
+        "seed": 5,
+        "score": 15919,
+        "delivered": 115,
+        "on_time": 78,
+        "place": 1,
+        "truck": {
+          "docked_empty": 6.5,
+          "docked_loading": 23.1,
+          "docked_ready": 3.3,
+          "out": 48.3,
+          "returning": 18.9
+        },
+        "trips": 37,
+        "orders_per_trip": 3.24
+      },
+      {
+        "town": "bodo",
+        "seed": 3,
+        "score": 18225,
+        "delivered": 136,
+        "on_time": 91,
+        "place": 1,
+        "truck": {
+          "docked_empty": 2.5,
+          "docked_loading": 27.2,
+          "docked_ready": 3.0,
+          "out": 50.1,
+          "returning": 17.2
+        },
+        "trips": 38,
+        "orders_per_trip": 3.71
+      },
+      {
+        "town": "grimstad",
+        "seed": 1,
+        "score": 17365,
+        "delivered": 128,
+        "on_time": 79,
+        "place": 1,
+        "truck": {
+          "docked_empty": 5.8,
+          "docked_loading": 22.0,
+          "docked_ready": 2.4,
+          "out": 52.5,
+          "returning": 17.2
+        },
+        "trips": 34,
+        "orders_per_trip": 3.76
+      },
+      {
+        "town": "grimstad",
+        "seed": 2,
+        "score": 17659,
+        "delivered": 130,
+        "on_time": 85,
+        "place": 1,
+        "truck": {
+          "docked_empty": 3.7,
+          "docked_loading": 23.1,
+          "docked_ready": 2.7,
+          "out": 52.3,
+          "returning": 18.2
+        },
+        "trips": 36,
+        "orders_per_trip": 3.72
+      },
+      {
+        "town": "bodo",
+        "seed": 4,
+        "score": 19267,
+        "delivered": 143,
+        "on_time": 100,
+        "place": 1,
+        "truck": {
+          "docked_empty": 3.9,
+          "docked_loading": 24.5,
+          "docked_ready": 2.7,
+          "out": 52.4,
+          "returning": 16.6
+        },
+        "trips": 38,
+        "orders_per_trip": 3.79
+      },
+      {
+        "town": "bodo",
+        "seed": 5,
+        "score": 18546,
+        "delivered": 138,
+        "on_time": 105,
+        "place": 1,
+        "truck": {
+          "docked_empty": 4.7,
+          "docked_loading": 22.5,
+          "docked_ready": 3.6,
+          "out": 51.6,
+          "returning": 17.6
+        },
+        "trips": 40,
+        "orders_per_trip": 3.52
+      },
+      {
+        "town": "grimstad",
+        "seed": 3,
+        "score": 17020,
+        "delivered": 123,
+        "on_time": 94,
+        "place": 1,
+        "truck": {
+          "docked_empty": 6.6,
+          "docked_loading": 23.5,
+          "docked_ready": 4.1,
+          "out": 49.3,
+          "returning": 16.5
+        },
+        "trips": 38,
+        "orders_per_trip": 3.26
+      },
+      {
+        "town": "grimstad",
+        "seed": 4,
+        "score": 19648,
+        "delivered": 139,
+        "on_time": 86,
+        "place": 1,
+        "truck": {
+          "docked_empty": 3.3,
+          "docked_loading": 20.0,
+          "docked_ready": 2.0,
+          "out": 56.2,
+          "returning": 18.5
+        },
+        "trips": 34,
+        "orders_per_trip": 4.09
+      },
+      {
+        "town": "grimstad",
+        "seed": 5,
+        "score": 17260,
+        "delivered": 123,
+        "on_time": 96,
+        "place": 1,
+        "truck": {
+          "docked_empty": 5.1,
+          "docked_loading": 24.6,
+          "docked_ready": 4.0,
+          "out": 47.5,
+          "returning": 18.8
+        },
+        "trips": 41,
+        "orders_per_trip": 3.1
+      },
+      {
+        "town": "molde",
+        "seed": 1,
+        "score": 17937,
+        "delivered": 123,
+        "on_time": 87,
+        "place": 1,
+        "truck": {
+          "docked_empty": 6.8,
+          "docked_loading": 23.7,
+          "docked_ready": 3.4,
+          "out": 50.9,
+          "returning": 15.1
+        },
+        "trips": 34,
+        "orders_per_trip": 3.62
+      },
+      {
+        "town": "molde",
+        "seed": 2,
+        "score": 17201,
+        "delivered": 121,
+        "on_time": 88,
+        "place": 1,
+        "truck": {
+          "docked_empty": 5.7,
+          "docked_loading": 24.3,
+          "docked_ready": 2.8,
+          "out": 48.9,
+          "returning": 18.3
+        },
+        "trips": 34,
+        "orders_per_trip": 3.59
+      },
+      {
+        "town": "molde",
+        "seed": 3,
+        "score": 16267,
+        "delivered": 114,
+        "on_time": 85,
+        "place": 1,
+        "truck": {
+          "docked_empty": 8.7,
+          "docked_loading": 23.9,
+          "docked_ready": 3.7,
+          "out": 47.9,
+          "returning": 15.8
+        },
+        "trips": 34,
+        "orders_per_trip": 3.38
+      },
+      {
+        "town": "molde",
+        "seed": 4,
+        "score": 18003,
+        "delivered": 124,
+        "on_time": 84,
+        "place": 1,
+        "truck": {
+          "docked_empty": 5.2,
+          "docked_loading": 20.4,
+          "docked_ready": 3.0,
+          "out": 55.2,
+          "returning": 16.2
+        },
+        "trips": 35,
+        "orders_per_trip": 3.6
+      },
+      {
+        "town": "molde",
+        "seed": 5,
+        "score": 17473,
+        "delivered": 122,
+        "on_time": 78,
+        "place": 1,
+        "truck": {
+          "docked_empty": 7.1,
+          "docked_loading": 23.5,
+          "docked_ready": 2.6,
+          "out": 48.9,
+          "returning": 17.9
+        },
+        "trips": 34,
+        "orders_per_trip": 3.68
+      },
+      {
+        "town": "oslo",
+        "seed": 1,
+        "score": 15077,
+        "delivered": 100,
+        "on_time": 66,
+        "place": 1,
+        "truck": {
+          "docked_empty": 16.1,
+          "docked_loading": 17.9,
+          "docked_ready": 1.6,
+          "out": 46.7,
+          "returning": 17.7
+        },
+        "trips": 28,
+        "orders_per_trip": 3.61
+      },
+      {
+        "town": "oslo",
+        "seed": 2,
+        "score": 16104,
+        "delivered": 109,
+        "on_time": 79,
+        "place": 1,
+        "truck": {
+          "docked_empty": 7.7,
+          "docked_loading": 24.2,
+          "docked_ready": 2.6,
+          "out": 47.5,
+          "returning": 18.0
+        },
+        "trips": 32,
+        "orders_per_trip": 3.47
+      },
+      {
+        "town": "oslo",
+        "seed": 3,
+        "score": 15424,
+        "delivered": 109,
+        "on_time": 78,
+        "place": 1,
+        "truck": {
+          "docked_empty": 8.4,
+          "docked_loading": 25.1,
+          "docked_ready": 2.1,
+          "out": 47.9,
+          "returning": 16.6
+        },
+        "trips": 33,
+        "orders_per_trip": 3.39
+      },
+      {
+        "town": "oslo",
+        "seed": 4,
+        "score": 16869,
+        "delivered": 112,
+        "on_time": 74,
+        "place": 1,
+        "truck": {
+          "docked_empty": 10.1,
+          "docked_loading": 20.1,
+          "docked_ready": 2.1,
+          "out": 49.1,
+          "returning": 18.7
+        },
+        "trips": 32,
+        "orders_per_trip": 3.56
+      },
+      {
+        "town": "tromso",
+        "seed": 1,
+        "score": 16830,
+        "delivered": 125,
+        "on_time": 81,
+        "place": 1,
+        "truck": {
+          "docked_empty": 6.3,
+          "docked_loading": 25.2,
+          "docked_ready": 3.4,
+          "out": 49.9,
+          "returning": 15.2
+        },
+        "trips": 36,
+        "orders_per_trip": 3.53
+      },
+      {
+        "town": "tromso",
+        "seed": 2,
+        "score": 16265,
+        "delivered": 119,
+        "on_time": 75,
+        "place": 1,
+        "truck": {
+          "docked_empty": 7.9,
+          "docked_loading": 24.9,
+          "docked_ready": 2.1,
+          "out": 49.0,
+          "returning": 16.1
+        },
+        "trips": 32,
+        "orders_per_trip": 3.88
+      },
+      {
+        "town": "oslo",
+        "seed": 5,
+        "score": 15136,
+        "delivered": 105,
+        "on_time": 72,
+        "place": 1,
+        "truck": {
+          "docked_empty": 6.4,
+          "docked_loading": 25.4,
+          "docked_ready": 3.3,
+          "out": 46.3,
+          "returning": 18.5
+        },
+        "trips": 31,
+        "orders_per_trip": 3.39
+      },
+      {
+        "town": "tromso",
+        "seed": 3,
+        "score": 17684,
+        "delivered": 125,
+        "on_time": 76,
+        "place": 1,
+        "truck": {
+          "docked_empty": 6.5,
+          "docked_loading": 20.0,
+          "docked_ready": 2.7,
+          "out": 51.6,
+          "returning": 19.2
+        },
+        "trips": 35,
+        "orders_per_trip": 3.63
+      },
+      {
+        "town": "tromso",
+        "seed": 4,
+        "score": 16663,
+        "delivered": 125,
+        "on_time": 75,
+        "place": 1,
+        "truck": {
+          "docked_empty": 2.8,
+          "docked_loading": 26.6,
+          "docked_ready": 3.9,
+          "out": 48.4,
+          "returning": 18.3
+        },
+        "trips": 38,
+        "orders_per_trip": 3.37
+      },
+      {
+        "town": "tromso",
+        "seed": 5,
+        "score": 16293,
+        "delivered": 116,
+        "on_time": 82,
+        "place": 1,
+        "truck": {
+          "docked_empty": 7.4,
+          "docked_loading": 25.8,
+          "docked_ready": 2.7,
+          "out": 47.8,
+          "returning": 16.3
+        },
+        "trips": 33,
+        "orders_per_trip": 3.55
+      },
+      {
+        "town": "trondheim",
+        "seed": 1,
+        "score": 17774,
+        "delivered": 130,
+        "on_time": 77,
+        "place": 1,
+        "truck": {
+          "docked_empty": 3.6,
+          "docked_loading": 23.5,
+          "docked_ready": 2.4,
+          "out": 53.9,
+          "returning": 16.6
+        },
+        "trips": 36,
+        "orders_per_trip": 3.64
+      },
+      {
+        "town": "trondheim",
+        "seed": 2,
+        "score": 17671,
+        "delivered": 130,
+        "on_time": 75,
+        "place": 1,
+        "truck": {
+          "docked_empty": 4.1,
+          "docked_loading": 23.7,
+          "docked_ready": 3.2,
+          "out": 51.8,
+          "returning": 17.2
+        },
+        "trips": 37,
+        "orders_per_trip": 3.59
+      },
+      {
+        "town": "trondheim",
+        "seed": 3,
+        "score": 16159,
+        "delivered": 118,
+        "on_time": 77,
+        "place": 1,
+        "truck": {
+          "docked_empty": 8.2,
+          "docked_loading": 25.4,
+          "docked_ready": 3.3,
+          "out": 48.6,
+          "returning": 14.5
+        },
+        "trips": 35,
+        "orders_per_trip": 3.43
+      },
+      {
+        "town": "trondheim",
+        "seed": 4,
+        "score": 15945,
+        "delivered": 118,
+        "on_time": 77,
+        "place": 1,
+        "truck": {
+          "docked_empty": 5.9,
+          "docked_loading": 26.6,
+          "docked_ready": 2.0,
+          "out": 48.9,
+          "returning": 16.5
+        },
+        "trips": 32,
+        "orders_per_trip": 3.78
+      },
+      {
+        "town": "trondheim",
+        "seed": 5,
+        "score": 17449,
+        "delivered": 126,
+        "on_time": 96,
+        "place": 1,
+        "truck": {
+          "docked_empty": 4.1,
+          "docked_loading": 24.3,
+          "docked_ready": 2.9,
+          "out": 50.1,
+          "returning": 18.6
+        },
+        "trips": 37,
+        "orders_per_trip": 3.41
+      }
+    ]
+  },
+  "bay_mixed": {
+    "summary": {
+      "n": 28,
+      "score_sum": 614139,
+      "score_mean": 21933.5,
+      "delivered_sum": 5066,
+      "on_time_sum": 4070,
+      "place_mean": 2.36,
+      "top3": 23,
+      "truck": {
+        "docked_empty": 1.4,
+        "docked_loading": 31.9,
+        "docked_ready": 3.0,
+        "out": 49.4,
+        "returning": 14.4
+      },
+      "trips_sum": 1194
+    },
+    "rows": [
+      {
+        "town": "bergen",
+        "seed": 4,
+        "score": 19943,
+        "delivered": 173,
+        "on_time": 122,
+        "place": 5,
+        "truck": {
+          "docked_empty": 0.9,
+          "docked_loading": 32.7,
+          "docked_ready": 2.8,
+          "out": 50.0,
+          "returning": 13.6
+        },
+        "trips": 44,
+        "orders_per_trip": 4.05
+      },
+      {
+        "town": "bergen",
+        "seed": 1,
+        "score": 22745,
+        "delivered": 187,
+        "on_time": 145,
+        "place": 1,
+        "truck": {
+          "docked_empty": 0.4,
+          "docked_loading": 31.7,
+          "docked_ready": 2.8,
+          "out": 50.8,
+          "returning": 14.2
+        },
+        "trips": 44,
+        "orders_per_trip": 4.36
+      },
+      {
+        "town": "bergen",
+        "seed": 2,
+        "score": 21223,
+        "delivered": 174,
+        "on_time": 144,
+        "place": 3,
+        "truck": {
+          "docked_empty": 0.9,
+          "docked_loading": 29.1,
+          "docked_ready": 2.9,
+          "out": 48.3,
+          "returning": 18.9
+        },
+        "trips": 40,
+        "orders_per_trip": 4.35
+      },
+      {
+        "town": "bergen",
+        "seed": 3,
+        "score": 22635,
+        "delivered": 191,
+        "on_time": 161,
+        "place": 2,
+        "truck": {
+          "docked_empty": 2.0,
+          "docked_loading": 30.1,
+          "docked_ready": 2.8,
+          "out": 45.0,
+          "returning": 20.1
+        },
+        "trips": 44,
+        "orders_per_trip": 4.45
+      },
+      {
+        "town": "bodo",
+        "seed": 1,
+        "score": 22913,
+        "delivered": 195,
+        "on_time": 168,
+        "place": 2,
+        "truck": {
+          "docked_empty": 0.9,
+          "docked_loading": 37.1,
+          "docked_ready": 3.6,
+          "out": 44.8,
+          "returning": 13.7
+        },
+        "trips": 45,
+        "orders_per_trip": 4.36
+      },
+      {
+        "town": "bodo",
+        "seed": 4,
+        "score": 25280,
+        "delivered": 215,
+        "on_time": 190,
+        "place": 1,
+        "truck": {
+          "docked_empty": 0.7,
+          "docked_loading": 35.5,
+          "docked_ready": 3.1,
+          "out": 48.9,
+          "returning": 11.7
+        },
+        "trips": 48,
+        "orders_per_trip": 4.52
+      },
+      {
+        "town": "bodo",
+        "seed": 2,
+        "score": 18926,
+        "delivered": 162,
+        "on_time": 135,
+        "place": 5,
+        "truck": {
+          "docked_empty": 1.8,
+          "docked_loading": 36.2,
+          "docked_ready": 3.1,
+          "out": 45.9,
+          "returning": 13.1
+        },
+        "trips": 42,
+        "orders_per_trip": 3.86
+      },
+      {
+        "town": "bodo",
+        "seed": 3,
+        "score": 21204,
+        "delivered": 180,
+        "on_time": 143,
+        "place": 2,
+        "truck": {
+          "docked_empty": 1.3,
+          "docked_loading": 37.8,
+          "docked_ready": 2.8,
+          "out": 47.2,
+          "returning": 10.8
+        },
+        "trips": 40,
+        "orders_per_trip": 4.53
+      },
+      {
+        "town": "grimstad",
+        "seed": 2,
+        "score": 21105,
+        "delivered": 175,
+        "on_time": 126,
+        "place": 3,
+        "truck": {
+          "docked_empty": 1.1,
+          "docked_loading": 29.6,
+          "docked_ready": 2.3,
+          "out": 51.8,
+          "returning": 15.2
+        },
+        "trips": 40,
+        "orders_per_trip": 4.4
+      },
+      {
+        "town": "grimstad",
+        "seed": 1,
+        "score": 22320,
+        "delivered": 179,
+        "on_time": 134,
+        "place": 2,
+        "truck": {
+          "docked_empty": 2.0,
+          "docked_loading": 27.5,
+          "docked_ready": 2.2,
+          "out": 54.1,
+          "returning": 14.3
+        },
+        "trips": 42,
+        "orders_per_trip": 4.29
+      },
+      {
+        "town": "grimstad",
+        "seed": 3,
+        "score": 22927,
+        "delivered": 183,
+        "on_time": 150,
+        "place": 1,
+        "truck": {
+          "docked_empty": 0.9,
+          "docked_loading": 26.9,
+          "docked_ready": 3.0,
+          "out": 55.4,
+          "returning": 13.8
+        },
+        "trips": 43,
+        "orders_per_trip": 4.37
+      },
+      {
+        "town": "grimstad",
+        "seed": 4,
+        "score": 21312,
+        "delivered": 171,
+        "on_time": 133,
+        "place": 3,
+        "truck": {
+          "docked_empty": 0.9,
+          "docked_loading": 26.3,
+          "docked_ready": 2.4,
+          "out": 55.4,
+          "returning": 15.1
+        },
+        "trips": 43,
+        "orders_per_trip": 4.09
+      },
+      {
+        "town": "molde",
+        "seed": 1,
+        "score": 21326,
+        "delivered": 162,
+        "on_time": 120,
+        "place": 1,
+        "truck": {
+          "docked_empty": 1.0,
+          "docked_loading": 28.0,
+          "docked_ready": 2.9,
+          "out": 53.0,
+          "returning": 15.1
+        },
+        "trips": 39,
+        "orders_per_trip": 4.26
+      },
+      {
+        "town": "molde",
+        "seed": 2,
+        "score": 20839,
+        "delivered": 170,
+        "on_time": 135,
+        "place": 4,
+        "truck": {
+          "docked_empty": 0.9,
+          "docked_loading": 31.1,
+          "docked_ready": 3.8,
+          "out": 48.9,
+          "returning": 15.2
+        },
+        "trips": 42,
+        "orders_per_trip": 4.05
+      },
+      {
+        "town": "molde",
+        "seed": 3,
+        "score": 22214,
+        "delivered": 180,
+        "on_time": 147,
+        "place": 2,
+        "truck": {
+          "docked_empty": 1.0,
+          "docked_loading": 29.8,
+          "docked_ready": 3.8,
+          "out": 49.5,
+          "returning": 15.9
+        },
+        "trips": 43,
+        "orders_per_trip": 4.19
+      },
+      {
+        "town": "molde",
+        "seed": 4,
+        "score": 22664,
+        "delivered": 178,
+        "on_time": 143,
+        "place": 1,
+        "truck": {
+          "docked_empty": 1.4,
+          "docked_loading": 28.7,
+          "docked_ready": 2.8,
+          "out": 52.7,
+          "returning": 14.5
+        },
+        "trips": 43,
+        "orders_per_trip": 4.3
+      },
+      {
+        "town": "oslo",
+        "seed": 1,
+        "score": 21766,
+        "delivered": 179,
+        "on_time": 139,
+        "place": 2,
+        "truck": {
+          "docked_empty": 2.5,
+          "docked_loading": 30.6,
+          "docked_ready": 3.0,
+          "out": 45.2,
+          "returning": 18.7
+        },
+        "trips": 40,
+        "orders_per_trip": 4.47
+      },
+      {
+        "town": "oslo",
+        "seed": 3,
+        "score": 20707,
+        "delivered": 171,
+        "on_time": 149,
+        "place": 4,
+        "truck": {
+          "docked_empty": 5.6,
+          "docked_loading": 39.6,
+          "docked_ready": 4.5,
+          "out": 39.1,
+          "returning": 11.3
+        },
+        "trips": 40,
+        "orders_per_trip": 4.28
+      },
+      {
+        "town": "oslo",
+        "seed": 2,
+        "score": 22272,
+        "delivered": 176,
+        "on_time": 125,
+        "place": 2,
+        "truck": {
+          "docked_empty": 0.8,
+          "docked_loading": 25.6,
+          "docked_ready": 2.8,
+          "out": 55.2,
+          "returning": 15.6
+        },
+        "trips": 40,
+        "orders_per_trip": 4.4
+      },
+      {
+        "town": "oslo",
+        "seed": 4,
+        "score": 22847,
+        "delivered": 184,
+        "on_time": 142,
+        "place": 1,
+        "truck": {
+          "docked_empty": 0.8,
+          "docked_loading": 29.9,
+          "docked_ready": 2.5,
+          "out": 51.8,
+          "returning": 15.0
+        },
+        "trips": 43,
+        "orders_per_trip": 4.33
+      },
+      {
+        "town": "tromso",
+        "seed": 3,
+        "score": 25223,
+        "delivered": 197,
+        "on_time": 171,
+        "place": 1,
+        "truck": {
+          "docked_empty": 1.0,
+          "docked_loading": 35.5,
+          "docked_ready": 3.0,
+          "out": 47.0,
+          "returning": 13.5
+        },
+        "trips": 47,
+        "orders_per_trip": 4.23
+      },
+      {
+        "town": "tromso",
+        "seed": 1,
+        "score": 20181,
+        "delivered": 173,
+        "on_time": 146,
+        "place": 4,
+        "truck": {
+          "docked_empty": 1.8,
+          "docked_loading": 36.5,
+          "docked_ready": 3.4,
+          "out": 46.2,
+          "returning": 12.2
+        },
+        "trips": 44,
+        "orders_per_trip": 4.0
+      },
+      {
+        "town": "tromso",
+        "seed": 2,
+        "score": 21637,
+        "delivered": 183,
+        "on_time": 144,
+        "place": 2,
+        "truck": {
+          "docked_empty": 2.2,
+          "docked_loading": 34.0,
+          "docked_ready": 2.6,
+          "out": 48.2,
+          "returning": 13.1
+        },
+        "trips": 40,
+        "orders_per_trip": 4.67
+      },
+      {
+        "town": "tromso",
+        "seed": 4,
+        "score": 21133,
+        "delivered": 182,
+        "on_time": 149,
+        "place": 3,
+        "truck": {
+          "docked_empty": 2.4,
+          "docked_loading": 33.1,
+          "docked_ready": 3.6,
+          "out": 46.0,
+          "returning": 14.9
+        },
+        "trips": 45,
+        "orders_per_trip": 4.11
+      },
+      {
+        "town": "trondheim",
+        "seed": 1,
+        "score": 24117,
+        "delivered": 199,
+        "on_time": 176,
+        "place": 1,
+        "truck": {
+          "docked_empty": 1.5,
+          "docked_loading": 31.8,
+          "docked_ready": 2.7,
+          "out": 51.5,
+          "returning": 12.6
+        },
+        "trips": 44,
+        "orders_per_trip": 4.55
+      },
+      {
+        "town": "trondheim",
+        "seed": 3,
+        "score": 21517,
+        "delivered": 179,
+        "on_time": 139,
+        "place": 3,
+        "truck": {
+          "docked_empty": 0.7,
+          "docked_loading": 32.5,
+          "docked_ready": 2.3,
+          "out": 51.8,
+          "returning": 12.7
+        },
+        "trips": 41,
+        "orders_per_trip": 4.44
+      },
+      {
+        "town": "trondheim",
+        "seed": 2,
+        "score": 21234,
+        "delivered": 184,
+        "on_time": 148,
+        "place": 3,
+        "truck": {
+          "docked_empty": 0.4,
+          "docked_loading": 33.7,
+          "docked_ready": 3.1,
+          "out": 50.5,
+          "returning": 12.3
+        },
+        "trips": 45,
+        "orders_per_trip": 4.16
+      },
+      {
+        "town": "trondheim",
+        "seed": 4,
+        "score": 21929,
+        "delivered": 184,
+        "on_time": 146,
+        "place": 2,
+        "truck": {
+          "docked_empty": 1.2,
+          "docked_loading": 33.7,
+          "docked_ready": 2.6,
+          "out": 47.8,
+          "returning": 14.6
+        },
+        "trips": 43,
+        "orders_per_trip": 4.35
+      }
+    ]
+  },
+  "bayr3_solo": {
+    "summary": {
+      "n": 35,
+      "score_sum": 591931,
+      "score_mean": 16912.3,
+      "delivered_sum": 4251,
+      "on_time_sum": 2929,
+      "place_mean": 1.0,
+      "top3": 35,
+      "truck": {
+        "docked_empty": 6.5,
+        "docked_loading": 23.8,
+        "docked_ready": 2.6,
+        "out": 49.4,
+        "returning": 17.7
+      },
+      "trips_sum": 1241
+    },
+    "rows": [
+      {
+        "town": "bergen",
+        "seed": 1,
+        "score": 13596,
+        "delivered": 99,
+        "on_time": 72,
+        "place": 1,
+        "truck": {
+          "docked_empty": 13.1,
+          "docked_loading": 24.3,
+          "docked_ready": 2.9,
+          "out": 40.4,
+          "returning": 19.3
+        },
+        "trips": 34,
+        "orders_per_trip": 2.94
+      },
+      {
+        "town": "bergen",
+        "seed": 2,
+        "score": 13526,
+        "delivered": 103,
+        "on_time": 60,
+        "place": 1,
+        "truck": {
+          "docked_empty": 8.1,
+          "docked_loading": 26.7,
+          "docked_ready": 3.1,
+          "out": 44.8,
+          "returning": 17.3
+        },
+        "trips": 33,
+        "orders_per_trip": 3.18
+      },
+      {
+        "town": "bergen",
+        "seed": 4,
+        "score": 15487,
+        "delivered": 112,
+        "on_time": 79,
+        "place": 1,
+        "truck": {
+          "docked_empty": 7.2,
+          "docked_loading": 22.5,
+          "docked_ready": 3.3,
+          "out": 47.0,
+          "returning": 19.9
+        },
+        "trips": 35,
+        "orders_per_trip": 3.2
+      },
+      {
+        "town": "bergen",
+        "seed": 3,
+        "score": 15392,
+        "delivered": 111,
+        "on_time": 66,
+        "place": 1,
+        "truck": {
+          "docked_empty": 7.2,
+          "docked_loading": 22.6,
+          "docked_ready": 2.7,
+          "out": 48.0,
+          "returning": 19.5
+        },
+        "trips": 34,
+        "orders_per_trip": 3.32
+      },
+      {
+        "town": "bodo",
+        "seed": 2,
+        "score": 18225,
+        "delivered": 134,
+        "on_time": 98,
+        "place": 1,
+        "truck": {
+          "docked_empty": 5.6,
+          "docked_loading": 27.1,
+          "docked_ready": 2.9,
+          "out": 49.4,
+          "returning": 15.1
+        },
+        "trips": 38,
+        "orders_per_trip": 3.58
+      },
+      {
+        "town": "bodo",
+        "seed": 1,
+        "score": 18026,
+        "delivered": 132,
+        "on_time": 86,
+        "place": 1,
+        "truck": {
+          "docked_empty": 5.7,
+          "docked_loading": 23.9,
+          "docked_ready": 2.5,
+          "out": 52.9,
+          "returning": 15.0
+        },
+        "trips": 33,
+        "orders_per_trip": 4.03
+      },
+      {
+        "town": "bodo",
+        "seed": 3,
+        "score": 18655,
+        "delivered": 139,
+        "on_time": 91,
+        "place": 1,
+        "truck": {
+          "docked_empty": 1.7,
+          "docked_loading": 26.8,
+          "docked_ready": 2.8,
+          "out": 50.6,
+          "returning": 18.2
+        },
+        "trips": 41,
+        "orders_per_trip": 3.46
+      },
+      {
+        "town": "bergen",
+        "seed": 5,
+        "score": 14905,
+        "delivered": 110,
+        "on_time": 75,
+        "place": 1,
+        "truck": {
+          "docked_empty": 6.9,
+          "docked_loading": 25.3,
+          "docked_ready": 2.5,
+          "out": 46.5,
+          "returning": 18.8
+        },
+        "trips": 37,
+        "orders_per_trip": 3.05
+      },
+      {
+        "town": "grimstad",
+        "seed": 2,
+        "score": 18111,
+        "delivered": 132,
+        "on_time": 92,
+        "place": 1,
+        "truck": {
+          "docked_empty": 3.7,
+          "docked_loading": 24.1,
+          "docked_ready": 2.9,
+          "out": 50.7,
+          "returning": 18.6
+        },
+        "trips": 40,
+        "orders_per_trip": 3.33
+      },
+      {
+        "town": "grimstad",
+        "seed": 1,
+        "score": 17113,
+        "delivered": 126,
+        "on_time": 82,
+        "place": 1,
+        "truck": {
+          "docked_empty": 4.4,
+          "docked_loading": 23.0,
+          "docked_ready": 2.2,
+          "out": 52.9,
+          "returning": 17.5
+        },
+        "trips": 38,
+        "orders_per_trip": 3.45
+      },
+      {
+        "town": "bodo",
+        "seed": 4,
+        "score": 19312,
+        "delivered": 143,
+        "on_time": 102,
+        "place": 1,
+        "truck": {
+          "docked_empty": 5.1,
+          "docked_loading": 25.3,
+          "docked_ready": 2.4,
+          "out": 51.3,
+          "returning": 15.9
+        },
+        "trips": 36,
+        "orders_per_trip": 3.97
+      },
+      {
+        "town": "bodo",
+        "seed": 5,
+        "score": 18897,
+        "delivered": 141,
+        "on_time": 102,
+        "place": 1,
+        "truck": {
+          "docked_empty": 3.6,
+          "docked_loading": 21.9,
+          "docked_ready": 2.8,
+          "out": 53.9,
+          "returning": 17.8
+        },
+        "trips": 42,
+        "orders_per_trip": 3.43
+      },
+      {
+        "town": "grimstad",
+        "seed": 3,
+        "score": 16769,
+        "delivered": 122,
+        "on_time": 99,
+        "place": 1,
+        "truck": {
+          "docked_empty": 7.1,
+          "docked_loading": 22.9,
+          "docked_ready": 3.4,
+          "out": 49.0,
+          "returning": 17.6
+        },
+        "trips": 40,
+        "orders_per_trip": 3.12
+      },
+      {
+        "town": "grimstad",
+        "seed": 4,
+        "score": 19420,
+        "delivered": 138,
+        "on_time": 84,
+        "place": 1,
+        "truck": {
+          "docked_empty": 3.1,
+          "docked_loading": 21.3,
+          "docked_ready": 2.1,
+          "out": 55.9,
+          "returning": 17.6
+        },
+        "trips": 33,
+        "orders_per_trip": 4.18
+      },
+      {
+        "town": "grimstad",
+        "seed": 5,
+        "score": 17938,
+        "delivered": 127,
+        "on_time": 91,
+        "place": 1,
+        "truck": {
+          "docked_empty": 3.2,
+          "docked_loading": 25.9,
+          "docked_ready": 2.9,
+          "out": 48.7,
+          "returning": 19.3
+        },
+        "trips": 39,
+        "orders_per_trip": 3.28
+      },
+      {
+        "town": "molde",
+        "seed": 1,
+        "score": 17470,
+        "delivered": 119,
+        "on_time": 88,
+        "place": 1,
+        "truck": {
+          "docked_empty": 7.0,
+          "docked_loading": 24.8,
+          "docked_ready": 2.7,
+          "out": 49.9,
+          "returning": 15.6
+        },
+        "trips": 33,
+        "orders_per_trip": 3.61
+      },
+      {
+        "town": "molde",
+        "seed": 2,
+        "score": 16826,
+        "delivered": 119,
+        "on_time": 86,
+        "place": 1,
+        "truck": {
+          "docked_empty": 7.3,
+          "docked_loading": 24.4,
+          "docked_ready": 2.8,
+          "out": 47.9,
+          "returning": 17.6
+        },
+        "trips": 35,
+        "orders_per_trip": 3.4
+      },
+      {
+        "town": "molde",
+        "seed": 3,
+        "score": 16596,
+        "delivered": 116,
+        "on_time": 82,
+        "place": 1,
+        "truck": {
+          "docked_empty": 7.5,
+          "docked_loading": 24.2,
+          "docked_ready": 3.5,
+          "out": 47.5,
+          "returning": 17.2
+        },
+        "trips": 35,
+        "orders_per_trip": 3.31
+      },
+      {
+        "town": "molde",
+        "seed": 4,
+        "score": 18392,
+        "delivered": 127,
+        "on_time": 90,
+        "place": 1,
+        "truck": {
+          "docked_empty": 4.2,
+          "docked_loading": 22.1,
+          "docked_ready": 2.6,
+          "out": 54.4,
+          "returning": 16.8
+        },
+        "trips": 36,
+        "orders_per_trip": 3.58
+      },
+      {
+        "town": "molde",
+        "seed": 5,
+        "score": 16479,
+        "delivered": 115,
+        "on_time": 79,
+        "place": 1,
+        "truck": {
+          "docked_empty": 8.8,
+          "docked_loading": 23.6,
+          "docked_ready": 2.6,
+          "out": 47.6,
+          "returning": 17.5
+        },
+        "trips": 33,
+        "orders_per_trip": 3.48
+      },
+      {
+        "town": "oslo",
+        "seed": 1,
+        "score": 15077,
+        "delivered": 100,
+        "on_time": 66,
+        "place": 1,
+        "truck": {
+          "docked_empty": 16.2,
+          "docked_loading": 17.9,
+          "docked_ready": 1.5,
+          "out": 46.7,
+          "returning": 17.7
+        },
+        "trips": 28,
+        "orders_per_trip": 3.61
+      },
+      {
+        "town": "oslo",
+        "seed": 2,
+        "score": 16191,
+        "delivered": 109,
+        "on_time": 79,
+        "place": 1,
+        "truck": {
+          "docked_empty": 10.4,
+          "docked_loading": 22.7,
+          "docked_ready": 2.3,
+          "out": 47.2,
+          "returning": 17.4
+        },
+        "trips": 30,
+        "orders_per_trip": 3.63
+      },
+      {
+        "town": "oslo",
+        "seed": 3,
+        "score": 15469,
+        "delivered": 109,
+        "on_time": 78,
+        "place": 1,
+        "truck": {
+          "docked_empty": 8.4,
+          "docked_loading": 25.0,
+          "docked_ready": 1.8,
+          "out": 47.9,
+          "returning": 16.8
+        },
+        "trips": 32,
+        "orders_per_trip": 3.44
+      },
+      {
+        "town": "oslo",
+        "seed": 4,
+        "score": 16764,
+        "delivered": 111,
+        "on_time": 74,
+        "place": 1,
+        "truck": {
+          "docked_empty": 11.7,
+          "docked_loading": 20.9,
+          "docked_ready": 1.9,
+          "out": 46.7,
+          "returning": 18.8
+        },
+        "trips": 30,
+        "orders_per_trip": 3.73
+      },
+      {
+        "town": "oslo",
+        "seed": 5,
+        "score": 16068,
+        "delivered": 110,
+        "on_time": 80,
+        "place": 1,
+        "truck": {
+          "docked_empty": 7.2,
+          "docked_loading": 23.9,
+          "docked_ready": 3.1,
+          "out": 47.0,
+          "returning": 18.8
+        },
+        "trips": 33,
+        "orders_per_trip": 3.36
+      },
+      {
+        "town": "tromso",
+        "seed": 1,
+        "score": 16944,
+        "delivered": 128,
+        "on_time": 81,
+        "place": 1,
+        "truck": {
+          "docked_empty": 3.8,
+          "docked_loading": 26.2,
+          "docked_ready": 2.5,
+          "out": 49.5,
+          "returning": 18.0
+        },
+        "trips": 38,
+        "orders_per_trip": 3.42
+      },
+      {
+        "town": "tromso",
+        "seed": 2,
+        "score": 17070,
+        "delivered": 125,
+        "on_time": 87,
+        "place": 1,
+        "truck": {
+          "docked_empty": 6.6,
+          "docked_loading": 23.6,
+          "docked_ready": 2.2,
+          "out": 48.4,
+          "returning": 19.2
+        },
+        "trips": 35,
+        "orders_per_trip": 3.66
+      },
+      {
+        "town": "tromso",
+        "seed": 3,
+        "score": 17461,
+        "delivered": 123,
+        "on_time": 69,
+        "place": 1,
+        "truck": {
+          "docked_empty": 5.3,
+          "docked_loading": 22.9,
+          "docked_ready": 2.5,
+          "out": 51.6,
+          "returning": 17.8
+        },
+        "trips": 35,
+        "orders_per_trip": 3.54
+      },
+      {
+        "town": "tromso",
+        "seed": 4,
+        "score": 17615,
+        "delivered": 129,
+        "on_time": 95,
+        "place": 1,
+        "truck": {
+          "docked_empty": 3.5,
+          "docked_loading": 23.7,
+          "docked_ready": 3.5,
+          "out": 49.1,
+          "returning": 20.2
+        },
+        "trips": 41,
+        "orders_per_trip": 3.15
+      },
+      {
+        "town": "tromso",
+        "seed": 5,
+        "score": 16293,
+        "delivered": 116,
+        "on_time": 82,
+        "place": 1,
+        "truck": {
+          "docked_empty": 7.6,
+          "docked_loading": 25.8,
+          "docked_ready": 2.5,
+          "out": 47.8,
+          "returning": 16.2
+        },
+        "trips": 33,
+        "orders_per_trip": 3.55
+      },
+      {
+        "town": "trondheim",
+        "seed": 1,
+        "score": 17493,
+        "delivered": 128,
+        "on_time": 80,
+        "place": 1,
+        "truck": {
+          "docked_empty": 3.4,
+          "docked_loading": 22.8,
+          "docked_ready": 2.1,
+          "out": 54.7,
+          "returning": 16.9
+        },
+        "trips": 38,
+        "orders_per_trip": 3.47
+      },
+      {
+        "town": "trondheim",
+        "seed": 2,
+        "score": 17966,
+        "delivered": 132,
+        "on_time": 90,
+        "place": 1,
+        "truck": {
+          "docked_empty": 3.8,
+          "docked_loading": 22.6,
+          "docked_ready": 2.5,
+          "out": 53.8,
+          "returning": 17.2
+        },
+        "trips": 37,
+        "orders_per_trip": 3.59
+      },
+      {
+        "town": "trondheim",
+        "seed": 3,
+        "score": 16254,
+        "delivered": 118,
+        "on_time": 83,
+        "place": 1,
+        "truck": {
+          "docked_empty": 8.1,
+          "docked_loading": 24.4,
+          "docked_ready": 2.9,
+          "out": 49.1,
+          "returning": 15.5
+        },
+        "trips": 36,
+        "orders_per_trip": 3.39
+      },
+      {
+        "town": "trondheim",
+        "seed": 4,
+        "score": 16705,
+        "delivered": 122,
+        "on_time": 85,
+        "place": 1,
+        "truck": {
+          "docked_empty": 5.4,
+          "docked_loading": 24.9,
+          "docked_ready": 2.4,
+          "out": 48.9,
+          "returning": 18.3
+        },
+        "trips": 33,
+        "orders_per_trip": 3.73
+      },
+      {
+        "town": "trondheim",
+        "seed": 5,
+        "score": 17426,
+        "delivered": 126,
+        "on_time": 96,
+        "place": 1,
+        "truck": {
+          "docked_empty": 4.3,
+          "docked_loading": 24.3,
+          "docked_ready": 2.5,
+          "out": 50.2,
+          "returning": 18.7
+        },
+        "trips": 37,
+        "orders_per_trip": 3.41
+      }
+    ]
+  },
+  "bayr3_mixed": {
+    "summary": {
+      "n": 28,
+      "score_sum": 613414,
+      "score_mean": 21907.6,
+      "delivered_sum": 5064,
+      "on_time_sum": 4037,
+      "place_mean": 2.46,
+      "top3": 22,
+      "truck": {
+        "docked_empty": 1.3,
+        "docked_loading": 31.9,
+        "docked_ready": 2.7,
+        "out": 49.4,
+        "returning": 14.6
+      },
+      "trips_sum": 1200
+    },
+    "rows": [
+      {
+        "town": "bergen",
+        "seed": 4,
+        "score": 19943,
+        "delivered": 173,
+        "on_time": 122,
+        "place": 5,
+        "truck": {
+          "docked_empty": 0.9,
+          "docked_loading": 32.7,
+          "docked_ready": 2.7,
+          "out": 50.0,
+          "returning": 13.6
+        },
+        "trips": 44,
+        "orders_per_trip": 4.05
+      },
+      {
+        "town": "bergen",
+        "seed": 2,
+        "score": 20457,
+        "delivered": 170,
+        "on_time": 135,
+        "place": 3,
+        "truck": {
+          "docked_empty": 0.8,
+          "docked_loading": 30.9,
+          "docked_ready": 2.6,
+          "out": 46.0,
+          "returning": 19.8
+        },
+        "trips": 41,
+        "orders_per_trip": 4.2
+      },
+      {
+        "town": "bergen",
+        "seed": 3,
+        "score": 22635,
+        "delivered": 191,
+        "on_time": 161,
+        "place": 2,
+        "truck": {
+          "docked_empty": 2.0,
+          "docked_loading": 30.1,
+          "docked_ready": 2.8,
+          "out": 45.0,
+          "returning": 20.1
+        },
+        "trips": 44,
+        "orders_per_trip": 4.45
+      },
+      {
+        "town": "bergen",
+        "seed": 1,
+        "score": 22970,
+        "delivered": 190,
+        "on_time": 148,
+        "place": 1,
+        "truck": {
+          "docked_empty": 0.5,
+          "docked_loading": 32.4,
+          "docked_ready": 2.9,
+          "out": 50.1,
+          "returning": 14.2
+        },
+        "trips": 45,
+        "orders_per_trip": 4.29
+      },
+      {
+        "town": "bodo",
+        "seed": 1,
+        "score": 21436,
+        "delivered": 184,
+        "on_time": 153,
+        "place": 2,
+        "truck": {
+          "docked_empty": 1.3,
+          "docked_loading": 38.5,
+          "docked_ready": 3.1,
+          "out": 45.2,
+          "returning": 11.8
+        },
+        "trips": 43,
+        "orders_per_trip": 4.35
+      },
+      {
+        "town": "bodo",
+        "seed": 2,
+        "score": 19949,
+        "delivered": 169,
+        "on_time": 142,
+        "place": 5,
+        "truck": {
+          "docked_empty": 2.4,
+          "docked_loading": 36.7,
+          "docked_ready": 3.0,
+          "out": 45.1,
+          "returning": 12.8
+        },
+        "trips": 40,
+        "orders_per_trip": 4.22
+      },
+      {
+        "town": "bodo",
+        "seed": 4,
+        "score": 25280,
+        "delivered": 215,
+        "on_time": 190,
+        "place": 1,
+        "truck": {
+          "docked_empty": 0.7,
+          "docked_loading": 35.5,
+          "docked_ready": 3.1,
+          "out": 48.9,
+          "returning": 11.7
+        },
+        "trips": 48,
+        "orders_per_trip": 4.52
+      },
+      {
+        "town": "bodo",
+        "seed": 3,
+        "score": 21359,
+        "delivered": 182,
+        "on_time": 151,
+        "place": 2,
+        "truck": {
+          "docked_empty": 1.2,
+          "docked_loading": 37.0,
+          "docked_ready": 2.7,
+          "out": 47.0,
+          "returning": 12.1
+        },
+        "trips": 43,
+        "orders_per_trip": 4.3
+      },
+      {
+        "town": "grimstad",
+        "seed": 1,
+        "score": 22320,
+        "delivered": 179,
+        "on_time": 134,
+        "place": 2,
+        "truck": {
+          "docked_empty": 2.0,
+          "docked_loading": 27.5,
+          "docked_ready": 2.2,
+          "out": 54.1,
+          "returning": 14.3
+        },
+        "trips": 42,
+        "orders_per_trip": 4.29
+      },
+      {
+        "town": "grimstad",
+        "seed": 2,
+        "score": 21105,
+        "delivered": 175,
+        "on_time": 126,
+        "place": 3,
+        "truck": {
+          "docked_empty": 1.1,
+          "docked_loading": 29.6,
+          "docked_ready": 2.3,
+          "out": 51.8,
+          "returning": 15.2
+        },
+        "trips": 40,
+        "orders_per_trip": 4.4
+      },
+      {
+        "town": "grimstad",
+        "seed": 3,
+        "score": 22586,
+        "delivered": 178,
+        "on_time": 139,
+        "place": 1,
+        "truck": {
+          "docked_empty": 0.8,
+          "docked_loading": 26.0,
+          "docked_ready": 2.6,
+          "out": 56.8,
+          "returning": 13.8
+        },
+        "trips": 39,
+        "orders_per_trip": 4.59
+      },
+      {
+        "town": "grimstad",
+        "seed": 4,
+        "score": 21312,
+        "delivered": 171,
+        "on_time": 133,
+        "place": 3,
+        "truck": {
+          "docked_empty": 0.9,
+          "docked_loading": 26.3,
+          "docked_ready": 2.4,
+          "out": 55.4,
+          "returning": 15.1
+        },
+        "trips": 43,
+        "orders_per_trip": 4.09
+      },
+      {
+        "town": "molde",
+        "seed": 1,
+        "score": 20704,
+        "delivered": 157,
+        "on_time": 110,
+        "place": 2,
+        "truck": {
+          "docked_empty": 0.9,
+          "docked_loading": 28.1,
+          "docked_ready": 2.4,
+          "out": 53.4,
+          "returning": 15.1
+        },
+        "trips": 37,
+        "orders_per_trip": 4.3
+      },
+      {
+        "town": "molde",
+        "seed": 2,
+        "score": 21242,
+        "delivered": 173,
+        "on_time": 140,
+        "place": 3,
+        "truck": {
+          "docked_empty": 0.5,
+          "docked_loading": 29.5,
+          "docked_ready": 2.8,
+          "out": 51.1,
+          "returning": 16.1
+        },
+        "trips": 43,
+        "orders_per_trip": 4.09
+      },
+      {
+        "town": "molde",
+        "seed": 3,
+        "score": 21059,
+        "delivered": 170,
+        "on_time": 138,
+        "place": 2,
+        "truck": {
+          "docked_empty": 1.2,
+          "docked_loading": 32.2,
+          "docked_ready": 2.7,
+          "out": 48.6,
+          "returning": 15.3
+        },
+        "trips": 42,
+        "orders_per_trip": 4.07
+      },
+      {
+        "town": "molde",
+        "seed": 4,
+        "score": 22677,
+        "delivered": 178,
+        "on_time": 145,
+        "place": 1,
+        "truck": {
+          "docked_empty": 1.8,
+          "docked_loading": 28.7,
+          "docked_ready": 2.5,
+          "out": 52.4,
+          "returning": 14.6
+        },
+        "trips": 42,
+        "orders_per_trip": 4.33
+      },
+      {
+        "town": "oslo",
+        "seed": 1,
+        "score": 21520,
+        "delivered": 179,
+        "on_time": 128,
+        "place": 3,
+        "truck": {
+          "docked_empty": 1.4,
+          "docked_loading": 29.8,
+          "docked_ready": 2.6,
+          "out": 47.4,
+          "returning": 18.7
+        },
+        "trips": 41,
+        "orders_per_trip": 4.44
+      },
+      {
+        "town": "oslo",
+        "seed": 2,
+        "score": 22775,
+        "delivered": 180,
+        "on_time": 117,
+        "place": 1,
+        "truck": {
+          "docked_empty": 0.6,
+          "docked_loading": 25.5,
+          "docked_ready": 2.4,
+          "out": 55.0,
+          "returning": 16.5
+        },
+        "trips": 42,
+        "orders_per_trip": 4.38
+      },
+      {
+        "town": "oslo",
+        "seed": 3,
+        "score": 21153,
+        "delivered": 174,
+        "on_time": 157,
+        "place": 4,
+        "truck": {
+          "docked_empty": 6.0,
+          "docked_loading": 39.5,
+          "docked_ready": 4.3,
+          "out": 38.6,
+          "returning": 11.7
+        },
+        "trips": 43,
+        "orders_per_trip": 4.05
+      },
+      {
+        "town": "oslo",
+        "seed": 4,
+        "score": 22847,
+        "delivered": 184,
+        "on_time": 142,
+        "place": 1,
+        "truck": {
+          "docked_empty": 0.8,
+          "docked_loading": 29.9,
+          "docked_ready": 2.5,
+          "out": 51.8,
+          "returning": 15.0
+        },
+        "trips": 43,
+        "orders_per_trip": 4.33
+      },
+      {
+        "town": "tromso",
+        "seed": 1,
+        "score": 21037,
+        "delivered": 181,
+        "on_time": 150,
+        "place": 5,
+        "truck": {
+          "docked_empty": 1.2,
+          "docked_loading": 31.3,
+          "docked_ready": 2.9,
+          "out": 48.3,
+          "returning": 16.4
+        },
+        "trips": 44,
+        "orders_per_trip": 4.2
+      },
+      {
+        "town": "tromso",
+        "seed": 2,
+        "score": 21637,
+        "delivered": 183,
+        "on_time": 144,
+        "place": 2,
+        "truck": {
+          "docked_empty": 2.2,
+          "docked_loading": 34.0,
+          "docked_ready": 2.5,
+          "out": 48.2,
+          "returning": 13.1
+        },
+        "trips": 40,
+        "orders_per_trip": 4.67
+      },
+      {
+        "town": "tromso",
+        "seed": 3,
+        "score": 25139,
+        "delivered": 196,
+        "on_time": 171,
+        "place": 1,
+        "truck": {
+          "docked_empty": 0.6,
+          "docked_loading": 36.7,
+          "docked_ready": 2.9,
+          "out": 46.5,
+          "returning": 13.3
+        },
+        "trips": 48,
+        "orders_per_trip": 4.15
+      },
+      {
+        "town": "tromso",
+        "seed": 4,
+        "score": 20768,
+        "delivered": 179,
+        "on_time": 147,
+        "place": 5,
+        "truck": {
+          "docked_empty": 2.1,
+          "docked_loading": 34.3,
+          "docked_ready": 3.2,
+          "out": 45.8,
+          "returning": 14.6
+        },
+        "trips": 46,
+        "orders_per_trip": 3.96
+      },
+      {
+        "town": "trondheim",
+        "seed": 1,
+        "score": 23736,
+        "delivered": 198,
+        "on_time": 165,
+        "place": 1,
+        "truck": {
+          "docked_empty": 1.2,
+          "docked_loading": 32.1,
+          "docked_ready": 2.5,
+          "out": 50.6,
+          "returning": 13.6
+        },
+        "trips": 45,
+        "orders_per_trip": 4.42
+      },
+      {
+        "town": "trondheim",
+        "seed": 3,
+        "score": 21528,
+        "delivered": 179,
+        "on_time": 130,
+        "place": 4,
+        "truck": {
+          "docked_empty": 0.4,
+          "docked_loading": 29.4,
+          "docked_ready": 2.6,
+          "out": 52.6,
+          "returning": 15.1
+        },
+        "trips": 43,
+        "orders_per_trip": 4.21
+      },
+      {
+        "town": "trondheim",
+        "seed": 2,
+        "score": 23428,
+        "delivered": 200,
+        "on_time": 178,
+        "place": 1,
+        "truck": {
+          "docked_empty": 0.5,
+          "docked_loading": 33.1,
+          "docked_ready": 2.9,
+          "out": 50.3,
+          "returning": 13.2
+        },
+        "trips": 46,
+        "orders_per_trip": 4.39
+      },
+      {
+        "town": "trondheim",
+        "seed": 4,
+        "score": 20812,
+        "delivered": 176,
+        "on_time": 141,
+        "place": 3,
+        "truck": {
+          "docked_empty": 1.4,
+          "docked_loading": 36.7,
+          "docked_ready": 2.7,
+          "out": 46.7,
+          "returning": 12.5
+        },
+        "trips": 43,
+        "orders_per_trip": 4.16
+      }
+    ]
+  }
+}

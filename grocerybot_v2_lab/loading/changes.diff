@@ -1,0 +1,23 @@
+--- grocerybot_v2_town/town_ai.py	2026-12-23 06:41:47.393428357 +0000
++++ grocerybot_v2_lab/loading/town_ai_walk_distance.py	2026-12-23 06:49:36.291561696 +0000
+@@ -612,7 +612,7 @@
+                     p = tuple(bots[bid]["position"])
+                     for x in types:
+                         for iid, cells in shop.by_type.get(x, ()):
+-                            d = min(abs(p[0] - c[0]) + abs(p[1] - c[1]) for c in cells)
++                            d = shop.dist_from(cells).get(p, 1e9)
+                             if best is None or d < best[0]:
+                                 best = (d, bid)
+                 if best is None:
+@@ -628,9 +628,9 @@
+                         if n <= 0:
+                             continue
+                         for iid, cells in shop.by_type.get(x, ()):
+-                            d = min(abs(cur[0] - c[0]) + abs(cur[1] - c[1]) for c in cells)
++                            d = shop.dist_from(cells).get(cur, 1e9)
+                             if pick is None or d < pick[0]:
+-                                pick = (d, iid, x, min(cells, key=lambda c: abs(cur[0] - c[0]) + abs(cur[1] - c[1])))
++                                pick = (d, iid, x, min(cells, key=lambda c: shop.dist_from([cur]).get(c, 1e9)))
+                     if pick is None:
+                         break
+                     picks.append((pick[1], pick[2]))

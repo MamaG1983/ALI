@@ -13,11 +13,14 @@ import subprocess
 import sys
 import time
 import urllib.request
+from datetime import datetime
 
-RETRY_WINDOW = 45 * 60      # no new attempt later than this after the job step started
-EARLY_WINDOW = 15 * 60      # how long to wait when check-in is more than an hour away
+RETRY_WINDOW = 5 * 60 * 60  # allow waiting for a later same-day check-in and playing its match
+MAX_CHECKIN_WAIT = 4 * 60 * 60  # do not keep a runner alive overnight
+CHECKIN_LEAD = 15 * 60      # check-in opens 15 minutes before the scheduled slot
 TEMPORARY_CODES = {1001, 1006, 1012, 1013}      # the client's own retry codes, and a dropped socket
 CLOSED = re.compile(r"Connection closed \((\d+)\)")
+NEXT_SLOT = re.compile(r"^Next ranked slot:\s*(\S+)", re.M)
 NO_SLOT = ("Ranked is disabled or no slot", "no longer accepting check-ins")
 
 
@@ -55,7 +58,21 @@ def classify(log):
     return "retry"
 
 
-def play(command, sleep=time.sleep, clock=time.monotonic):
+def seconds_until_checkin(log, wall_time):
+    """Return seconds until the next check-in from the client's timezone-aware slot time."""
+    match = NEXT_SLOT.search(log)
+    if not match:
+        return None
+    try:
+        slot = datetime.fromisoformat(match.group(1))
+    except ValueError:
+        return None
+    if slot.tzinfo is None:
+        return None
+    return slot.timestamp() - CHECKIN_LEAD - wall_time
+
+
+def play(command, sleep=time.sleep, clock=time.monotonic, wall_clock=time.time):
     start, attempt, reached_slot = clock(), 0, False
     while True:
         attempt += 1
@@ -82,10 +99,15 @@ def play(command, sleep=time.sleep, clock=time.monotonic):
             if reached_slot:
                 say("error", "Kampen gikk uten at boten fullførte den. Neste kamp er senere.")
                 return 1
-            if elapsed >= EARLY_WINDOW:
-                say("error", "Innsjekkingen er over en time unna. Ingen kamp spilt.")
+            until_checkin = seconds_until_checkin(log, wall_clock())
+            if until_checkin is None:
+                say("error", "Klarte ikke lese tidspunktet for neste ranked-innsjekking. Ingen kamp spilt.")
                 return 1
-            wait = 60
+            if until_checkin > MAX_CHECKIN_WAIT:
+                say("error", "Neste innsjekking er mer enn fire timer unna. Ingen kamp spilt.")
+                return 1
+            # Sleep until check-in instead of polling the client every minute for hours.
+            wait = int(until_checkin) + 2 if until_checkin > 0 else 60
         else:
             reached_slot = reached_slot or "Waiting for check-in" in log or "Checked in" in log
             wait = min(10 * attempt, 30)

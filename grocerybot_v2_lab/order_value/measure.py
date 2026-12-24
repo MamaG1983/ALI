@@ -5,7 +5,7 @@
 
 Variants are the ranked bot (grocerybot_v2_town/town_ai.py) with other constants, joined by "+":
 lamX = points per driving tick (ranked: 7), muX = extra cost in points per item, gainX = smallest gain for
-one more order, msK = grow a batch from each of the K best first orders and keep the best batch.
+one more order, now = leave as soon as the truck is loaded (claude/depart-now), msK = grow a batch from each of the K best first orders and keep the best batch.
 Rivals never change with the variant. No wall-clock cutoffs, so results are repeatable.
 """
 import gc, json, os, re, sys, types
@@ -23,6 +23,9 @@ A = '''            if best is None or v > best[0]:
                 best = (v, s)
         return best'''
 B = "        return pts - self.lam * T\n\n    def simulate_cached"
+WAIT = '''            elif not waiting and tick - max(orders[o]["ready_at_tick"] for o in ready) >= 5:
+                go = True   # fully loaded for 5 ticks: more orders are unlikely to come soon enough
+'''
 SEED = '''                seed_v, seed = best
                 # Grow from the seed; accept the batch if its total is positive.
 '''
@@ -36,6 +39,9 @@ def variant(name):
         src = src.replace(a, b)
     for part in name.split("+"):
         if part == "base":
+            continue
+        if part == "now":           # claude/depart-now: leave as soon as everything claimed is loaded
+            rep(WAIT, "            elif not waiting:\n                go = True   # fully loaded: leave now (waiting 5 ticks for more orders cost points, 24.12)\n")
             continue
         kind, x = re.fullmatch(r"(lam|mu|gain|ms)(-?[\d.]+)", part).groups()
         if kind == "lam":

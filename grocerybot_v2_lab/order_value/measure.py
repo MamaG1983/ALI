@@ -109,11 +109,14 @@ def play(a):
             bots[p].budget = 1e9
     gc.collect(); gc.freeze(); gc.disable()
     dock, trips = {}, []            # truck -> tick it docked
+    lost = dict.fromkeys(bots, 0)    # claims lost to a faster truck
     while not st["finished"]:
         t, acts = st["tick"], {}
         for p, n in seats:
             acts[p] = bots[p].actions(observe(st, p)) if n == "ref" else {"tick": t, "actions": (bots[p].act(view(st, p)) or {}).get("actions", [])}
         st = step(st, acts)
+        for p in bots:
+            lost[p] += sum(x['reason'].startswith('Contested') for x in st['rejected'].get(p, []))
         for p, v in st["players"].items():
             for tr in v["trucks"]:
                 k = (p, tr["id"])
@@ -134,7 +137,7 @@ def play(a):
                                         items=len(o["items_required"]), secs=round(d[0]), near=round(o["direct_seconds"]), claimed=o.get("claimed_tick"),
                                         rel=o["released_tick"], got=o.get("delivered_at") and round(o["delivered_at"] / 20, 1), status=o["status"]))
     sc = {p: v["score"] for p, v in st["players"].items()}
-    return dict(cand=cand, cfg=cfg, town=town, seed=seed, score=sc["you"], rank=1 + sum(v > sc["you"] for v in sc.values()), scores=sc,
+    return dict(cand=cand, cfg=cfg, town=town, seed=seed, score=sc["you"], rank=1 + sum(v > sc["you"] for v in sc.values()), scores=sc, lost=lost,
                 bots=dict(seats), orders=orders, trips=trips)
 
 

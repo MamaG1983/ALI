@@ -39,7 +39,8 @@ Svartid med ekte tidsbudsjett, 3 kamper: maks 0,25 s, ingen tick over 0,35 s, li
 ## Forbehold
 
 - Ikke kontrollert av en annen økt ennå.
-- Ligaen har langt færre tapte ordrekappløp enn ranked-kampen 24.12 kl. 19 (333). Virkningen der er ikke målt.
+- Gevinsten kom mest i Oslo og Bergen. Trondheim og Tromsø, der de fleste siste ranked-kampene ble spilt, er usikre (få par). Måles nå med 9 spillere, seeds 1021–1030.
+- Tapte ordrekappløp ble ikke talt i sluttesten. To kamper i Bodø med 9 spillere ga 269 og 330 for dagens bot, på nivå med ranked 24.12 kl. 19 (333).
 - Kampene ble spilt på bot-versjonen før DIAG-endringen i PR 35. Den endringen logger bare.
 
 ## Filer

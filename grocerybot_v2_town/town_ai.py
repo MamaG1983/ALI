@@ -789,6 +789,9 @@ class Diag:
         self.expires = {}              # order id -> expires_tick
         self.names = start.get("player_names") or {}
         self.curve = {}                # tick -> {player id: score}, every 30 ticks
+        self.win = Counter()           # (30-tick window, truck state) -> truck-ticks
+        self.stay = {}                 # truck id -> [arrival, last new order, all picked]
+        self.stays = []                # finished dock stays: (arrival, last new order, all picked, departure)
 
     def bucket(self, secs):
         return sum(secs >= b for b in self.BUCKETS)
@@ -845,6 +848,20 @@ class Diag:
             else:
                 s = "returning" if t.get("returning") else "out"
             self.truck[s] += 1
+            self.win[tick // 30, s] += 1
+            e = self.stay.get(t["id"])
+            if t["status"] == "docked":
+                if e is None:
+                    e = self.stay[t["id"]] = [tick, tick, None, set(t["queue"])]
+                new = set(t["queue"]) - e[3]
+                if new:
+                    e[1], e[2] = tick, None
+                    e[3] |= new
+                if e[2] is None and s == "docked_ready":
+                    e[2] = tick
+            elif e is not None:
+                self.stays.append((e[0], e[1], e[2] if e[2] is not None else tick, tick))
+                del self.stay[t["id"]]
         if tick % 30 == 29:
             self.curve[tick + 1] = dict(st.get("scores") or {})
         if tick % 150 == 149 or tick in (59, 99):
@@ -871,6 +888,7 @@ class Diag:
             log(f"DIAG trips {len(self.trips)}, orders per trip {sum(self.trips) / len(self.trips):.2f}")
         log("DIAG score vs best rival: " + "  ".join(f"t{k}: {a}/{b}" for k, (a, b) in sorted(self.scores.items())))
         self.curves()
+        self.states()
         self.done = True
         self.results(msg)
 
@@ -896,6 +914,23 @@ class Diag:
                 prev = (a, b)
         log(f"DIAG vs top rival {name}: " + "  ".join(row))
         log(f"DIAG gained per 150 ticks (ours/{name}): " + "  ".join(gap))
+
+    def states(self):
+        """Truck states per 30 ticks, and how long each dock stay took, to see what trucks do when the score stalls."""
+        keys = ("docked_empty", "docked_loading", "docked_ready", "out", "returning")
+        rows = []
+        for w in sorted({w for w, _ in self.win}):
+            tot = sum(self.win[w, k] for k in keys) or 1
+            rows.append(f"t{30 * w}: " + "/".join(f"{100 * self.win[w, k] // tot}" for k in keys))
+        log("DIAG truck states per 30 ticks, % empty/loading/ready/out/returning: " + "  ".join(rows))
+
+        def avg(xs):
+            return f"{sum(xs) / len(xs):.1f}" if xs else "-"
+        for lo, hi in ((0, 150), (150, 300), (300, 450), (450, 600)):
+            rs = [r for r in self.stays if lo <= r[0] < hi]
+            log(f"DIAG dock stays t{lo}-{hi}: {len(rs)} stays, dwell {avg([r[3] - r[0] for r in rs])},"
+                f" arrival->last claim {avg([r[1] - r[0] for r in rs])}, last claim->all picked {avg([r[2] - r[1] for r in rs])},"
+                f" all picked->departure {avg([r[3] - r[2] for r in rs])}")
 
     def results(self, msg):
         res = msg.get("results") or []

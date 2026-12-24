@@ -6,7 +6,23 @@ Ranked-boten og hash-låsen er **ikke** endret av denne mappen. Alle tall er par
 
 1. **Ikke vær kresen.** Høyere kjørekostnad eller varekostnad gir litt mer per ordre, men færre ordre og færre poeng.
 2. **Dagens innstillinger er omtrent riktige.** lam 5,5 er like god som 7; 8,5 og 10 er klart dårligere.
-3. **Kandidat: flerstart (`ms6`).** Boten bygger turen fra de seks beste startordrene, ikke bare den beste, og velger best total.
+3. **Flerstart (`ms6`) er IKKE godkjent.** Boten bygger turen fra de seks beste startordrene og velger best total. Den besto testene her, men ikke den uavhengige kontrollen (se under). Skal ikke tas i bruk.
+
+## Uavhengig kontroll av ms6 (kontrolløkta, 24.12, seeds 701–706, blandet liga)
+
+Krav låst på forhånd: minst +300 og minst 2 SE, ikke dårligere med verken 5 eller 9 spillere. **Ikke bestått.**
+
+| Lobby | Par | Forskjell | SE | Bedre |
+|---|---:|---:|---:|---:|
+| 5 spillere | 35 | +642 | 114 | 29 |
+| 9 spillere | 30 | −231 | 216 | 16 |
+| **Samlet** | **65** | **+239** | **128** | **45** |
+
+Med 9 spillere økte tapte kappløp 132 → 166 og uleverte ordre 2,97 → 4,47. Verste tap: −3 574.
+Økta som eier ranked-boten målte +248 (SE 235, 20 par) med 9 spillere i Trondheim og Tromsø, blandet liga, seeds 1421–1430.
+
+**Hvorfor testene her viste mer:** 9-spillerlobbyene her er bare kopier av dagens bot. Mot ulike motstandere forsvant gevinsten.
+Gevinsten med 5 spillere er en delgruppe sett etterpå. Den trenger en egen, låst test på nye seeds før den kan brukes.
 
 ## Siling (blandet liga, 7 byer, seeds 1001–1002, 14 par)
 
@@ -62,7 +78,6 @@ Bilen drar straks alt er lastet, i stedet for å vente opptil 5 tick. Samme kopi
 
 ## Forbehold
 
-- Ikke kontrollert av en annen økt ennå.
 - 9-spillerlobbyene er kopier av dagens bot, ikke de ekte motstanderne.
 - Kampene ble spilt på bot-versjonen før DIAG-endringen i PR 35. Den endringen logger bare.
 

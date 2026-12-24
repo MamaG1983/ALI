@@ -18,6 +18,9 @@ def log(*a):
     print(*a, file=sys.stderr, flush=True)
 
 
+NAMES = {d: m for m, d in MOVES.items()}
+
+
 class Roads:
     def __init__(self, m, rules):
         cal = (m.get("town") or {}).get("calibration", {}).get("car_calibration", DEFAULT_CAL)
@@ -189,45 +192,6 @@ class Shop:
             self.dist_cache[key] = d
         return d
 
-    def field(self, targets, crowd, penalty=4):
-        """Distance to targets where cells holding a robot cost extra (Dijkstra on the grid)."""
-        dist = {t: 0 for t in targets}
-        q = [(0, t) for t in targets]
-        heapq.heapify(q)
-        while q:
-            c, (x, y) = heapq.heappop(q)
-            if c > dist[(x, y)]:
-                continue
-            for dx, dy in MOVES.values():
-                n = (x + dx, y + dy)
-                if not self.free(n):
-                    continue
-                nc = c + 1 + (penalty if n in crowd else 0)
-                if nc < dist.get(n, 1e9):
-                    dist[n] = nc
-                    heapq.heappush(q, (nc, n))
-        return dist
-
-    def step_toward(self, pos, targets, occupied, salt=0, field=None, stuck=0):
-        if pos in targets:
-            return "here"
-        d = field if field is not None else self.dist_from(frozenset(targets))
-        here = d.get(pos, 1e9)
-        opts = []
-        for i, (act, (dx, dy)) in enumerate(MOVES.items()):
-            n = (pos[0] + dx, pos[1] + dy)
-            if n in occupied or n not in d:
-                continue
-            opts.append((d[n], (i + salt) % 4, act))
-        if not opts:
-            return None
-        opts.sort()
-        if opts[0][0] < here:
-            return opts[0][2]
-        if stuck >= 3:
-            return opts[(salt + stuck) % len(opts)][2]
-        return None
-
 
 class Policy:
     def __init__(self, start):
@@ -253,6 +217,8 @@ class Policy:
         self.margin = 4
         self.pick_eta = 12
         self.pick_rate = 3.0
+        self.robot_cost = 0.3     # weight of robot time against truck time when handing out picks
+        self.arrive = {}
         self.backlog = 0
         self.t0 = time.time()
         self.to_home = self.roads.tree(self.home, reverse=True)
@@ -262,9 +228,8 @@ class Policy:
         self.park_row = self.shop.h // 2
         sh = self.shop
         self.park_cells = [(x, y) for y in (sh.h - 2, sh.h - 3) for x in range(1, sh.w - 1) if sh.free((x, y)) and (x, y) != sh.spawn]
-        self.progress = {}
-        self.park_set = set(self.park_cells)
-        self.stuck = Counter()
+        self.park_key = tuple(sorted(self.park_cells))
+        self.togo_cache = {}
 
     # ---------- time estimates (ticks) ----------
     def mult(self, rush):
@@ -364,6 +329,8 @@ class Policy:
                 avail[t["id"]] = tick + 1 + self.to_home.get(anchor, 600) * self.mult(rush_now) / self.ts
             else:
                 avail[t["id"]] = None
+
+        self.arrive = {k: v for k, v in avail.items() if v is not None}
 
         # Ready estimate per queued order.
         carried = Counter()
@@ -539,8 +506,66 @@ class Policy:
         return out
 
     # ---------- robots ----------
-    def robots(self, st, trucks, orders, dispatched):
+    def tour_steps(self, pos, cells_list, bay):
+        """Shortest walk pos -> one cell of each shelf in order -> bay, in steps."""
+        cur = {pos: 0}
+        for cells in cells_list:
+            cur = {c: min(d + self.shop.dist_from((p,)).get(c, 999) for p, d in cur.items()) for c in cells}
+        to_bay = self.shop.dist_from(self.shop.bays[bay])
+        return min(d + to_bay.get(p, 999) for p, d in cur.items())
+
+    def assign(self, order_t, remaining, bots, free, prio, tick):
         shop = self.shop
+        cells_of = {iid: cells for lst in shop.by_type.values() for iid, cells in lst}
+        for tid in order_t:
+            rem = remaining[tid]
+            if not +rem:
+                continue
+            docked, dep = prio[tid]
+            # Returning trucks only need the goods when they arrive.
+            goal = 0.0 if docked == 0 else max(0.0, self.arrive.get(tid, tick) - tick)
+            tours = {}
+            for bid, task in self.tasks.items():
+                if task["truck"] == tid and len(bots[bid]["inventory"]) + len(task["picks"]) < 3:
+                    tours[bid] = list(task["picks"])
+            for bid in free:
+                if len(bots[bid]["inventory"]) < 3:
+                    tours[bid] = []
+            pos = {bid: tuple(bots[bid]["position"]) for bid in tours}
+
+            def cost(bid, picks):
+                return (self.tour_steps(pos[bid], [cells_of[i] for i, _ in picks], tid) + len(picks) + 1) / 2
+
+            now = {bid: cost(bid, p) for bid, p in tours.items() if p or bid in self.tasks}
+            units = [x for x, n in rem.items() for _ in range(max(0, n))]
+            # Hardest goods first: those whose quickest delivery is latest.
+            bay = shop.dist_from(shop.bays[tid])
+            hard = {x: min(min(bay.get(c, 99) for c in cells) for _, cells in shop.by_type.get(x, [(0, [(-1, -1)])])) for x in set(units)}
+            units.sort(key=lambda x: (-hard[x], x))
+            for x in units:
+                best = None
+                for bid, picks in tours.items():
+                    if len(bots[bid]["inventory"]) + len(picks) >= 3:
+                        continue
+                    old = now.get(bid, 0.0)
+                    for iid, _ in shop.by_type.get(x, ()):
+                        for k in range(len(picks) + 1):
+                            cand = picks[:k] + [(iid, x)] + picks[k:]
+                            c = cost(bid, cand)
+                            # Finish time after the goal matters most, then the robot time used.
+                            v = max(c, goal) + self.robot_cost * (c - old)
+                            if best is None or v < best[0]:
+                                best = (v, bid, cand, c)
+                if best is None:
+                    break
+                _, bid, cand, c = best
+                tours[bid], now[bid] = cand, c
+                rem[x] -= 1
+                self.tasks[bid] = {"truck": tid, "picks": cand}
+                if bid in free:
+                    free.remove(bid)
+
+    def robots(self, st, trucks, orders, dispatched):
         tmap = {t["id"]: t for t in trucks}
         tick = st["tick"]
         # Demand per truck in queue order (the engine fills queued orders in that order).
@@ -582,6 +607,14 @@ class Policy:
             task["picks"] = keep
             if not keep and not useful:
                 del self.tasks[bid]
+        # Goods nobody has picked yet are handed out afresh every tick.
+        for bid in sorted(self.tasks):
+            task = self.tasks[bid]
+            for _, tp in task["picks"]:
+                remaining[task["truck"]][tp] += 1
+            task["picks"] = []
+            if not bots[bid]["inventory"]:
+                del self.tasks[bid]
         # 2. Free robots carrying useful items: send them to the truck that needs most of them.
         free = [bid for bid in sorted(bots) if bid not in self.tasks]
         for bid in list(free):
@@ -599,124 +632,10 @@ class Policy:
                     remaining[tid][x] -= min(n, remaining[tid][x])
                 self.tasks[bid] = {"truck": tid, "picks": []}
                 free.remove(bid)
-        # 3. Robots with capacity take picks, most urgent truck first, nearest robot first.
-        for tid in order_t:
-            rem = remaining[tid]
-            while +rem:
-                cands = [bid for bid in free if len(bots[bid]["inventory"]) < 3]
-                if not cands:
-                    break
-                types = [x for x, n in rem.items() if n > 0]
-                best = None
-                for bid in cands:
-                    p = tuple(bots[bid]["position"])
-                    for x in types:
-                        for iid, cells in shop.by_type.get(x, ()):
-                            d = min(abs(p[0] - c[0]) + abs(p[1] - c[1]) for c in cells)
-                            if best is None or d < best[0]:
-                                best = (d, bid)
-                if best is None:
-                    break
-                bid = best[1]
-                free.remove(bid)
-                cur = tuple(bots[bid]["position"])
-                cap = 3 - len(bots[bid]["inventory"])
-                picks = []
-                while cap > 0 and +rem:
-                    pick = None
-                    for x, n in rem.items():
-                        if n <= 0:
-                            continue
-                        for iid, cells in shop.by_type.get(x, ()):
-                            d = min(abs(cur[0] - c[0]) + abs(cur[1] - c[1]) for c in cells)
-                            if pick is None or d < pick[0]:
-                                pick = (d, iid, x, min(cells, key=lambda c: abs(cur[0] - c[0]) + abs(cur[1] - c[1])))
-                    if pick is None:
-                        break
-                    picks.append((pick[1], pick[2]))
-                    rem[pick[2]] -= 1
-                    cap -= 1
-                    cur = pick[3]
-                self.tasks[bid] = {"truck": tid, "picks": picks}
-        # 4. Execute two action rounds.
-        acts = []
-        pos = {bid: tuple(b["position"]) for bid, b in bots.items()}
-        inv = {bid: list(b["inventory"]) for bid, b in bots.items()}
-        item_pos = {it["id"]: tuple(it["position"]) for it in shop.items}
-        left_need = {tid: Counter(c) for tid, c in need.items()}
-        start_pos = dict(pos)
-        for rnd in range(self.rules.get("bot_actions_per_tick", 2)):
-            before = len(acts)
-            done_ids = {a["bot"] for a in acts}
-            crowd = {p for p in pos.values() if p != shop.spawn}
-            fields = {}
-
-            def nav(bid, targets):
-                targets = frozenset(targets)
-                if targets not in fields:
-                    fields[targets] = shop.field(targets, crowd)
-                p = pos[bid]
-                occ = {q for k, q in pos.items() if k != bid and q != shop.spawn}
-                if p != start_pos[bid]:
-                    occ.add(start_pos[bid])   # no stepping straight back in the same tick (livelock)
-                here = fields[targets].get(p, 1e9)
-                prog = self.progress.get(bid)
-                if prog is None or prog[0] != targets or here < prog[1]:
-                    self.progress[bid] = (targets, here, tick)
-                elif tick - prog[2] >= 4:
-                    self.stuck[bid] = max(self.stuck[bid], 3 + (tick - prog[2]))
-                mv = shop.step_toward(p, targets, occ, bid + tick, fields[targets], self.stuck[bid])
-                if mv and mv != "here":
-                    self.move(acts, bid, mv, pos)
-                    if fields[targets].get(pos[bid], 1e9) < here:
-                        self.stuck[bid] = 0
-                elif mv is None:
-                    self.stuck[bid] += 1
-
-            for bid in sorted(bots):
-                occupied = {p for k, p in pos.items() if k != bid and p != shop.spawn}
-                task = self.tasks.get(bid)
-                p = pos[bid]
-                if task:
-                    tid = task["truck"]
-                    if task["picks"] and len(inv[bid]) < 3:
-                        iid, tp = task["picks"][0]
-                        ipos = item_pos[iid]
-                        if abs(p[0] - ipos[0]) + abs(p[1] - ipos[1]) == 1:
-                            acts.append({"bot": bid, "action": "pick_up", "item_id": iid})
-                            inv[bid].append(tp)
-                            task["picks"].pop(0)
-                            continue
-                        cells = [(ipos[0] + dx, ipos[1] + dy) for dx, dy in MOVES.values()]
-                        nav(bid, [c for c in cells if shop.free(c)])
-                        continue
-                    task["picks"] = []
-                    cells = set(shop.bays[tid])
-                    useful = left_need.get(tid, Counter())
-                    if not any(useful[x] for x in inv[bid]):
-                        del self.tasks[bid]
-                        continue
-                    if p in cells:
-                        t = tmap.get(tid)
-                        if t and t["status"] == "docked":
-                            acts.append({"bot": bid, "action": "load", "truck": tid})
-                            rest = []
-                            for x in inv[bid]:
-                                if useful[x] > 0:
-                                    useful[x] -= 1
-                                else:
-                                    rest.append(x)
-                            inv[bid] = rest
-                            del self.tasks[bid]
-                        continue
-                    nav(bid, cells)
-                    continue
-                # Idle: park in the bottom rows, clear of the shelf aisles and the bays.
-                if p not in self.park_set:
-                    nav(bid, self.park_cells)
-            if rnd == 0:
-                have = {a["bot"] for a in acts}
-                acts.extend({"bot": b, "action": "wait"} for b in sorted(bots) if b not in have)
+        # 3. Hand out picks by estimated finish time: real walking distance, including the walk to the bay.
+        self.assign(order_t, remaining, bots, free, prio, tick)
+        # 4. Plan everybody's walk together, then act.
+        acts = self.floor(tick, bots, tmap, need, prio)
         # Drop trailing waits (a bot whose only actions are waits needs none).
         last = {}
         for a in acts:
@@ -724,11 +643,130 @@ class Policy:
         acts = [a for b in sorted(last) for a in last[b] if not all(x["action"] == "wait" for x in last[b])]
         return acts
 
-    def move(self, acts, bid, mv, pos):
-        dx, dy = MOVES[mv]
-        p = pos[bid]
-        pos[bid] = (p[0] + dx, p[1] + dy)
-        acts.append({"bot": bid, "action": mv})
+    def to_go(self, legs):
+        """Steps left from every cell when the shelves/bay in `legs` are visited in order (one step each to act)."""
+        v = self.togo_cache.get(legs)
+        if v is None:
+            after = self.to_go(legs[1:]) if len(legs) > 1 else None
+            v = {c: (1 + after.get(c, 999) if after else 0) for c in legs[0]}
+            q = [(d, c) for c, d in v.items()]
+            heapq.heapify(q)
+            while q:
+                d, (x, y) = heapq.heappop(q)
+                if d > v[(x, y)]:
+                    continue
+                for dx, dy in MOVES.values():
+                    n = (x + dx, y + dy)
+                    if self.shop.free(n) and d + 1 < v.get(n, 1e9):
+                        v[n] = d + 1
+                        heapq.heappush(q, (d + 1, n))
+            if len(self.togo_cache) > 3000:
+                self.togo_cache.clear()
+            self.togo_cache[legs] = v
+        return v
+
+    def floor(self, tick, bots, tmap, need, prio):
+        """Move everybody with priority inheritance: a robot in the way of a more urgent one is
+        pushed on, and a step is only taken when the whole chain works out. Robots act in id
+        order within a step, so a cell can be entered at once only if a lower id leaves it."""
+        shop, spawn = self.shop, self.shop.spawn
+        cells_of = {iid: tuple(c) for lst in shop.by_type.values() for iid, c in lst}
+        pos = {bid: tuple(b["position"]) for bid, b in bots.items()}
+        inv = {bid: list(b["inventory"]) for bid, b in bots.items()}
+        left_need = {tid: Counter(c) for tid, c in need.items()}
+        acts = []
+        for _ in range(self.rules.get("bot_actions_per_tick", 2)):
+            legs, order, chosen, nxt, taken = {}, [], {}, {}, {}
+            for bid in sorted(bots):
+                task = self.tasks.get(bid)
+                if task and len(inv[bid]) >= 3:
+                    task["picks"] = []
+                if task and not task["picks"] and not any(left_need.get(task["truck"], {}).get(x, 0) > 0 for x in inv[bid]):
+                    del self.tasks[bid]
+                    task = None
+                p = pos[bid]
+                if not task:
+                    legs[bid] = (self.park_key,)
+                    order.append(((3, 0), 0, bid))
+                    continue
+                tid = task["truck"]
+                legs[bid] = tuple(cells_of[i] for i, _ in task["picks"]) + (tuple(shop.bays[tid]),)
+                order.append((prio.get(tid, (2, 0)), self.to_go(legs[bid]).get(p, 999), bid))
+                docked = tid in tmap and tmap[tid]["status"] == "docked"
+                if p in legs[bid][0] and (task["picks"] or docked):
+                    if task["picks"]:
+                        iid, tp = task["picks"].pop(0)
+                        chosen[bid] = {"bot": bid, "action": "pick_up", "item_id": iid}
+                        inv[bid].append(tp)
+                    else:
+                        chosen[bid] = {"bot": bid, "action": "load", "truck": tid}
+                        useful = left_need.get(tid, Counter())
+                        rest = []
+                        for x in inv[bid]:
+                            if useful[x] > 0:
+                                useful[x] -= 1
+                            else:
+                                rest.append(x)
+                        inv[bid] = rest
+                        del self.tasks[bid]
+                    nxt[bid] = p
+                    taken[p] = bid
+            at = {p: b for b, p in pos.items() if p != spawn}
+
+            def settle(i, pusher):
+                """Choose robot i's next cell; True if it leaves the cell it is on."""
+                a, far = pos[i], self.to_go(legs[i])
+                near = [(x, y) for x, y in ((a[0] + dx, a[1] + dy) for dx, dy in MOVES.values()) if shop.free((x, y))]
+                opts = sorted([a] + near, key=lambda c: (far.get(c, 999), c != a and c in at, (c[0] * 7 + c[1] * 3 + i + tick) % 5))
+                nxt[i] = a
+                later = None
+                for c in opts:
+                    if c == a:
+                        if pusher is not None or a in taken:
+                            continue
+                        break
+                    if c != spawn:
+                        if c in taken or (pusher is not None and c == pos[pusher]):
+                            continue
+                        o = at.get(c)
+                        if o is not None:
+                            if o > i:
+                                # It moves after us: ask it to clear out, and follow in the next step.
+                                if o not in nxt and later is None:
+                                    later = o
+                                if pusher is None and a not in taken:
+                                    break
+                                continue
+                            if o in nxt:
+                                if nxt[o] == c:
+                                    continue
+                            else:
+                                taken[c] = i
+                                if not settle(o, i):
+                                    taken[c] = o
+                                    continue
+                        taken[c] = i
+                    nxt[i] = c
+                    return True
+                if a != spawn:
+                    taken[a] = i
+                if later is not None and later not in nxt:
+                    settle(later, i)
+                return False
+
+            for _, _, bid in sorted(order):
+                if bid not in nxt:
+                    settle(bid, None)
+            for bid in sorted(bots):
+                p, c = pos[bid], nxt[bid]
+                if bid in chosen:
+                    acts.append(chosen[bid])
+                elif c == p or (c != spawn and any(q == c for b, q in pos.items() if b != bid)):
+                    acts.append({"bot": bid, "action": "wait"})
+                else:
+                    acts.append({"bot": bid, "action": NAMES[(c[0] - p[0], c[1] - p[1])]})
+                    pos[bid] = c
+        return acts
 
 
 class Diag:

@@ -168,3 +168,19 @@ Funn:
   vår plass underveis og poeng vunnet per 150 tick. Ren logging: samme poeng på oslo/5 og
   bergen/7 med og uten, og de gamle DIAG-linjene er uendret.
   Merk: t600 i kurven er før straffen for ikke-leverte ordrer, så den kan avvike litt fra sluttpoengene.
+
+## 24.12.2026: trafikkstyring for robotene (byttet inn)
+
+Robotene viker for hverandre etter prioritet, og varer som ikke er plukket, fordeles på nytt hver tick
+etter faktisk gangtid til kaien. Krav, lam, avganger, ruter og DIAG er uendret. Utviklet og målt i PR 30.
+
+Parret test mot forrige ranked-bot, blandet liga, seeds som ikke ble brukt i utviklingen:
+
+| Kontroll | Par | Diff | Standardfeil | Bedre i |
+|---|---:|---:|---:|---:|
+| Kontrolløkta (seeds 401–406) | 65 | +1 295 | 114 | 62 |
+| Uavhengig økt (seeds 1101–1105, 1201–1206) | 65 | +1 506 | 113 | 59 |
+
+Dette retter funnet fra 21.12 om at bilene ikke venter på robotene: plukkingen er det meste av tiden ved kai.
+Ikke målt mot ekte ranked-motstandere. Én ranked-kamp er støy, så vurder boten over flere kamper.
+Tilbakerulling: revert denne PR-en, som setter både boten og hash-låsen tilbake.

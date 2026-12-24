@@ -3,8 +3,10 @@ import os
 import sys
 import tempfile
 import unittest
+from datetime import datetime
 from pathlib import Path
 from unittest.mock import patch
+from zoneinfo import ZoneInfo
 
 import play_ranked as pr
 
@@ -17,23 +19,34 @@ MOVED = "Connection closed (1012): Checking in through another game server. Reco
 CHECKED = "Checked in · Starts 2026-12-21T19:00+01:00 · Keep this terminal open.\n"
 PLAYED = (0, MOVED + CHECKED + "Game over: 18656 points, 152 delivered.")
 TOKEN = (1, "Connection closed (4001): Invalid or revoked API token. Create a new one on your account page.")
-EARLY = (0, "Next ranked slot: 19:00\nRun grocerybot ranked when check-in opens.")
+EARLY = (0, "Next ranked slot: 2026-12-20T19:00+01:00 · Check-in opens 18:45 CET.\n"
+            "Run grocerybot ranked when check-in opens.")
+EARLY_TOMORROW = (0, "Next ranked slot: 2026-12-21T19:00+01:00 · Check-in opens 18:45 CET.\n"
+                     "Run grocerybot ranked when check-in opens.")
 NETWORK = (1, "Could not load the ranked schedule. Check https://grocerybot.no/#next-game-title and retry.")
 DROPPED = (1, CHECKED + "Could not reconnect for 120 seconds. Run this command again to rejoin your seat.")
 
 
 class PlayRanked(unittest.TestCase):
-    def run_script(self, *script):
+    def run_script(self, *script, start_wall=None, waits=None, clock_scale=1):
         """Return (exit code, number of client starts)."""
         with tempfile.TemporaryDirectory() as tmp:
             state, client = Path(tmp, "n"), Path(tmp, "client.py")
             state.write_text("0")
             client.write_text(FAKE.format(script=script, last=len(script) - 1), encoding="utf-8")
             now = [0.0]
+            wall = [(start_wall or datetime(2026, 12, 20, 15, 25,
+                                             tzinfo=ZoneInfo("Europe/Oslo"))).timestamp()]
             env = {k: v for k, v in os.environ.items() if k != "GITHUB_STEP_SUMMARY"}
             with patch.dict(os.environ, {**env, "PYTHONIOENCODING": "utf-8"}, clear=True):
+                def fake_sleep(seconds):
+                    now[0] += seconds * clock_scale
+                    wall[0] += seconds * clock_scale
+                    if waits is not None:
+                        waits.append(seconds)
+
                 code = pr.play([sys.executable, str(client), str(state)],
-                               sleep=lambda s: now.__setitem__(0, now[0] + s), clock=lambda: now[0])
+                               sleep=fake_sleep, clock=lambda: now[0], wall_clock=lambda: wall[0])
             return code, int(state.read_text())
 
     def test_played(self):
@@ -58,14 +71,21 @@ class PlayRanked(unittest.TestCase):
     def test_too_early_waits_then_plays(self):
         self.assertEqual(self.run_script(EARLY, EARLY, PLAYED), (0, 3))
 
-    def test_too_early_gives_up_after_15_minutes(self):
-        self.assertEqual(self.run_script(EARLY), (1, 16))
+    def test_delayed_start_waits_until_next_checkin_then_plays(self):
+        waits = []
+        self.assertEqual(self.run_script(EARLY, PLAYED, waits=waits), (0, 2))
+        self.assertEqual(waits, [3 * 60 * 60 + 20 * 60 + 2])
+
+    def test_next_day_checkin_is_too_far_and_fails_without_waiting(self):
+        waits = []
+        self.assertEqual(self.run_script(EARLY_TOMORROW, waits=waits), (1, 1))
+        self.assertEqual(waits, [])
 
     def test_match_missed_does_not_wait_for_the_next_one(self):
         self.assertEqual(self.run_script(DROPPED, EARLY, PLAYED), (1, 2))
 
     def test_permanent_network_error_ends(self):
-        code, starts = self.run_script(NETWORK)
+        code, starts = self.run_script(NETWORK, clock_scale=60)
         self.assertEqual(code, 1)
         self.assertLess(starts, 100)
 

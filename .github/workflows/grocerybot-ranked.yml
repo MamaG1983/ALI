@@ -1,13 +1,12 @@
 name: Grocery Bot ranked
 on:
-  # Ranked 15:00 and 19:00 Oslo time; check-in opens 15 minutes before.
-  # Start 10 minutes before check-in opens, using Europe/Oslo for automatic CET/CEST shifts.
-  # GitHub may delay scheduled runs; if one misses its slot, skip it instead of waiting for tomorrow.
+  # Ranked slots start at 15:00 and 19:00 Oslo time; check-in opens 15 minutes before.
+  # UTC cron candidates cover CET/CEST; a delayed afternoon run may wait for today's evening check-in.
+  # The gate and helper never wait overnight.
   # This workflow is the ONLY client that should use the API token: do not also run
   # grocerybot ranked from a Codespace or laptop, two clients fight over the seat.
   schedule:
-    # GitHub schedule expressions run in UTC. These hourly windows cover both
-    # CET and CEST; the gate below keeps only starts at 14:45–14:58 and 18:45–18:58 Europe/Oslo.
+    # These UTC schedule windows cover both CET and CEST; the gate accepts same-day starts only.
     - cron: '50 12-14 * * *'
     - cron: '50 16-18 * * *'
   workflow_dispatch:
@@ -31,7 +30,7 @@ concurrency:
 jobs:
   ranked:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 330
     steps:
       - uses: actions/checkout@v4
         with:
@@ -83,11 +82,11 @@ jobs:
           hour="${current%:*}"
           minute="${current#*:}"
           now=$((10#$hour * 60 + 10#$minute))
-          if (( now >= 885 && now <= 898 )) || (( now >= 1125 && now <= 1138 )); then
+          if (( now >= 885 && now < 1140 )); then
             echo "run=true" >> "$GITHUB_OUTPUT"
           else
             echo "run=false" >> "$GITHUB_OUTPUT"
-            echo "Utgående UTC-planlagt kjøring var utenfor 14:45–14:58 eller 18:45–18:58 Oslo-tid ($current). Hopper over."
+            echo "UTC-planlagt kjøring startet utenfor dagens ranked-vindu 14:45–19:00 Oslo-tid ($current). Hopper over."
           fi
       - name: Benchmark i alle ranked-byene
         if: github.event_name == 'workflow_dispatch' && inputs.practice

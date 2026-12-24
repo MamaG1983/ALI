@@ -231,3 +231,19 @@ utgangspunktet var målefeilen over). En «raskere start» med færre ordre per 
 fordi den var testet og forkastet 22.12.
 
 Seeds brukt: 31 og 32 (alle 7 byer). Kontrollen bør bruke andre seeds.
+
+## 24.12.2026: trafikkstyring for robotene (byttet inn)
+
+Robotene viker for hverandre etter prioritet, og varer som ikke er plukket, fordeles på nytt hver tick
+etter faktisk gangtid til kaien. Krav, lam, avganger, ruter og DIAG er uendret. Utviklet og målt i PR 30.
+
+Parret test mot forrige ranked-bot, blandet liga, seeds som ikke ble brukt i utviklingen:
+
+| Kontroll | Par | Diff | Standardfeil | Bedre i |
+|---|---:|---:|---:|---:|
+| Kontrolløkta (seeds 401–406) | 65 | +1 295 | 114 | 62 |
+| Uavhengig økt (seeds 1101–1105, 1201–1206) | 65 | +1 506 | 113 | 59 |
+
+Dette retter funnet fra 21.12 om at bilene ikke venter på robotene: plukkingen er det meste av tiden ved kai.
+Ikke målt mot ekte ranked-motstandere. Én ranked-kamp er støy, så vurder boten over flere kamper.
+Tilbakerulling: revert denne PR-en, som setter både boten og hash-låsen tilbake.

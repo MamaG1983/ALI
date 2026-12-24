@@ -788,6 +788,9 @@ class Diag:
         self.scores = {}
         self.expires = {}              # order id -> expires_tick
         self.names = start.get("player_names") or {}
+        town = start.get("town") or {}
+        self.town = (town.get("id") or town.get("name") or "?") if isinstance(town, dict) else str(town)
+        self.n_players = len(start.get("players") or self.names or [])
         self.curve = {}                # tick -> {player id: score}, every 30 ticks
         self.win = Counter()           # (30-tick window, truck state) -> truck-ticks
         self.stay = {}                 # truck id -> [arrival, last new order, all picked]
@@ -874,6 +877,7 @@ class Diag:
             return sorted(xs)[len(xs) // 2] if xs else None
         names = ["<200s", "200-400s", "400-700s", ">700s"]
         log("DIAG ---- match statistics (read-only, no effect on play) ----")
+        log(f"DIAG town: {self.town} ({self.n_players} players)")
         for b, n in enumerate(names):
             tot = sum(self.fate[b, k] for k in ("ours", "rival", "expired"))
             log(f"DIAG orders {n:>9}: {tot:4d} released  ours {self.fate[b, 'ours']:4d}  rival {self.fate[b, 'rival']:4d}"

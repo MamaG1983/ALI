@@ -48,6 +48,18 @@ Svartid med ekte tidsbudsjett, 3 kamper: maks 0,25 s, ingen tick over 0,35 s, li
 Dagens bot tapte 170–338 kappløp i Trondheim, så 333 (ranked 24.12 kl. 19) kan oppstå mot like raske boter.
 ms6 taper flere kappløp og får likevel flere poeng: antall tapte kappløp er ikke et mål i seg selv.
 
+## Annen kandidat målt her: `now` (gren `claude/depart-now`, sha256 a0ea4c58…)
+
+Bilen drar straks alt er lastet, i stedet for å vente opptil 5 tick. Samme kopiliga, 9 spillere, seeds 1031–1040.
+**Ikke bekreftet:** under kravet (+300 og 2 SE).
+
+| By | Par | Forskjell | SE | Bedre | Turer | Ordre per tur |
+|---|---:|---:|---:|---:|---:|---:|
+| Trondheim | 10 | +200 | 255 | 5 | 46,5 → 60,3 | 3,61 → 2,83 |
+| Tromsø | 10 | +263 | 302 | 5 | 49,0 → 62,4 | 3,37 → 2,68 |
+| Bodø | 10 | +162 | 197 | 5 | 51,0 → 68,6 | 3,28 → 2,46 |
+| **Samlet** | **30** | **+208** | **142** | **15** | 48,8 → 63,8 | 3,42 → 2,66 |
+
 ## Forbehold
 
 - Ikke kontrollert av en annen økt ennå.
@@ -56,4 +68,4 @@ ms6 taper flere kappløp og får likevel flere poeng: antall tapte kappløp er i
 
 ## Filer
 
-`town_ai_flerstart.py` kandidaten (dagens bot + ms6) · `measure.py` kampene · `summary.py` parret tabell (trenger full logg fra `measure.py`) · `orders.py` ordre- og turanalyse · `timing.py` svartid · `results/` poeng per kamp.
+`town_ai_flerstart.py` kandidaten (dagens bot + ms6) · `measure.py` kampene · `summary.py` parret tabell (trenger full logg fra `measure.py`) · `orders.py` ordre- og turanalyse · `towns.py` tabell per by · `timing.py` svartid · `results/` poeng per kamp.

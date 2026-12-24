@@ -36,11 +36,22 @@ Krav satt på forhånd: minst +300 samlet, minst 2 SE over null, ikke negativ i 
 Per by: Bergen +1 300, Molde +1 239, Oslo +1 238, Tromsø +427, Grimstad +249, Bodø +156, Trondheim −56.
 Svartid med ekte tidsbudsjett, 3 kamper: maks 0,25 s, ingen tick over 0,35 s, likt dagens bot.
 
+## Byene fra ranked (9 spillere, nye seeds 1021–1030)
+
+| By | Par | Forskjell | SE | Bedre | Plass, dagens → ms6 | Tapte kappløp, dagens → ms6 |
+|---|---:|---:|---:|---:|---:|---:|
+| Trondheim | 10 | +309 | 200 | 7 | 4,90 → 4,40 | 265 → 352 |
+| Tromsø | 10 | +652 | 153 | 10 | 5,90 → 5,00 | 218 → 274 |
+| Bodø | 10 | +180 | 149 | 6 | 5,80 → 5,20 | 330 → 443 |
+| **Samlet** | **30** | **+380** | **101** | **23** | 5,53 → 4,87 | 271 → 356 |
+
+Dagens bot tapte 170–338 kappløp i Trondheim, så 333 (ranked 24.12 kl. 19) kan oppstå mot like raske boter.
+ms6 taper flere kappløp og får likevel flere poeng: antall tapte kappløp er ikke et mål i seg selv.
+
 ## Forbehold
 
 - Ikke kontrollert av en annen økt ennå.
-- Gevinsten kom mest i Oslo og Bergen. Trondheim og Tromsø, der de fleste siste ranked-kampene ble spilt, er usikre (få par). Måles nå med 9 spillere, seeds 1021–1030.
-- Tapte ordrekappløp ble ikke talt i sluttesten. To kamper i Bodø med 9 spillere ga 269 og 330 for dagens bot, på nivå med ranked 24.12 kl. 19 (333).
+- 9-spillerlobbyene er kopier av dagens bot, ikke de ekte motstanderne.
 - Kampene ble spilt på bot-versjonen før DIAG-endringen i PR 35. Den endringen logger bare.
 
 ## Filer

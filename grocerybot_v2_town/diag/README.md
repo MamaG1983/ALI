@@ -20,3 +20,7 @@ the same as in a match (same score on fixed seeds), because the tools only obser
 
 Note: the 23.12 results in KONTROLL.md came from an earlier copy of this setup, where seat 7
 was the old ai13 bot and not lam 8,5. Grimstad and Molde (5 seats) are identical.
+
+Note (24.12): the league variants are patched from the current `town_ai.py`. Since #33 that is the
+robot-traffic bot, so the league is stronger than the one the 23.12 numbers were measured in.
+To reproduce those numbers, point `_common.RANKED` at the 4c61071 version of `town_ai.py`.

@@ -210,4 +210,7 @@ Standardtest (låst krav: minst +300 totalt, minst 2 SE, ikke negativ i noen lob
 Strøk. Totalen er under +300. Gevinsten finnes bare med 9 spillere, der rivalene tar mange av ordrene våre
 (147,9 tapte per kamp mot 34,2 med 5 spillere). Med 5 spillere er det lite å forsvare. Med 9 spillere var
 Trondheim −99 ± 424 (1 av 6 bedre). Piloten (+448) overvurderte, slik pilotene har gjort før.
+Kontrolløkta stoppet sin kontroll etter 76 av 130 par, da standardtesten hadde strøket. Delresultatet er bare beskrivende:
++29 ± 111 totalt. Med 9 spillere +238 ± 191 (34 par), med 5 spillere −140 ± 125 (42 par). Uleverte ordrer på slutten økte fra 3,7 til 4,5 per kamp.
+Byene byttet fortegn mellom de to målingene (Trondheim med 9 spillere: −99 hos oss, +695 i kontrollen; Tromsø +355 og −712), så byforskjellene er mest støy.
 Mulig oppfølging, ikke målt: slå passet på bare i store lobbyer. Det er en ny versjon og krever egen test.

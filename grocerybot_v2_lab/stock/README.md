@@ -84,7 +84,23 @@ Rotasjon, 9 seter, seed 2310–2311, 5 byer (10 oppsett):
 
 Claim til klar: 14,3 → 12,5 tikk med `stock1` (én kamp, 3 spillere).
 
-Rotasjon måler styrke mot hverandre, ikke poeng i en ranked-lobby. Dette er valgt blant flere forsøk, så tallet er
-trolig for høyt. Krav, låst før standardtesten på nye seeds: minst +300, minst 2 SE, ikke negativ i noen lobbystørrelse.
+Ny rotasjon på nye seeds (2312–2313, 5 byer, 10 oppsett) ga mindre:
 
-Alle rotasjonskamper: `rotation.csv`.
+| Variant | Differanse ± SE | Bedre i | Kaiopphold |
+|---|---|---|---|
+| Basis | | | 20,2 |
+| `stock1+smart1+lane1` | +79 ± 93 | 6/10 | 18,8 |
+| `stock1+smart1` | −41 ± 104 | 4/10 | 19,2 |
+| `stock1+smart1+lane1+free8` | +121 ± 133 | 6/10 | 19,3 |
+| `stock1+smart1+lane1+early1` | +245 ± 137 | 7/10 | 18,6 |
+
+Forskjellene mellom variantene er støy. Begge rotasjonene samlet gir `stock1+smart1+lane1` rundt +160 ± 60 (20 oppsett).
+Oppholdet ved kaia blir kortere begge ganger, men bare med 1,5–2 tikk.
+
+### Standardtest, låst før kjøring
+
+- Kandidat: `P+stock1+smart1+lane1`, valgt fordi den har flest kamper bak seg.
+- Seeds 2401–2404, 7 byer, lobbyene `m9` og `mixed`: 48 par. Seedene er ikke brukt før.
+- Krav: minst +300, minst 2 SE, ikke negativ i noen lobbystørrelse. Ellers forkastes den. Ingen nye varianter på de samme seedene.
+
+Rotasjon måler styrke mot hverandre, ikke poeng i en ranked-lobby. Alle rotasjonskamper: `rotation.csv`.

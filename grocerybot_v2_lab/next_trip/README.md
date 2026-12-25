@@ -30,8 +30,25 @@ Alle 80 par, mot `00522e0`. Hvert par står i `standard_pairs.csv`.
 Bilene står 19,0 tikk ved kaia mot 24,3, kjører 48,2 turer mot 44,6 og leverer 186,2 ordrer mot 182,1.
 Svakhet: uleverte ordrer på slutten øker fra 3,3 til 3,9 per kamp. I den dårligste kampen var det 10 mot 3.
 
-**Mangler:** uavhengig kontroll i kontrolløkta og brukerens godkjenning. Motstanderne er våre egne varianter og `ReferenceBot`,
+**Mangler:** brukerens godkjenning. Motstanderne er våre egne varianter og `ReferenceBot`,
 ikke de ekte rivalene. Gevinsten i ranked kan derfor bli en annen.
+
+## Uavhengig kontroll: bestått, med knapp margin
+
+Målt av kontrolløkta med egne seeds, meldt 25.12 kl. 14:14. Kravet var det samme og låst på forhånd.
+
+| Lobby | Par | Diff |
+|---|---:|---:|
+| 9 spillere | 60 | +507 ± 135 |
+| 5 spillere (alle byer) | 70 | +133 ± 111 |
+| **Alle** | **130** | **+306 ± 88**, bedre i 82 |
+
+- Begge testene samlet, vektet etter antall par: +382 ± 66 over 210 par.
+- Grimstad spriker: −429 ± 272 i kontrollen (10 par), +598 ± 215 her (10 par). Det er uavklart.
+- Uleverte ordrer 3,48 mot 4,29 per kamp.
+- Direkte mot PR 39, samme kamper: +307 ± 110 over 76 par.
+- Kontrolløkta målte svartid på maks 0,75 s mot 0,60 s for ranked-boten. Med botens eget tidsbudsjett og to kamper samtidig
+  er tregeste tikk her 0,07 s for begge (Trondheim 2205, 9 spillere), så forskjellen skyldes trolig last på maskinen.
 
 ## Hvordan den ble valgt (rotasjonstesten)
 

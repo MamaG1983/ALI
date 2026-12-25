@@ -184,3 +184,23 @@ Parret test mot forrige ranked-bot, blandet liga, seeds som ikke ble brukt i utv
 Dette retter funnet fra 21.12 om at bilene ikke venter på robotene: plukkingen er det meste av tiden ved kai.
 Ikke målt mot ekte ranked-motstandere. Én ranked-kamp er støy, så vurder boten over flere kamper.
 Tilbakerulling: revert denne PR-en, som setter både boten og hash-låsen tilbake.
+
+## 25.12.2026: «dra med én gang» (kandidat, PR venter på kontroll)
+
+En bil der alle ordrene er ferdig lastet, drar med én gang. Før ventet den opptil 5 tick på flere ordre.
+Ellers er boten lik `00522e0`. Avgangsregler var «støy» 21.12, men det ble målt før trafikkstyringen,
+og nå blir bilene ferdig lastet tidligere.
+
+Parret test mot `bbf9e95` (samme strategi som `00522e0`), blandet liga, kravet låst før målingen:
+
+| Måling | Par | Diff | Standardfeil | Bedre i |
+|---|---:|---:|---:|---:|
+| 9 spillere, seeds 1451–1456 | 30 | +327 | 166 | 18 |
+| 5 spillere, seeds 1441–1445 | 35 | +312 | 166 | 24 |
+| **Samlet** | **65** | **+319** | **117** | **42** |
+| Kopiliga (8 × dagens bot), 9 spillere, seeds 1031–1040 (strategiøkta) | 30 | +208 | 142 | 15 |
+| Pilot, 9 spillere, Trondheim og Tromsø, seeds 1401–1406 (ikke med i kravet) | 12 | +818 | 225 | 11 |
+
+Med 9 spillere er Bergen (−129) og Tromsø (−97) negative, med 6 par per by. Med 5 spillere er Grimstad −337, med 5 par.
+Bilene kjører flere turer med færre ordre per tur (4,07 → 3,63 med 9 spillere), mens leverte ordre øker litt (184 → 187).
+Gevinsten er liten, akkurat over kravet på +300.

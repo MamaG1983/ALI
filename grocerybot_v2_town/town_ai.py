@@ -380,8 +380,8 @@ class Policy:
             go = False
             if not waiting and (len(ready) >= 5 or slack <= self.margin + 0.1 * T):
                 go = True
-            elif not waiting and tick - max(orders[o]["ready_at_tick"] for o in ready) >= 5:
-                go = True   # fully loaded for 5 ticks: more orders are unlikely to come soon enough
+            elif not waiting:
+                go = True   # fully loaded: leave now (waiting 5 ticks for more orders cost points, 24.12)
             elif waiting and not touched and slack <= self.margin + 0.1 * T and max(later) > tick + 3:
                 go = True
             if tick + T + 12 >= self.ticks:

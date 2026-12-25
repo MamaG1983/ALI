@@ -185,7 +185,7 @@ Dette retter funnet fra 21.12 om at bilene ikke venter på robotene: plukkingen 
 Ikke målt mot ekte ranked-motstandere. Én ranked-kamp er støy, så vurder boten over flere kamper.
 Tilbakerulling: revert denne PR-en, som setter både boten og hash-låsen tilbake.
 
-## 25.12.2026: «forsvar eget område» (kandidat, under måling)
+## 25.12.2026: «forsvar eget område» (forkastet: strøk i standardtesten)
 
 Bakgrunn: Måling i blandet liga med 9 spillere (seeds 1501–1504, én kamp per by) viste at rivalene tok
 20–49 % av ordrene der vår butikk er nærmest av alle butikkene, nesten alltid samme tick som ordren
@@ -199,4 +199,15 @@ planverdien ikke synker med mer enn 40 poeng.
 
 Pilot (ikke del av kravet), 9 spillere, seeds 1511–1512, 8 par: +448 ± 243, bedre i 6/8.
 Trondheim, Tromsø og Bodø fikk +350 til +1 016. Bergen var negativ i begge parene (−751, −469).
-Standardtest og uavhengig kontroll pågår.
+Standardtest (låst krav: minst +300 totalt, minst 2 SE, ikke negativ i noen lobbystørrelse), blandet liga, mot `00522e0`:
+
+| Lobby | Par | Diff | Bedre i |
+|---|---:|---:|---:|
+| 9 spillere (seeds 1521–1526, fem byer) | 30 | +335 ± 131 | 21 |
+| 5 spillere (seeds 1531–1535, sju byer) | 35 | +26 ± 126 | 20 |
+| **Alle** | **65** | **+168 ± 92** | **41** |
+
+Strøk. Totalen er under +300. Gevinsten finnes bare med 9 spillere, der rivalene tar mange av ordrene våre
+(147,9 tapte per kamp mot 34,2 med 5 spillere). Med 5 spillere er det lite å forsvare. Med 9 spillere var
+Trondheim −99 ± 424 (1 av 6 bedre). Piloten (+448) overvurderte, slik pilotene har gjort før.
+Mulig oppfølging, ikke målt: slå passet på bare i store lobbyer. Det er en ny versjon og krever egen test.

@@ -12,3 +12,6 @@ med **nye** seeds (2201 og oppover) i den vanlige parede testen:
 
 Den består bare hvis snittet er **minst +300 poeng, minst 2 standardfeil over null, og ikke negativt i noen av de tre lobbystørrelsene**.
 Etterpå kommer uavhengig kontroll i kontrolløkta, og så brukerens godkjenning. Ingen ranked-kamper brukes som test.
+
+**Valgt kandidat (før testen): `N+trip-80+idle0`.** To tall i `town_ai.py`: laveste verdi av en første ordre til en tom bil
+(`min_trip`) fra 0 til −80, og ventetiden for en ferdig lastet bil fra 5 tikk til 0. Omfang: 9 spillere 30 par, 8 spillere 30 par, 5 spillere 20 par.

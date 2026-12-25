@@ -7,7 +7,8 @@ N = next_trip/town_ai.py. Options: maxK (orders booked), leadK (ticks before ret
 gainX (smallest value of a booked order), shareX (share of the drive the first booked order pays), keep0 (give orders back as the ranked bot does), lamX.
 wX (price of dock time as a share of lam), eta1 (loading estimate from robot positions), idleK (ticks a loaded truck waits),
 glob1 (weigh every truck and order together), tripX (lowest value of a first trip), park1 (idle robots wait by the shelves), slackK (ticks a new order must arrive before the end), lastK (truck time is free when it comes home this late), aheadK (an empty truck this close to home always takes an order).
-S = scout/town_ai.py (a truck on its way home waits at a good corner). T = another candidate, OTHER=<its town_ai.py>.
+S = scout/town_ai.py (a truck on its way home waits at a good corner). P = stock/town_ai.py (robots hold goods in reserve): stockK (units of each product), freeK (robots kept empty-handed),
+nearK (ticks before return that reserves are used), stayK (ticks a loaded truck waits), loadK (planned loading time). T = another candidate, OTHER=<its town_ai.py>.
 With no options N plays exactly like the ranked bot.
 Lobbies: mixed (8 seats, different rivals), m9 (9 seats, different rivals), 9 (8 copies of the ranked bot).
 """
@@ -17,7 +18,11 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "order_value"))
 import measure as M
 _variant, _rivals = M.variant, M.rivals
-KEY = {"slack": ("self.end_slack = 0\n", "self.end_slack = {:.0f}\n"), "last": ("self.last_home = 0\n", "self.last_home = {:.0f}\n"),
+KEY = {"stock": ("self.stock = 0 ", "self.stock = {:.0f} "), "free": ("self.stock_free = 4 ", "self.stock_free = {:.0f} "),
+       "near": ("self.stock_lead = 6 ", "self.stock_lead = {} "), "stay": ("self.idle_wait = 0 ", "self.idle_wait = {:.0f} "),
+       "follow": ("self.follow = 0 ", "self.follow = {:.0f} "),
+       "load": ("self.load_eta = 7 ", "self.load_eta = {} "),
+       "slack": ("self.end_slack = 0\n", "self.end_slack = {:.0f}\n"), "last": ("self.last_home = 0\n", "self.last_home = {:.0f}\n"),
        "park": ("self.park_mid = False ", "self.park_mid = bool({}) "),
        "trip": ("self.min_trip = 0.0", "self.min_trip = {}"),
        "scouts": ("self.scouts = 1 ", "self.scouts = {:.0f} "), "full": ("self.scout_full = 4 ", "self.scout_full = {:.0f} "),
@@ -35,9 +40,9 @@ KEY = {"slack": ("self.end_slack = 0\n", "self.end_slack = {:.0f}\n"), "last": (
 def variant(name):
     if name == "T":             # another candidate's town_ai.py, OTHER=<path>
         return Path(os.environ["OTHER"]).read_text()
-    if name[0] not in "NS":
+    if name[0] not in "NSP":
         return _variant(name)
-    src = (HERE.parent / {"N": "next_trip", "S": "scout"}[name[0]] / "town_ai.py").read_text()
+    src = (HERE.parent / {"N": "next_trip", "S": "scout", "P": "stock"}[name[0]] / "town_ai.py").read_text()
     for part in name.split("+")[1:]:
         k, x = re.fullmatch(r"([a-z]+)(-?[\d.]+)", part).groups()
         a, b = KEY[k]

@@ -238,6 +238,7 @@ class Policy:
         self.idle_wait = 0        # ticks a loaded truck waits for more orders
         self.early = 0            # 1: robots start on an order in the same tick as it is claimed, not one tick later
         self.claiming = {}        # truck -> orders claimed in this reply
+        self.smart = 0            # 1: goods in hand are used only where that is quicker than a walk to the shelf
         self.lane = 0             # keep the row along the bays clear of robots bound for other trucks (1: tie-break, 2: stronger)
         self.follow = 0           # 1: robots with goods in hand wait by the trucks that are docked or due back first
         self.load_eta = 7         # the planner's ticks from claim to loaded, plus the picks
@@ -551,8 +552,9 @@ class Policy:
                 if task["truck"] == tid and len(bots[bid]["inventory"]) + len(task["picks"]) < 3:
                     tours[bid] = list(task["picks"])
             for bid in free:
-                if len(bots[bid]["inventory"]) < 3:
+                if len(bots[bid]["inventory"]) < 3 or self.smart:
                     tours[bid] = []
+            spare = {bid: Counter(bots[bid]["inventory"]) for bid in free} if self.smart else {}
             pos = {bid: tuple(bots[bid]["position"]) for bid in tours}
 
             def cost(bid, picks):
@@ -566,6 +568,12 @@ class Policy:
             units.sort(key=lambda x: (-hard[x], x))
             for x in units:
                 best = None
+                for bid, have in spare.items():
+                    if have[x] > 0:
+                        c = cost(bid, tours[bid])
+                        v = max(c, goal) + self.robot_cost * (c - now.get(bid, 0.0))
+                        if best is None or v < best[0]:
+                            best = (v, bid, tours[bid], c, True)
                 for bid, picks in tours.items():
                     if len(bots[bid]["inventory"]) + len(picks) >= 3:
                         continue
@@ -577,10 +585,12 @@ class Policy:
                             # Finish time after the goal matters most, then the robot time used.
                             v = max(c, goal) + self.robot_cost * (c - old)
                             if best is None or v < best[0]:
-                                best = (v, bid, cand, c)
+                                best = (v, bid, cand, c, False)
                 if best is None:
                     break
-                _, bid, cand, c = best
+                _, bid, cand, c, held = best
+                if held:
+                    spare[bid][x] -= 1
                 tours[bid], now[bid] = cand, c
                 rem[x] -= 1
                 self.tasks[bid] = {"truck": tid, "picks": cand}
@@ -688,7 +698,7 @@ class Policy:
                 del self.tasks[bid]
         # 2. Free robots carrying useful items: send them to the truck that needs most of them.
         free = [bid for bid in sorted(bots) if bid not in self.tasks]
-        if self.stock:
+        if self.stock and not self.smart:
             self.hand_out(order_t, remaining, bots, free, prio, tick)
         for bid in list(free) if not self.stock else ():
             inv = Counter(bots[bid]["inventory"])

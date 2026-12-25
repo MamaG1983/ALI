@@ -17,7 +17,7 @@ I tre byer (én kamp hver, seed 2001, bare 3 spillere: vi mot to kopier av basis
 Planleggeren regner med 7 tikk + varer / 3, altså rundt 9.
 I 9-seters kampene over gikk det 11–15 tikk fra siste claim til avgang.
 
-## Forkastet: roboter med varer på lager
+## Forkastet i første form: roboter med varer på lager
 
 `town_ai.py` er ranked-boten med valg som er av som standard (`P` = basis i Trondheim 2001, 20 878).
 `stockK` lar ledige roboter holde varer ingen har bestilt, og `follow1` lar dem vente ved neste bil.
@@ -59,9 +59,32 @@ I snitt er 8–10 roboter ledige mens en bil mangler varer. Det er altså avstan
 `lane1` og `lane2` styrer roboter til andre biler utenom raden foran kaia. Tapt tid per tur: 1,0 → 0,9 tikk
 (én kamp, 3 spillere). Køen er for liten til at dette kan gi noe.
 
-## Under test
+## Forkastet: mer realistisk lastetid i planleggeren
 
-- `loadK`: planleggeren regner med K tikk i stedet for 7. Første rotasjon (seed 2302, 5 byer): `load10` +177 ± 100,
-  `load13` +220 ± 221. Ikke nok til å si noe. Nye seeds kjører.
-- `early1`: robotene starter i samme tikk som ordren claimes. I dag starter de ett tikk senere, selv om motoren avgjør
-  claims før robotene beveger seg. Claim til klar: 14,3 → 13,5 tikk (én kamp, 3 spillere). Poeng er ikke målt ennå.
+`loadK`: planleggeren regner med K tikk i stedet for 7. Rotasjon, 9 seter, seed 2303–2305, 5 byer (15 oppsett):
+`load10` +51 ± 76, `load13` −51 ± 86, `load16` −4 ± 130.
+
+## Forkastet: robotene starter i samme tikk som claimet
+
+`early1`: motoren avgjør claims før robotene beveger seg, så robotene kan starte ett tikk tidligere enn i dag.
+Claim til klar gikk fra 14,3 til 13,5 tikk (én kamp, 3 spillere), men poengene ble ikke bedre:
+−13 ± 44 (seed 2306–2309, 20 oppsett). Oppholdet ved kaia ble ikke kortere (20,4 → 20,8).
+
+## Lovende, ikke bevist: varer på lager, brukt bare når det er raskest
+
+`stock1+smart1+lane1`: ledige roboter holder én av hver vare. Varen brukes bare når roboten når kaia raskere enn
+en robot som går til hylla. I første form gikk roboter med lagervarer uansett hvor langt unna de sto.
+Rotasjon, 9 seter, seed 2310–2311, 5 byer (10 oppsett):
+
+| Variant | Differanse ± SE | Bedre i | Kaiopphold | Turer | Uleverte |
+|---|---|---|---|---|---|
+| Basis | | | 20,9 | 60,5 | 2,6 |
+| `stock1+smart1+lane1` | +242 ± 82 | 8/10 | 19,0 | 63,4 | 3,3 |
+| `stock2+smart1+free6+lane1` | +124 ± 70 | 7/10 | 19,3 | 63,1 | 2,9 |
+
+Claim til klar: 14,3 → 12,5 tikk med `stock1` (én kamp, 3 spillere).
+
+Rotasjon måler styrke mot hverandre, ikke poeng i en ranked-lobby. Dette er valgt blant flere forsøk, så tallet er
+trolig for høyt. Krav, låst før standardtesten på nye seeds: minst +300, minst 2 SE, ikke negativ i noen lobbystørrelse.
+
+Alle rotasjonskamper: `rotation.csv`.

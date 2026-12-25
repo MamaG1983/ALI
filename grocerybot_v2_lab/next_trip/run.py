@@ -22,6 +22,7 @@ KEY = {"stock": ("self.stock = 0 ", "self.stock = {:.0f} "), "free": ("self.stoc
        "near": ("self.stock_lead = 6 ", "self.stock_lead = {} "), "stay": ("self.idle_wait = 0 ", "self.idle_wait = {:.0f} "),
        "follow": ("self.follow = 0 ", "self.follow = {:.0f} "),
        "early": ("self.early = 0 ", "self.early = {:.0f} "),
+       "smart": ("self.smart = 0 ", "self.smart = {:.0f} "),
        "lane": ("self.lane = 0 ", "self.lane = {:.0f} "),
        "load": ("self.load_eta = 7 ", "self.load_eta = {} "),
        "slack": ("self.end_slack = 0\n", "self.end_slack = {:.0f}\n"), "last": ("self.last_home = 0\n", "self.last_home = {:.0f}\n"),

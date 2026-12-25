@@ -210,7 +210,7 @@ class Policy:
         self.tasks = {}          # robot id -> {"truck": tid, "picks": [(item_id, type)]}
         self.lam = 7.0            # points per truck-tick of driving (5.5 -> 7.0, measured 14.12 and 18.12)
         self.min_gain = 0.0
-        self.min_trip = 0.0
+        self.min_trip = -80.0     # an empty truck also takes a weaker first order: more usually follow (0 -> -80, measured 25.12)
         self.idle_relief = 1.0
         self.max_cands = 40
         self.budget = 0.35
@@ -380,8 +380,8 @@ class Policy:
             go = False
             if not waiting and (len(ready) >= 5 or slack <= self.margin + 0.1 * T):
                 go = True
-            elif not waiting and tick - max(orders[o]["ready_at_tick"] for o in ready) >= 5:
-                go = True   # fully loaded for 5 ticks: more orders are unlikely to come soon enough
+            elif not waiting and tick - max(orders[o]["ready_at_tick"] for o in ready) >= 0:
+                go = True   # fully loaded: leave at once instead of waiting 5 ticks for more orders (measured 25.12)
             elif waiting and not touched and slack <= self.margin + 0.1 * T and max(later) > tick + 3:
                 go = True
             if tick + T + 12 >= self.ticks:

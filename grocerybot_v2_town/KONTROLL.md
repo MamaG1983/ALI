@@ -184,3 +184,31 @@ Parret test mot forrige ranked-bot, blandet liga, seeds som ikke ble brukt i utv
 Dette retter funnet fra 21.12 om at bilene ikke venter på robotene: plukkingen er det meste av tiden ved kai.
 Ikke målt mot ekte ranked-motstandere. Én ranked-kamp er støy, så vurder boten over flere kamper.
 Tilbakerulling: revert denne PR-en, som setter både boten og hash-låsen tilbake.
+
+## 25.12.2026: «mindre kresen» (less-picky): bestått, foreslått byttet inn
+
+Endringen er to tall i `town_ai.py` mot `00522e0`:
+- `min_trip` går fra 0 til −80. En tom bil tar da også en svakere første ordre, og flere følger vanligvis etter.
+- En ferdig lastet bil kjører straks i stedet for å vente 5 tikk.
+
+Fil-sha256 `3f20980f…`. Kandidaten kommer fra bot-økta og er dokumentert i `grocerybot_v2_lab/next_trip/` (PR #40).
+
+Låst krav: minst +300 totalt, minst 2 SE, ikke negativ i noen lobbystørrelse, deretter uavhengig kontroll.
+
+| Måling (blandet liga, mot `00522e0`) | Par | Totalt | 9 spillere | 5 spillere |
+|---|---:|---:|---:|---:|
+| Standardtest, bot-økta (seeds 2201–) | 80 | +506 ± 96 | +667 ± 141 | +389 ± 142 (Grimstad, Molde) |
+| **Uavhengig kontroll, kontrolløkta** | **130** | **+306 ± 88** | **+507 ± 135** | **+133 ± 111** |
+| Ekstra test, prosjektleder-økta (seeds 1541–1546, 1551–1554) | 58 | +502 ± 115 | +567 ± 138 | +432 ± 189 |
+
+- Bot-økta målte også 8 spillere: +424 ± 193 over 30 par.
+- Kontrollen målte svartid med ekte budsjett: maks 0,75 s mot 0,60 s. Grensen er 2 s.
+- Direkte mot «forsvar eget område» (PR #39) var kandidaten +307 ± 110 over 76 par.
+
+Svakheter:
+- **Grimstad er negativ i alle målinger.** Kontrollen ga −429 ± 272 (2 av 10 bedre), den ekstra testen −626 ± 576, og «dra med én gang» alene ga −379 i går.
+- **Flere ordrer er uleverte på slutten:** 3,5 → 4,3 per kamp i kontrollen.
+- Kontrollen besto så vidt (+306 mot kravet +300). Den sanne gevinsten kan være under +300. Med 9 spillere er den derimot stabil i alle tre målingene (+507 til +667).
+- Motstanderne er våre egne varianter og ReferenceBot, ikke de ekte rivalene. Én ranked-kamp er støy.
+
+Tilbakerulling: revert bytte-PR-en. Den setter både boten og hash-låsen tilbake.

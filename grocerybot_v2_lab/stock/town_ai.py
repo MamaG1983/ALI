@@ -236,6 +236,9 @@ class Policy:
         self.stock_free = 4       # robots that stay empty-handed for ordinary picking
         self.stock_lead = 6       # goods in hand go to trucks that are docked or back within this many ticks
         self.idle_wait = 0        # ticks a loaded truck waits for more orders
+        self.early = 0            # 1: robots start on an order in the same tick as it is claimed, not one tick later
+        self.claiming = {}        # truck -> orders claimed in this reply
+        self.lane = 0             # keep the row along the bays clear of robots bound for other trucks (1: tie-break, 2: stronger)
         self.follow = 0           # 1: robots with goods in hand wait by the trucks that are docked or due back first
         self.load_eta = 7         # the planner's ticks from claim to loaded, plus the picks
         self.restock = {}         # robot -> picks for the stock
@@ -474,6 +477,10 @@ class Policy:
             p["seq"] = seq
 
         # ---- shop robots ----
+        self.claiming = {}
+        for a in actions:
+            if a["type"] == "claim":
+                self.claiming.setdefault(a["truck"], []).append(a["order"])
         actions.extend(self.robots(st, trucks, orders, dispatched))
         # ---- routes ----
         actions.extend(self.routes(st, trucks, orders))
@@ -700,6 +707,16 @@ class Policy:
                 free.remove(bid)
         # 3. Hand out picks by estimated finish time: real walking distance, including the walk to the bay.
         self.assign(order_t, remaining, bots, free, prio, tick)
+        if self.early and self.claiming:
+            # The engine settles claims before the robots move, so a won order can be worked on at once.
+            # A lost claim costs a robot at most two steps: everything is handed out afresh next tick.
+            new = {}
+            for tid, oids in self.claiming.items():
+                new[tid] = Counter(x for oid in oids for x in orders[oid]["items_required"])
+                prio.setdefault(tid, (0 if tmap[tid]["status"] == "docked" else 1, self.dep_est.get(tid, tick)))
+            self.assign(sorted(new, key=lambda k: prio[k]), {tid: Counter(c) for tid, c in new.items()}, bots, free, prio, tick)
+            for tid, c in new.items():
+                need[tid] = need.get(tid, Counter()) + c
         self.restock = self.fill_stock(bots, free) if self.stock else {}
         if self.stock and self.follow:
             by = [tid for tid in order_t if not prio[tid][0] or self.arrive.get(tid, 1e9) - tick <= 15]
@@ -799,7 +816,9 @@ class Policy:
                 """Choose robot i's next cell; True if it leaves the cell it is on."""
                 a, far = pos[i], self.to_go(legs[i])
                 near = [(x, y) for x, y in ((a[0] + dx, a[1] + dy) for dx, dy in MOVES.values()) if shop.free((x, y))]
-                opts = sorted([a] + near, key=lambda c: (far.get(c, 999), c != a and c in at, (c[0] * 7 + c[1] * 3 + i + tick) % 5))
+                own = legs[i][-1]
+                opts = sorted([a] + near, key=lambda c: (far.get(c, 999), self.lane == 2 and c[1] == 1 and c not in own, c != a and c in at,
+                                                         self.lane == 1 and c[1] == 1 and c not in own, (c[0] * 7 + c[1] * 3 + i + tick) % 5))
                 nxt[i] = a
                 later = None
                 for c in opts:

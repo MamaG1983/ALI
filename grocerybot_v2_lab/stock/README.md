@@ -38,6 +38,30 @@ I 9-seters lobby: `stock1` −217 og `stock2` −995 (én kamp hver).
 Poengene er støy hver for seg. Ideen er stoppet fordi mekanismen ikke virket: ordrene ble ikke klare tydelig raskere,
 selv når alle varene alt var i hendene på en robot. Den er bare målt i én by, og claim til klar er bare målt med 3 spillere.
 
+## Hvor kaitiden går
+
+`why.py`: én merkelapp per bil og tikk ved kaia. Ranked-boten, 8 kamper med full lobby (4 med 9 seter, 4 med `mixed`), t0–300:
+
+| Bilen venter på | Andel |
+|---|---|
+| Siste varer er på vei til kaia | 40 % |
+| Roboter går til hylla eller plukker | 39 % |
+| Mangler varer, men ingen robot har begynt | 7 % |
+| Pakking (fast tid) | 5 % |
+| Ingen ordre | 4 % |
+| Alt lastet, venter | 4 % |
+| Siste varer står stille i kø | 1 % |
+
+I snitt er 8–10 roboter ledige mens en bil mangler varer. Det er altså avstand, ikke kø eller ordremangel.
+
+## Forkastet: hold raden langs kaia fri
+
+`lane1` og `lane2` styrer roboter til andre biler utenom raden foran kaia. Tapt tid per tur: 1,0 → 0,9 tikk
+(én kamp, 3 spillere). Køen er for liten til at dette kan gi noe.
+
 ## Under test
 
-`loadK`: planleggeren regner med K tikk i stedet for 7. Resultatet er ikke klart.
+- `loadK`: planleggeren regner med K tikk i stedet for 7. Første rotasjon (seed 2302, 5 byer): `load10` +177 ± 100,
+  `load13` +220 ± 221. Ikke nok til å si noe. Nye seeds kjører.
+- `early1`: robotene starter i samme tikk som ordren claimes. I dag starter de ett tikk senere, selv om motoren avgjør
+  claims før robotene beveger seg. Claim til klar: 14,3 → 13,5 tikk (én kamp, 3 spillere). Poeng er ikke målt ennå.

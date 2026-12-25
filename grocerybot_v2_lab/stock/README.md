@@ -70,7 +70,7 @@ I snitt er 8–10 roboter ledige mens en bil mangler varer. Det er altså avstan
 Claim til klar gikk fra 14,3 til 13,5 tikk (én kamp, 3 spillere), men poengene ble ikke bedre:
 −13 ± 44 (seed 2306–2309, 20 oppsett). Oppholdet ved kaia ble ikke kortere (20,4 → 20,8).
 
-## Lovende, ikke bevist: varer på lager, brukt bare når det er raskest
+## Forkastet i standardtest: varer på lager, brukt bare når det er raskest
 
 `stock1+smart1+lane1`: ledige roboter holder én av hver vare. Varen brukes bare når roboten når kaia raskere enn
 en robot som går til hylla. I første form gikk roboter med lagervarer uansett hvor langt unna de sto.
@@ -102,5 +102,21 @@ Oppholdet ved kaia blir kortere begge ganger, men bare med 1,5–2 tikk.
 - Kandidat: `P+stock1+smart1+lane1`, valgt fordi den har flest kamper bak seg.
 - Seeds 2401–2404, 7 byer, lobbyene `m9` og `mixed`: 48 par. Seedene er ikke brukt før.
 - Krav: minst +300, minst 2 SE, ikke negativ i noen lobbystørrelse. Ellers forkastes den. Ingen nye varianter på de samme seedene.
+
+### Resultat: ikke bestått, forkastet
+
+| Lobby | Par | Differanse ± SE | Bedre i |
+|---|---|---|---|
+| 9 spillere | 20 | −435 ± 143 | 4/20 |
+| 8 spillere | 20 | +31 ± 195 | 10/20 |
+| 5 spillere | 8 | −294 ± 312 | 4/8 |
+| **Alle** | **48** | **−217 ± 115** | **18/48** |
+
+Kaioppholdet gikk bare fra 19,3 til 18,9 tikk, og leverte ordrer fra 184,6 til 182,4. Alle par: `standard_pairs.csv`.
+
+Rotasjonen pekte feil vei: +160 ± 60 der, −217 ± 115 her. Bruk den bare til å velge kandidater, aldri som bevis.
+
+Konklusjon for de første 300 tikkene: ingen forbedring funnet. Taket i `oracle.py` er høyt, men gåavstanden i butikken
+lot seg ikke korte ned med tidligere start, kjørerader, lager eller planleggerens tidsanslag.
 
 Rotasjon måler styrke mot hverandre, ikke poeng i en ranked-lobby. Alle rotasjonskamper: `rotation.csv`.

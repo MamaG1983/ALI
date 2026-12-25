@@ -1,3 +1,4 @@
+import os
 """Grocerybot v2 AI: deadline-aware batching, traffic-aware routes, full-fleet picking.
 
 Uses only the public match_start/state messages. Standard library only.
@@ -457,6 +458,34 @@ class Policy:
                 actions.append({"type": "claim", "order": oid, "truck": tid})
                 taken.add(oid)
             p["seq"] = seq
+
+        # ---- territory pass: an open order whose closest shop is ours is ours to lose ----
+        floor = float(os.environ.get("TERR_FLOOR", "-40"))
+        used = Counter(a["truck"] for a in actions if a.get("type") == "claim")
+        tmap = {t["id"]: t for t in trucks}
+        for o in cands:
+            if o["id"] in taken or o.get("drive_seconds", 1e9) > o.get("direct_seconds", -1) + 1.0:
+                continue
+            if time.time() - t_start > self.budget:
+                break
+            best = None
+            for tid, p in plans.items():
+                t = tmap[tid]
+                if 5 - len(t["queue"]) - len(t["cargo"]) - used[tid] <= 0:
+                    continue
+                d = max(p["dep"], tick + 7 + (self.backlog + len(o["items_required"])) / self.pick_rate)
+                if p["seq"]:
+                    v, s2 = self.insert_best(list(p["seq"]), o["id"], d, orders)
+                    delta = v - self.value(p["seq"], d, orders)
+                else:
+                    s2 = [o["id"]]
+                    delta = self.value(s2, d, orders)
+                if best is None or delta > best[0]:
+                    best = (delta, tid, s2)
+            if best is not None and best[0] > floor:
+                actions.append({"type": "claim", "order": o["id"], "truck": best[1]})
+                taken.add(o["id"]); used[best[1]] += 1
+                plans[best[1]]["seq"] = best[2]
 
         # ---- shop robots ----
         actions.extend(self.robots(st, trucks, orders, dispatched))

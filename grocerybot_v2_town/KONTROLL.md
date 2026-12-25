@@ -184,3 +184,19 @@ Parret test mot forrige ranked-bot, blandet liga, seeds som ikke ble brukt i utv
 Dette retter funnet fra 21.12 om at bilene ikke venter på robotene: plukkingen er det meste av tiden ved kai.
 Ikke målt mot ekte ranked-motstandere. Én ranked-kamp er støy, så vurder boten over flere kamper.
 Tilbakerulling: revert denne PR-en, som setter både boten og hash-låsen tilbake.
+
+## 25.12.2026: «forsvar eget område» (kandidat, under måling)
+
+Bakgrunn: Måling i blandet liga med 9 spillere (seeds 1501–1504, én kamp per by) viste at rivalene tok
+20–49 % av ordrene der vår butikk er nærmest av alle butikkene, nesten alltid samme tick som ordren
+kom (medianalder 0). I 12–31 av tilfellene per kamp hadde vi en ledig bil, men krevde ikke.
+Å la en annen av våre biler kreve ville bare vunnet 4–10 av 110–300 tapte kappløp, fordi vi taper
+med 100–175 s i snitt. Det sporet er forkastet.
+
+Endringen: Etter den vanlige kravløkka krever boten hver åpen ordre der butikken vår er nærmest
+(`drive_seconds ≤ direct_seconds + 1`). Ordren legges på den ledige bilen der den passer best, så sant
+planverdien ikke synker med mer enn 40 poeng.
+
+Pilot (ikke del av kravet), 9 spillere, seeds 1511–1512, 8 par: +448 ± 243, bedre i 6/8.
+Trondheim, Tromsø og Bodø fikk +350 til +1 016. Bergen var negativ i begge parene (−751, −469).
+Standardtest og uavhengig kontroll pågår.

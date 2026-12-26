@@ -19,3 +19,16 @@ Kjent fra før: robotene ved hyllene på hver side av midtgangen (`park1`) ga in
 Prosjektleder-økta mener krav 3 ikke gjelder. Raskere plukk kan endre når bilene drar og dermed antall ordrer, så vi er i tvil,
 og da skal testen kjøres. Den kjøres bare hvis krav 1 og 2 er bestått. Krav 4 (mot v6) måles av kontrolløkta.
 Alle par teller, og ingenting legges til etterpå.
+
+## Resultat 26.12: ikke bestått
+
+| Krav | Par | Diff | Bedre i | Utfall |
+|---|---:|---:|---:|---|
+| 1. Kopier samlet | 58 | +34 ± 114 | 33 | ikke bestått |
+| 9 spillere | 30 | −173 ± 166 | 14 | ikke bestått |
+| 5 spillere | 28 | +255 ± 147 | 19 | bestått |
+| 2. Blandet liga | 28 | +69 ± 169 | 17 | bestått |
+| 3. Felt av kandidaten | – | – | – | ikke kjørt, krav 1 falt |
+
+Tid ved kaia 19,7 → 18,5 tick og turer 58,1 → 60,3, men leverte 162,6 → 162,7 (kopier, 58 par). Uleverte 3,0 → 3,0, for sent 11,3 → 10,4.
+Hvert par står i `park_middle_pairs.csv`.

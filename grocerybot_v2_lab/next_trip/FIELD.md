@@ -32,3 +32,16 @@ Dette er ikke en godkjenning. Bytte krever fortsatt bekreftelse på nye seeds, u
 - I et felt av like lite kresne boter er det ingen påvist fordel. Regel 2 er ikke oppfylt.
 - Lærdom: en liga med bare kopier av ranked-boten belønner det å være annerledes enn kopiene. Den kan ikke brukes alene
   til å velge hvor kresen boten skal være. Blandet liga må ha vetorett.
+
+## Hvilken liga ligner på ranked?
+
+Ranked-tallene er fra DIAG i åtte kamplogger (17.–25.12). Simulatortallene er dagens ranked-bot i testsetet.
+
+| | Rivalenes krav i samme tikk som ordren kommer | Tapte kappløp for oss | Leverte per spiller |
+|---|---:|---:|---:|
+| Ranked, 8–9 spillere (7 kamper) | 64–97 %, median 92 % | 63–333, median 104 | 159–166 |
+| Blandet liga, 8 spillere | 74 % | 131 | 160 |
+| Kopiliga, 9 spillere | 94 % | 258 | 165 |
+
+Ranked varierer og ligger mellom de to ligaene, så en kandidat bør ikke tape i noen av dem. Forbehold: ranked-tallene er stort
+sett fra eldre, mer kresne versjoner av boten, som taper færre kappløp. DIAG teller alle krav rivalene vinner, simulatoren bare ordrer som ble levert.

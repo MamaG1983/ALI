@@ -1,0 +1,25 @@
+# Idéer som allerede er målt
+
+**Les denne før du foreslår noe nytt.** Samme idé er flere ganger blitt foreslått på nytt, sist samlet fordeling 26.12.
+± er standardfeil. Tallene er mot ranked-boten slik den var da testen ble kjørt, i simulatoren.
+
+| Idé | Status | Målt | Kilde |
+|---|---|---|---|
+| Hopp over ordrer en rival trolig vinner | Forkastet | Plass 2,29 → 2,71 og 2,64 (14 lobbyer). Mot Reference-boter +176 ± 224, ikke påvist | `KONTROLL.md`, 18.12 og 21.12 |
+| Velg bil etter hvem som vinner kappløpet | Forkastet | +8 ± 138 og −17 ± 256 (14 par hver) | grenen `cursor/race-aware-claim-fc0e` |
+| Plukk varer på forhånd / reservelager | Forkastet | −900 til −1 350, senere −217 ± 115 (48 par) med bedre styring | `KONTROLL.md`, `stock/README.md` |
+| Kø ved kaia (pitstopp) | Forkastet | +332 ± 122, så −173 ± 141 på nye seeds | grenen `cursor/dock-pitstop-c75f` |
+| Fordel ordrer på alle bilene samlet (`glob1`) | Forkastet | −143 ± 212 (rotasjonstest, 10 blokker, før «mindre kresen») | `next_trip/README.md` |
+| Bestill neste tur på hjemveien | I boten | Biler på vei hjem krever ordrer, og robotene begynner å plukke | `town_ai.py` |
+| Raskeste vei i tid, begge veier | I boten | Tar hensyn til trafikk og stengte veier | `Roads.fastest`, `routes` |
+| Rushbonus i ordrevalg og stopprekkefølge | I boten | Bonusen regnes ved ankomst | `points` |
+| Hold bilen igjen så den treffer rushtiden | Forkastet uten bygging | Tak: +12 per kamp med dagens pris på biltid, se under | `stock/rush_wait.py` |
+| Siste ordre må rekkes 8 tikk før slutt | Forkastet | −23 ± 84 | `next_trip/README.md` |
+| Gratis biltid på siste tur | Forkastet | −521 ± 79 | `next_trip/README.md` |
+| Trafikkstyring for robotene | I boten siden 24.12 | +1 192 ± 179 (29 par) | grenen `claude/robot-traffic` |
+
+## Rushtid (26.12)
+
+I 128 simulerte kamper med dagens bot leverer vi 27 % av ordrene i rushtiden, som er 24 % av kampen, og får 1 121 bonuspoeng.
+`rush_wait.py` flytter hver tur 0–30 tikk senere med fasit i hånd. Med 7 poeng per biltikk er gevinsten **+12 poeng per kamp**
+(± 1). Selv om ventingen var gratis, ville den vært +207 (± 7), altså under kravet på +300.

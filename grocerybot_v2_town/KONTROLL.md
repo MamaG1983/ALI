@@ -287,6 +287,11 @@ Under 30 par regnes derfor ikke som et tegn på noe.
 - **«Forsvar eget område» med 9 spillere** målte +335 ± 131 den 25.12, men −11 nå. Gevinsten var støy.
 - **Reservebilen:** de fleste nære ordrene som går til rivalen, går tapt fordi en ledig bil står hjemme
   og boten velger dem bort. Det er det samme «forsvar eget område» prøvde, og det ga ingenting.
+- **Velg bilen som vinner kampen om ordren:** motoren gir en omstridt ordre til bilen med kortest kjøretid
+  fra der den er nå (ikke fra butikken), så en bil på vei hjem kan vinne ordrer nær seg.
+  Målt med `ctdiag.py` (4 kamper, 9 spillere, kopiliga, seed 4301): vi vant 63–163 og tapte 113–385 slike kamper,
+  men bare 6–20 per kamp (snitt 11) kunne en annen ledig bil av oss ha vunnet. Taket er ~1 300 brutto,
+  og den andre bilen leverer senere. Ikke bygget.
 - **Allerede testet tidligere, ikke prøv igjen uten ny grunn:** krav mens bilen er på vei hjem (gjøres allerede),
   forhåndsplukk (−217 ± 115 over 48 par den 25.12) og raskere start (22.12).
 

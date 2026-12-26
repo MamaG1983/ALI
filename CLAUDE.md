@@ -34,10 +34,26 @@ Grocery Bot v2 (grocerybot.no), en ranked bot-konkurranse.
    - Kanseller ikke en kjøring som allerede står i «Meld på og spill ranked».
 
 ## Bevisstandard for strategiendringer
-- En endring i ranked-boten krever en **parret test i blandet liga**.
-  - Samme seeds for base og kandidat, mot ulike motstandere (lam-varianter, ReferenceBot, aggressiv).
-  - Rapporter differanse ± standardfeil og antall kamper.
-- Selvspill alene er ikke nok.
+- En endring i ranked-boten må bestå **alle** kravene under. Bot-økta kjører bekreftelsen, og kontrolløkta kjører
+  deretter en uavhengig kontroll på egne seeds. Kravene gjelder ikke sorteringen under utvikling.
+  Sortering med færre kamper kalles aldri «bestått».
+  1. **Kopiligaen** (rivalene er kopier av dagens ranked-bot): minst **+300 poeng og minst 2 SE** samlet,
+     og snittet er ikke under 0 med verken 5 eller 9 spillere.
+  2. **Blandet liga** (lam-varianter, ReferenceBot, aggressiv): snittet samlet er ikke under 0.
+  3. **Omvendt test**, når endringen påvirker hvilke eller hvor mange ordrer boten krever (f.eks. min_trip, min_gain,
+     lam, idle_relief, kravfiltre, og avgangsregler som endrer antall ordrer per tur; ved tvil kjøres testen):
+     alle rivalene er kopier av kandidaten. I det siste setet spiller kandidaten og dagens ranked-bot hver sin kamp
+     på samme seed. Snittet av kandidat minus dagens bot er ikke under 0.
+  4. **Uavhengig motstander**, måles bare av kontrolløkta: Oskar Strands v6 i alle rivalplassene. Snittet av kandidat
+     minus dagens ranked-bot er ikke under 0. Kamper der v6 melder feil, er ugyldige.
+     v6 brukes ikke til å velge eller tune kandidater.
+     Fil: `ai.py` i det offentlige repoet `Oskar-Strand/grocerybot`, commit `bfbd1b799d44bf27fa082db212f72adbc891b9d0`,
+     sha256 `787eaab2156ef4ccfa7931652e8c3d64712ae9dfd8b1135b0c8d9ebd87d44413`, kjørt med `GB_DETERMINISTIC=1`.
+     Kopien ligger ikke i dette repoet.
+  - Hvert krav måles med minst 28 par. Antall par, seeds og krav låses før målingen. Én kjøring på nye seeds.
+  - «Under 0» gjelder snittet, uansett standardfeil.
+  - Rapporter differanse ± standardfeil, antall par, andel levert i tide og uleverte ordrer ved slutt.
+  - Bare brukeren godkjenner bytte, merge og nettkamper.
 - Én ranked-kamp er støy (rating ±150 per kamp er sett). Ikke konkluder fra én kamp.
 - Les `grocerybot_v2_town/KONTROLL.md` før nye eksperimenter. Der står det som allerede er testet og forkastet.
 - Kjente funn:

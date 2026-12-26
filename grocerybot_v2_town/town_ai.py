@@ -769,6 +769,46 @@ class Policy:
         return acts
 
 
+class Fleets:
+    """What every player's trucks do, from the public truck status. Used by Diag only, never by the policy."""
+
+    def __init__(self):
+        self.now = {}                  # (player, truck) -> (docked?, since tick)
+        self.first = {}                # player -> first departure tick of each truck
+        self.dock = {}                 # player -> ticks at the dock between two trips
+        self.out = {}                  # player -> ticks from departure to return
+
+    def update(self, st):
+        tick = st["tick"]
+        for t in st["trucks"]:
+            pid, key, docked = t["owner"], (t["owner"], t["id"]), t["status"] == "docked"
+            was = self.now.get(key)
+            if was is not None and was[0] == docked:
+                continue
+            self.now[key] = (docked, tick)
+            if was is None:
+                self.first.setdefault(pid, {})
+            elif docked:
+                self.out.setdefault(pid, []).append(tick - was[1])
+            elif t["id"] not in self.first[pid]:
+                self.first[pid][t["id"]] = tick
+            else:
+                self.dock.setdefault(pid, []).append(tick - was[1])
+
+    def report(self, results, me, curve):
+        def avg(xs):
+            return f"{sum(xs) / len(xs):.1f}" if xs else "-"
+        for r in results:
+            pid = r["id"]
+            first, dock = sorted(self.first.get(pid, {}).values()), self.dock.get(pid, [])
+            trips = len(first) + len(dock)
+            sc = [0] + [curve[t].get(pid, 0) for t in (150, 300, 450) if t in curve] + [r["score"]]
+            name = " ".join(str(r.get("name")).split())
+            log(f"DIAG fleet #{r.get('placement')} {name}{' (us)' if pid == me else ''}: {r['score']} points, {r['delivered']} delivered,"
+                f" {trips} trips, {r['delivered'] / trips if trips else 0:.2f} per trip, dock {avg(dock)} ticks, out {avg(self.out.get(pid, []))} ticks,"
+                f" first departures {'/'.join(map(str, first)) or '-'}, gained per 150 ticks {'/'.join(str(b - a) for a, b in zip(sc, sc[1:]))}")
+
+
 class Diag:
     """Read-only match statistics, printed to stderr at game over. Never affects play:
     it runs after each reply is sent, and any error just switches it off."""
@@ -795,6 +835,7 @@ class Diag:
         self.win = Counter()           # (30-tick window, truck state) -> truck-ticks
         self.stay = {}                 # truck id -> [arrival, last new order, all picked]
         self.stays = []                # finished dock stays: (arrival, last new order, all picked, departure)
+        self.fleets = Fleets()         # the same for every player, from what the game shows of their trucks
 
     def bucket(self, secs):
         return sum(secs >= b for b in self.BUCKETS)
@@ -871,6 +912,12 @@ class Diag:
             sc = st.get("scores") or {}
             top = max((v for k, v in sc.items() if k != self.me), default=0)
             self.scores[tick + 1] = (sc.get(self.me, 0), top)
+        if self.fleets is not None:
+            try:
+                self.fleets.update(st)
+            except Exception as exc:  # keep the other statistics
+                log(f"DIAG fleets off: {exc!r}")
+                self.fleets = None
 
     def report(self, msg):
         def med(xs):
@@ -940,6 +987,8 @@ class Diag:
         res = msg.get("results") or []
         if res:
             log("DIAG results: " + "  ".join(f"{r.get('name')}: {r.get('delivered')} del/{r.get('onTime')} on time/{r.get('score')}" for r in res))
+            if self.fleets is not None:
+                self.fleets.report(res, self.me, self.curve)
 
 
 def main():

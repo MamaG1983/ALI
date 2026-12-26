@@ -9,11 +9,12 @@ wX (price of dock time as a share of lam), eta1 (loading estimate from robot pos
 glob1 (weigh every truck and order together), tripX (lowest value of a first trip), park1 (idle robots wait by the shelves), slackK (ticks a new order must arrive before the end), lastK (truck time is free when it comes home this late), aheadK (an empty truck this close to home always takes an order).
 S = scout/town_ai.py (a truck on its way home waits at a good corner). P = stock/town_ai.py (robots hold goods in reserve): stockK (units of each product), freeK (robots kept empty-handed),
 learn1 (corrects loading and trip times from its own trips), nearK (ticks before return that reserves are used), stayK (ticks a loaded truck waits), loadK (planned loading time). T = another candidate, OTHER=<its town_ai.py>.
+osk = the public bot from github.com/Oskar-Strand/grocerybot (v6, MIT), OSBOT=<its ai.py>; not copied into this repo.
 With no options N plays exactly like the ranked bot.
 Lobbies: mixed (8 seats, different rivals), m9 (9 seats, different rivals), 9 (8 copies of the ranked bot),
 f:VARIANT (every rival is a copy of VARIANT, 9 seats, 5 in Grimstad and Molde; f:base = copies of the ranked bot).
 """
-import json, os, re, sys
+import json, os, re, sys, types
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "order_value"))
@@ -59,8 +60,29 @@ def variant(name):
 _load, _shared = M.load, {}
 
 
+class Rival:
+    """Our interface around the public bot in the file OSBOT (its Bot class). A fault in it stops the match."""
+    def __init__(self, start):
+        if "m" not in _rival:
+            os.environ["GB_DETERMINISTIC"] = "1"
+            _rival["m"] = types.ModuleType("rival_bot")
+            exec(compile(Path(os.environ["OSBOT"]).read_text(), "rival_bot", "exec"), _rival["m"].__dict__)
+        self.bot = _rival["m"].Bot(start)
+
+    def act(self, state):
+        actions = self.bot.actions(state)
+        if getattr(self.bot, "errors", 0):
+            raise RuntimeError("the rival bot failed, see the traceback above")
+        return {"tick": state["tick"], "actions": actions}
+
+
+_rival = {}
+
+
 def load(name, i):
     """Free-flow road trees are the same for every bot in a town: compute them once per process."""
+    if name == "osk":
+        return types.SimpleNamespace(Policy=Rival)
     m = _load(name, i)
     tree, dijkstra = m.Roads.tree, m.Roads._dijkstra
     def key(r, *a):

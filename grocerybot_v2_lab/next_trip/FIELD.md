@@ -35,7 +35,7 @@ Dette er ikke en godkjenning. Bytte krever fortsatt bekreftelse på nye seeds, u
 
 ## Hvilken liga ligner på ranked?
 
-Ranked-tallene er fra DIAG i åtte kamplogger (17.–25.12). Simulatortallene er dagens ranked-bot i testsetet.
+Ranked-tallene er fra DIAG i åtte kamplogger (22.–25.12). Simulatortallene er dagens ranked-bot i testsetet.
 
 | | Rivalenes krav i samme tikk som ordren kommer | Tapte kappløp for oss | Leverte per spiller |
 |---|---:|---:|---:|

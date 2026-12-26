@@ -227,7 +227,8 @@ class Policy:
         self.dep_est = {}
         self.park_row = self.shop.h // 2
         sh = self.shop
-        self.park_cells = [(x, y) for y in (sh.h - 2, sh.h - 3) for x in range(1, sh.w - 1) if sh.free((x, y)) and (x, y) != sh.spawn]
+        # Idle robots wait in the middle aisle, close to every shelf (bottom rows before, 26.12)
+        self.park_cells = [(x, y) for y in (sh.h // 2,) for x in range(1, sh.w - 1) if sh.free((x, y)) and (x, y) != sh.spawn]
         self.park_key = tuple(sorted(self.park_cells))
         self.togo_cache = {}
 

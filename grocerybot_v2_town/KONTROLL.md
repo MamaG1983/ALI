@@ -184,3 +184,87 @@ Parret test mot forrige ranked-bot, blandet liga, seeds som ikke ble brukt i utv
 Dette retter funnet fra 21.12 om at bilene ikke venter på robotene: plukkingen er det meste av tiden ved kai.
 Ikke målt mot ekte ranked-motstandere. Én ranked-kamp er støy, så vurder boten over flere kamper.
 Tilbakerulling: revert denne PR-en, som setter både boten og hash-låsen tilbake.
+
+## 25.12.2026: «dra med én gang» (forkastet alene: strøk i kontrollen, PR #37)
+
+En bil der alle ordrene er ferdig lastet, drar med én gang. Før ventet den opptil 5 tick på flere ordre.
+Ellers er boten lik `00522e0`. Avgangsregler var «støy» 21.12, men det ble målt før trafikkstyringen,
+og nå blir bilene ferdig lastet tidligere.
+
+Parret test mot `bbf9e95` (samme strategi som `00522e0`), blandet liga, kravet låst før målingen:
+
+| Måling | Par | Diff | Standardfeil | Bedre i |
+|---|---:|---:|---:|---:|
+| 9 spillere, seeds 1451–1456 | 30 | +327 | 166 | 18 |
+| 5 spillere, seeds 1441–1445 | 35 | +312 | 166 | 24 |
+| **Samlet** | **65** | **+319** | **117** | **42** |
+| Kopiliga (8 × dagens bot), 9 spillere, seeds 1031–1040 (strategiøkta) | 30 | +208 | 142 | 15 |
+| Pilot, 9 spillere, Trondheim og Tromsø, seeds 1401–1406 (ikke med i kravet) | 12 | +818 | 225 | 11 |
+
+Med 9 spillere er Bergen (−129) og Tromsø (−97) negative, med 6 par per by. Med 5 spillere er Grimstad −337, med 5 par.
+Bilene kjører flere turer med færre ordre per tur (4,07 → 3,63 med 9 spillere), mens leverte ordre øker litt (184 → 187).
+Gevinsten er liten, akkurat over kravet på +300.
+
+Uavhengig kontroll i kontrolløkta, 130 par: **+165 ± 76**. Med 5 spillere +57 ± 88, med 9 spillere +292 ± 128.
+Grimstad var −379 ± 99. Kandidaten strøk, fordi kravet er +300.
+Svartid OK (maks 0,65 s mot 0,45 s). Den samme avgangsregelen inngår i «mindre kresen» (PR #41), som består den sammen med `min_trip` −80.
+
+## 25.12.2026: «forsvar eget område» (forkastet: strøk i standardtesten, PR #39)
+
+Bakgrunn: Måling i blandet liga med 9 spillere (seeds 1501–1504, én kamp per by) viste at rivalene tok
+20–49 % av ordrene der vår butikk er nærmest av alle butikkene, nesten alltid samme tick som ordren
+kom (medianalder 0). I 12–31 av tilfellene per kamp hadde vi en ledig bil, men krevde ikke.
+Å la en annen av våre biler kreve ville bare vunnet 4–10 av 110–300 tapte kappløp, fordi vi taper
+med 100–175 s i snitt. Det sporet er forkastet.
+
+Endringen: Etter den vanlige kravløkka krever boten hver åpen ordre der butikken vår er nærmest
+(`drive_seconds ≤ direct_seconds + 1`). Ordren legges på den ledige bilen der den passer best, så sant
+planverdien ikke synker med mer enn 40 poeng.
+
+Pilot (ikke del av kravet), 9 spillere, seeds 1511–1512, 8 par: +448 ± 243, bedre i 6/8.
+Trondheim, Tromsø og Bodø fikk +350 til +1 016. Bergen var negativ i begge parene (−751, −469).
+
+Standardtest (låst krav: minst +300 totalt, minst 2 SE, ikke negativ i noen lobbystørrelse), blandet liga, mot `00522e0`:
+
+| Lobby | Par | Diff | Bedre i |
+|---|---:|---:|---:|
+| 9 spillere (seeds 1521–1526, fem byer) | 30 | +335 ± 131 | 21 |
+| 5 spillere (seeds 1531–1535, sju byer) | 35 | +26 ± 126 | 20 |
+| **Alle** | **65** | **+168 ± 92** | **41** |
+
+Strøk. Totalen er under +300. Gevinsten finnes bare med 9 spillere, der rivalene tar mange av ordrene våre
+(147,9 tapte per kamp mot 34,2 med 5 spillere). Med 5 spillere er det lite å forsvare. Med 9 spillere var
+Trondheim −99 ± 424 (1 av 6 bedre). Piloten (+448) overvurderte, slik pilotene har gjort før.
+Kontrolløkta stoppet sin kontroll etter 76 av 130 par, da standardtesten hadde strøket. Delresultatet er bare beskrivende:
++29 ± 111 totalt. Med 9 spillere +238 ± 191 (34 par), med 5 spillere −140 ± 125 (42 par). Uleverte ordrer på slutten økte fra 3,7 til 4,5 per kamp.
+Byene byttet fortegn mellom de to målingene (Trondheim med 9 spillere: −99 hos oss, +695 i kontrollen; Tromsø +355 og −712), så byforskjellene er mest støy.
+Mulig oppfølging, ikke målt: slå passet på bare i store lobbyer. Det er en ny versjon og krever egen test.
+I kontrolløkta var «mindre kresen» +307 ± 110 over 76 par direkte mot denne.
+
+## 25.12.2026: «mindre kresen» (less-picky): bestått, byttet inn (PR #41, `0824e03`)
+
+Endringen er to tall i `town_ai.py` mot `00522e0`:
+- `min_trip` går fra 0 til −80. En tom bil tar da også en svakere første ordre, og flere følger vanligvis etter.
+- En ferdig lastet bil kjører straks i stedet for å vente 5 tikk.
+
+Fil-sha256 `3f20980f…`. Kandidaten kommer fra bot-økta og er dokumentert i `grocerybot_v2_lab/next_trip/` (PR #40).
+
+Låst krav: minst +300 totalt, minst 2 SE, ikke negativ i noen lobbystørrelse, deretter uavhengig kontroll.
+
+| Måling (blandet liga, mot `00522e0`) | Par | Totalt | 9 spillere | 5 spillere |
+|---|---:|---:|---:|---:|
+| Standardtest, bot-økta (seeds 2201–) | 80 | +506 ± 96 | +667 ± 141 | +389 ± 142 (Grimstad, Molde) |
+| **Uavhengig kontroll, kontrolløkta** | **130** | **+306 ± 88** | **+507 ± 135** | **+133 ± 111** |
+| Ekstra test, prosjektleder-økta (seeds 1541–1546, 1551–1554) | 58 | +502 ± 115 | +567 ± 138 | +432 ± 189 |
+
+- Bot-økta målte også 8 spillere: +424 ± 193 over 30 par.
+- Kontrollen målte svartid med ekte budsjett: maks 0,75 s mot 0,60 s. Grensen er 2 s.
+- Direkte mot «forsvar eget område» (PR #39) var kandidaten +307 ± 110 over 76 par.
+
+Svakheter:
+- **Grimstad er negativ i alle målinger.** Kontrollen ga −429 ± 272 (2 av 10 bedre), den ekstra testen −626 ± 576, og «dra med én gang» alene ga −379 i går.
+- **Flere ordrer er uleverte på slutten:** 3,5 → 4,3 per kamp i kontrollen.
+- Kontrollen besto så vidt (+306 mot kravet +300). Den sanne gevinsten kan være under +300. Med 9 spillere er den derimot stabil i alle tre målingene (+507 til +667).
+- Motstanderne er våre egne varianter og ReferenceBot, ikke de ekte rivalene. Én ranked-kamp er støy.
+
+Tilbakerulling: revert bytte-PR-en. Den setter både boten og hash-låsen tilbake.

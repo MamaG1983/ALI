@@ -42,3 +42,15 @@ To kandidater, én om gangen mot ranked-boten (`base`), samme seeds:
 
 Ingen nådde +150, så bekreftelsen er ikke kjørt. En liten gevinst av `learn1` er ikke utelukket, men den er heller ikke påvist.
 Den forrige målingen av `eta1` (+350 ± 265) holdt ikke.
+
+## Er lastetid fra robotposisjoner mer presis? (låst før kjøring 26.12)
+
+`eta1` ble bare målt i poeng, aldri i presisjon. Den bruker dessuten faktisk avstand bare for roboter som har en oppgave.
+`load_error.py` skriver ned tre anslag i samme øyeblikk i ranked-botens egne kamper, uten å endre spillet: `now` (dagens),
+`eta1` og `walk` (hver robot følges fra der den står, gjennom oppgaven og videre til neste varer).
+Fasit er når alle ordrene i bilens kø på det tidspunktet er lastet.
+
+- Seed 3601 gir den faste korreksjonen (snittbommen), seed 3602 er testen. Alle sju byer, alle seter.
+- **Klart mer presis** = snittbommen uten fortegn er minst 20 % lavere enn for `now` etter fast korreksjon, i alt og i minst fem byer.
+- En regresjon på alle tallene boten har, viser omtrent hvor mye som i det hele tatt kan forutses. Den er bare til diagnose.
+- Klart mer presis `walk` gir en ny kandidat til sortering. Ellers legges lastetid bort.

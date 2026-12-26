@@ -1,0 +1,60 @@
+{
+  "base_commit": "4c61071571a64686b8a33aa0b969bb1753727a97",
+  "python": "3.12.14",
+  "pythonhashseed": null,
+  "difficulty": "medium",
+  "ticks": 600,
+  "seat": 0,
+  "max_concurrent_matches": 2,
+  "cpu_max": "200000 100000",
+  "used_seeds": [
+    611,
+    612,
+    613,
+    614
+  ],
+  "files": {
+    "baseline": {
+      "path": "grocerybot_v2_town/town_ai.py",
+      "sha256": "7e8cb8e35305b6e4f3fc6fe8d995ef20a0c3eec06a8e045fbc1bd5352b52bfb6"
+    },
+    "candidate": {
+      "path": "grocerybot_v2_lab/loading/town_ai_walk_distance.py",
+      "sha256": "6f11f8c87dabb3ea93a0647f800b13c6cbd45214e95494d243470df6ddd3da08"
+    },
+    "engine_archive": {
+      "path": "/workspace/tools/grocerybot.pyz",
+      "sha256": "974111109173084a99ad628aba794b55d9f0e6967f1af8d8ec11817010da719d"
+    },
+    "trondheim_map": {
+      "path": "/workspace/client/public/data/towns/trondheim/map.json",
+      "sha256": "65ba603c3c71b47254bbcddf32c03376a3a842deea34fc672bbc9e7b2dedf8e4"
+    },
+    "oslo_map": {
+      "path": "/workspace/client/public/data/towns/oslo/map.json",
+      "sha256": "65ac1352e205b20da40cad5fa2a0c069db1cd0899005dddac4d84fc84b371d39"
+    }
+  },
+  "league": "mixed",
+  "opponent_cycle": [
+    {
+      "policy": "baseline",
+      "lam": 7,
+      "min_gain": 0
+    },
+    {
+      "policy": "baseline",
+      "lam": 6,
+      "min_gain": 0
+    },
+    {
+      "policy": "ReferenceBot"
+    },
+    {
+      "policy": "baseline",
+      "lam": 3,
+      "min_gain": -40
+    }
+  ],
+  "mode": "in_process_with_loading_probe"
+}

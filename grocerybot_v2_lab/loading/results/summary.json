@@ -1,0 +1,70 @@
+{
+  "overall": {
+    "pairs": 4,
+    "mean_score_diff": -704.25,
+    "standard_error": 343.48978029435847,
+    "wins": 1,
+    "ties": 0,
+    "mean_delivered_diff": -5
+  },
+  "by_players": {
+    "5": {
+      "pairs": 2,
+      "mean_score_diff": -720,
+      "standard_error": 105.0,
+      "wins": 0,
+      "ties": 0,
+      "mean_delivered_diff": -4.5
+    },
+    "9": {
+      "pairs": 2,
+      "mean_score_diff": -688.5,
+      "standard_error": 834.5,
+      "wins": 1,
+      "ties": 0,
+      "mean_delivered_diff": -5.5
+    }
+  },
+  "pair_deltas": [
+    {
+      "town": "oslo",
+      "seed": 612,
+      "players": 9,
+      "league": "mixed",
+      "seat": 0,
+      "home": 6700880367,
+      "score_diff": -1523,
+      "delivered_diff": -14
+    },
+    {
+      "town": "oslo",
+      "seed": 614,
+      "players": 9,
+      "league": "mixed",
+      "seat": 0,
+      "home": 3413205826,
+      "score_diff": 146,
+      "delivered_diff": 3
+    },
+    {
+      "town": "trondheim",
+      "seed": 611,
+      "players": 5,
+      "league": "mixed",
+      "seat": 0,
+      "home": 1767723503,
+      "score_diff": -825,
+      "delivered_diff": -5
+    },
+    {
+      "town": "trondheim",
+      "seed": 613,
+      "players": 5,
+      "league": "mixed",
+      "seat": 0,
+      "home": 1767723503,
+      "score_diff": -615,
+      "delivered_diff": -4
+    }
+  ]
+}

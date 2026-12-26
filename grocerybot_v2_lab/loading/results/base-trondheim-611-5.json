@@ -1,0 +1,120 @@
+{
+  "bot": "grocerybot_v2_town/town_ai.py",
+  "bot_sha256": "7e8cb8e35305b6e4f3fc6fe8d995ef20a0c3eec06a8e045fbc1bd5352b52bfb6",
+  "town": "trondheim",
+  "seed": 611,
+  "players": 5,
+  "league": "mixed",
+  "seat": 0,
+  "home": 1767723503,
+  "score": 22829,
+  "delivered": 186,
+  "on_time": 131,
+  "rank": 2,
+  "score60": 736,
+  "max_act_seconds": 0.29965147500001876,
+  "act_over_750ms": 0,
+  "runtime_seconds": 183.376957522,
+  "rejected": {
+    "Contested claim won by another action": 34
+  },
+  "profile": {
+    "robot_slots": {
+      "all": {
+        "idle_no_demand": 2000,
+        "shelf_move": 4068,
+        "shelf_stalled": 183,
+        "shelf_pick": 1009,
+        "bay_move": 5759,
+        "bay_stalled": 310,
+        "bay_load": 379,
+        "idle_missing": 9841,
+        "wait_return": 451
+      },
+      "first60": {
+        "idle_no_demand": 120,
+        "shelf_move": 839,
+        "shelf_stalled": 113,
+        "shelf_pick": 129,
+        "bay_move": 654,
+        "bay_stalled": 28,
+        "bay_load": 47,
+        "idle_missing": 470
+      }
+    },
+    "truck_ticks": {
+      "all": {
+        "empty": 18,
+        "loading": 896,
+        "no_assigned_robot": 29,
+        "all_missing_in_robot_inventory": 434,
+        "loaded": 91,
+        "last_item": 9
+      },
+      "first60": {
+        "empty": 8,
+        "loading": 223,
+        "no_assigned_robot": 24,
+        "all_missing_in_robot_inventory": 59,
+        "loaded": 10
+      }
+    },
+    "stages": {
+      "claim_first": {
+        "mean": 13.079365079365079,
+        "n": 189
+      },
+      "first_ready": {
+        "mean": 11.470899470899472,
+        "n": 189
+      },
+      "ready_dispatch": {
+        "mean": 3.8835978835978837,
+        "n": 189
+      },
+      "dispatch_deliver": {
+        "mean": 25.32451846129032,
+        "n": 186
+      },
+      "claim_ready": {
+        "mean": 24.55026455026455,
+        "n": 189
+      },
+      "estimate_error": {
+        "mean": 5.183758784181401,
+        "n": 189
+      }
+    },
+    "early_claim_stages": {
+      "claim_first": {
+        "mean": 18.130434782608695,
+        "n": 23
+      },
+      "first_ready": {
+        "mean": 12.478260869565217,
+        "n": 23
+      },
+      "ready_dispatch": {
+        "mean": 6.217391304347826,
+        "n": 23
+      },
+      "dispatch_deliver": {
+        "mean": 26.047546636956522,
+        "n": 23
+      },
+      "claim_ready": {
+        "mean": 30.608695652173914,
+        "n": 23
+      },
+      "estimate_error": {
+        "mean": 8.18840579710145,
+        "n": 23
+      }
+    },
+    "trips": 46,
+    "orders_per_trip": 4.108695652173913,
+    "first_depart_tick": 32,
+    "shelf_distance_minus_manhattan": 0.11444866920152091,
+    "shelf_target_observations": 5260
+  }
+}

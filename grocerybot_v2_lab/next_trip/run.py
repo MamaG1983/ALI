@@ -8,7 +8,7 @@ gainX (smallest value of a booked order), shareX (share of the drive the first b
 wX (price of dock time as a share of lam), eta1 (loading estimate from robot positions), idleK (ticks a loaded truck waits),
 glob1 (weigh every truck and order together), tripX (lowest value of a first trip), park1 (idle robots wait by the shelves), slackK (ticks a new order must arrive before the end), lastK (truck time is free when it comes home this late), aheadK (an empty truck this close to home always takes an order).
 S = scout/town_ai.py (a truck on its way home waits at a good corner). P = stock/town_ai.py (robots hold goods in reserve): stockK (units of each product), freeK (robots kept empty-handed),
-nearK (ticks before return that reserves are used), stayK (ticks a loaded truck waits), loadK (planned loading time). T = another candidate, OTHER=<its town_ai.py>.
+learn1 (corrects loading and trip times from its own trips), nearK (ticks before return that reserves are used), stayK (ticks a loaded truck waits), loadK (planned loading time). T = another candidate, OTHER=<its town_ai.py>.
 With no options N plays exactly like the ranked bot.
 Lobbies: mixed (8 seats, different rivals), m9 (9 seats, different rivals), 9 (8 copies of the ranked bot).
 """
@@ -36,6 +36,7 @@ KEY = {"stock": ("self.stock = 0 ", "self.stock = {:.0f} "), "free": ("self.stoc
        "share": ("self.pre_share = 0.5 ", "self.pre_share = {} "),
        "w": ("self.wait_cost = 0.0 ", "self.wait_cost = {} "), "eta": ("self.real_eta = False ", "self.real_eta = bool({}) "),
        "glob": ("self.global_claims = False ", "self.global_claims = bool({}) "), "ahead": ("self.ahead = 20 ", "self.ahead = {} "),
+       "learn": ("self.learn = 0 ", "self.learn = {:.0f} "),
        "idle": ("self.idle_wait = 5 ", "self.idle_wait = {:.0f} "),
        "lam": ("self.lam = 7.0 ", "self.lam = {} ")}
 

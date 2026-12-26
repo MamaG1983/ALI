@@ -217,6 +217,11 @@ class Policy:
         self.margin = 4
         self.pick_eta = 12
         self.pick_rate = 3.0
+        self.real_eta = False     # loading estimate from where the robots actually are
+        self.fin = {}
+        self.learn = 0            # 1 = correct loading and trip times from this match's own trips
+        self.fix_load, self.fix_trip = (-3.0, 1.8) if self.learn else (0.0, 0.0)   # start: averages over 46 shops (time_error.py)
+        self.guess, self.sent = {}, {}
         self.robot_cost = 0.3     # weight of robot time against truck time when handing out picks
         self.arrive = {}
         self.backlog = 0
@@ -297,7 +302,7 @@ class Policy:
             node = o["node"]
             arr.append(t)
             pts += self.points(o, t) if t < self.ticks - 1 else -50
-        t += self.leg(node, self.home, rush)
+        t += self.leg(node, self.home, rush) + self.fix_trip
         return pts, t - depart, arr
 
     def best_order(self, seq, depart, orders):
@@ -350,6 +355,11 @@ class Policy:
                 avail[t["id"]] = None
 
         self.arrive = {k: v for k, v in avail.items() if v is not None}
+        if self.learn:
+            for t in trucks:
+                if t["status"] == "docked" and t["id"] in self.sent:
+                    t0, T = self.sent.pop(t["id"])
+                    self.fix_trip += 0.05 * (tick - t0 - T)          # T already holds the correction so far
 
         # Ready estimate per queued order.
         carried = Counter()
@@ -367,6 +377,8 @@ class Policy:
                     continue
                 backlog += len(o["items_required"]) - len(o["items_delivered"])
                 eta[oid] = max(avail[t["id"]], tick + 5 + backlog / self.pick_rate) + 2
+                if self.real_eta and t["id"] in self.fin:
+                    eta[oid] = max(avail[t["id"]] + 1, self.fin[t["id"]]) + 2
         self.backlog = backlog
 
         def ready_est(o):
@@ -409,6 +421,10 @@ class Policy:
                 actions.append({"type": "dispatch", "truck": t["id"], "stops": seq})
                 dispatched.add(t["id"])
                 plans.pop(t["id"], None)
+                if self.learn:
+                    self.sent[t["id"]] = (tick, T)
+                    if t["id"] in self.guess:
+                        self.fix_load += 0.05 * (tick - self.guess.pop(t["id"]))
                 for oid in waiting:
                     if not orders[oid]["items_delivered"]:
                         actions.append({"type": "unassign", "order": oid, "truck": t["id"]})
@@ -428,9 +444,11 @@ class Policy:
             if not pool:
                 break
             dep0 = p["dep"]
+            if self.learn and p["seq"]:
+                dep0 = max(self.arrive[tid], dep0 + self.fix_load)
 
             def dep_with(extra):
-                return max(dep0, tick + self.load_eta + (self.backlog + extra) / self.pick_rate)
+                return max(dep0, tick + self.load_eta + (self.backlog + extra) / self.pick_rate + self.fix_load)
 
             seq = list(p["seq"])
             base = self.value(seq, dep0, orders) if seq else 0.0
@@ -476,6 +494,7 @@ class Policy:
                 actions.append({"type": "claim", "order": oid, "truck": tid})
                 taken.add(oid)
             p["seq"] = seq
+            self.guess[tid] = dep_with(extra)
 
         # ---- shop robots ----
         self.claiming = {}
@@ -727,6 +746,16 @@ class Policy:
             self.assign(sorted(new, key=lambda k: prio[k]), {tid: Counter(c) for tid, c in new.items()}, bots, free, prio, tick)
             for tid, c in new.items():
                 need[tid] = need.get(tid, Counter()) + c
+        if self.real_eta:
+            self.fin = {}
+            for tid in order_t:
+                rest = sum(max(0, n) for n in remaining[tid].values())
+                self.fin[tid] = tick + 7 + rest / self.pick_rate if rest else tick
+            for bid, task in self.tasks.items():
+                legs = tuple(tuple(cells) for i, _ in task["picks"] for lst in self.shop.by_type.values() for iid, cells in lst if iid == i)
+                steps = self.to_go(legs + (tuple(self.shop.bays[task["truck"]]),)).get(tuple(bots[bid]["position"]), 40)
+                if task["truck"] in self.fin:
+                    self.fin[task["truck"]] = max(self.fin[task["truck"]], tick + steps / 2)
         self.restock = self.fill_stock(bots, free) if self.stock else {}
         if self.stock and self.follow:
             by = [tid for tid in order_t if not prio[tid][0] or self.arrive.get(tid, 1e9) - tick <= 15]

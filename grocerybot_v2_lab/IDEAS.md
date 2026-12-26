@@ -23,6 +23,7 @@
 | Enda mindre kresen (`min_trip` −240 eller −400, også med `min_gain` −20) | Forkastet | −662 ± 195, −792 ± 189 og −942 ± 224 i blandet liga (28 par hver). Vant bare mot kopier av ranked-boten | `next_trip/FIELD.md` |
 | Bytt til opplegget i Oskar Strands v6 (samlet fordeling, tom bil tar alltid en ordre, plukk rett før bilen er inne) | Forkastet | −973 til −1 810 i tre lobbyer (57 par) | `next_trip/RIVAL.md` |
 | Ledige roboter venter i midtgangen (`h // 2`) | Forkastet | +34 ± 114 mot kopier (58 par), +69 ± 169 blandet (28) | `next_trip/PARK_MIDDLE.md` |
+| Lastetid ved å følge hver robot (`walk`) | Lagt bort | Bommer 18 % mindre enn dagens anslag, kravet var 20 %; ikke spilt | `stock/TIME.md` |
 | Trafikkstyring for robotene | I boten siden 24.12 | +1 192 ± 179 (29 par) | grenen `claude/robot-traffic` |
 
 ## Rushtid (26.12)

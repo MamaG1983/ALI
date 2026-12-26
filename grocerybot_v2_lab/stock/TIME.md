@@ -54,3 +54,17 @@ Fasit er når alle ordrene i bilens kø på det tidspunktet er lastet.
 - **Klart mer presis** = snittbommen uten fortegn er minst 20 % lavere enn for `now` etter fast korreksjon, i alt og i minst fem byer.
 - En regresjon på alle tallene boten har, viser omtrent hvor mye som i det hele tatt kan forutses. Den er bare til diagnose.
 - Klart mer presis `walk` gir en ny kandidat til sortering. Ellers legges lastetid bort.
+
+### Resultat 26.12: mer presist, men under grensen
+
+14 kamper, 6 742 anslag til korreksjonen og 6 665 i testen. Snittbom i tikk etter fast korreksjon (`load_error_report.py`):
+
+| | `now` | `eta1` | `walk` | regresjon |
+|---|---:|---:|---:|---:|
+| Alle | 3,82 | 3,46 (−10 %) | 3,13 (−18 %) | 2,80 (−27 %) |
+| Bilen står ved kaia | 3,91 | 3,75 (−4 %) | 3,28 (−16 %) | 2,83 (−28 %) |
+| Bilen er på vei hjem | 3,67 | 2,96 (−19 %) | 2,87 (−22 %) | 2,75 (−25 %) |
+
+`walk` er bedre enn `now` i 54 av 55 butikker, men bare tre av sju byer (Bergen, Grimstad, Molde) når 20 %. **Kravet er ikke nådd**, og lastetid legges bort.
+Gevinsten er 0,7 tikk per anslag. `eta1` var også mer presis enn dagens og ga ikke poeng (−182 ± 203).
+Den gamle bommen på 5,2 tikk målte noe annet: siste krav → avgang, ikke når varene er lastet.

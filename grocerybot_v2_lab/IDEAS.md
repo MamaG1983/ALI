@@ -18,6 +18,7 @@
 | Gratis biltid på siste tur | Forkastet | −521 ± 79 | `next_trip/README.md` |
 | Lær laste- og turtid av egne turer (`learn1`) | Forkastet | +55 ± 154 (24 par), under kravet på +150 | `stock/TIME.md` |
 | Lastetid ut fra hvor robotene står (`eta1`) | Forkastet | −182 ± 203 (24 par) mot dagens bot, +350 ± 265 (10 par) mot den forrige | `stock/TIME.md` |
+| Rett kjøretiden når veier er stengt | Forkastet uten bygging | Turene varte 1,065 × anslått tid med stengt vei (129 turer), 1,075 × uten (1 073 turer utenom rush) | Meldt av økta «Grocerybot v2 AI» 26.12, 42 kamper, seeds 3101–3106, ikke kontrollert her |
 | Trafikkstyring for robotene | I boten siden 24.12 | +1 192 ± 179 (29 par) | grenen `claude/robot-traffic` |
 
 ## Rushtid (26.12)

@@ -54,6 +54,10 @@ Grocery Bot v2 (grocerybot.no), en ranked bot-konkurranse.
 
 ## Hooks
 `.claude/hooks/protect_ranked.py` gjør tre ting:
-- Den blokkerer push til ranked-grenen.
-- Den spør før merge og før endring av bot-, hash- og workflow-filer.
+- Den blokkerer push til ranked-grenen, også `git push origin HEAD`, `git -C` og skriving via `gh api`.
+- Den spør før merge, før endring av bot-, hash- og workflow-filer (også fra skallet: `sed -i`, `cp`, `git apply`, `>`),
+  og før en ekte ranked-kamp startes (`practice=false` eller rerun).
 - Etter slike endringer sjekker den at `town_ai.py` kompilerer og at hash-låsen stemmer. Dette er bare en advarsel.
+
+Hooken fanger feil, den er ikke en sikker sperre: en skriptfil som pusher eller endrer boten, blir ikke sett.
+Endrer du hooken, kjør `python3 .claude/hooks/test_protect_ranked.py`.

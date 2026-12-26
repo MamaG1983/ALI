@@ -10,7 +10,8 @@ glob1 (weigh every truck and order together), tripX (lowest value of a first tri
 S = scout/town_ai.py (a truck on its way home waits at a good corner). P = stock/town_ai.py (robots hold goods in reserve): stockK (units of each product), freeK (robots kept empty-handed),
 learn1 (corrects loading and trip times from its own trips), nearK (ticks before return that reserves are used), stayK (ticks a loaded truck waits), loadK (planned loading time). T = another candidate, OTHER=<its town_ai.py>.
 With no options N plays exactly like the ranked bot.
-Lobbies: mixed (8 seats, different rivals), m9 (9 seats, different rivals), 9 (8 copies of the ranked bot).
+Lobbies: mixed (8 seats, different rivals), m9 (9 seats, different rivals), 9 (8 copies of the ranked bot),
+f:VARIANT (every rival is a copy of VARIANT, 9 seats, 5 in Grimstad and Molde; f:base = copies of the ranked bot).
 """
 import json, os, re, sys
 from pathlib import Path
@@ -83,6 +84,8 @@ M.load = load
 
 
 def rivals(cfg, town):
+    if cfg.startswith("f:"):
+        return [cfg[2:]] * (4 if town in M.SMALL else 8)
     return M.RIV + ["base"] if cfg == "m9" else _rivals(cfg, town)
 
 
@@ -93,7 +96,7 @@ if __name__ == "__main__":
     out, seeds, towns, names, cfg = sys.argv[1:6]
     TW = "bergen bodo grimstad molde oslo tromso trondheim".split() if towns == "all" else towns.split(",")
     done = {(r["cand"], r["cfg"], r["town"], r["seed"]) for r in map(json.loads, open(out))} if os.path.exists(out) else set()
-    jobs = [(m, g, t, int(s)) for s in seeds.split(",") for t in TW for g in cfg.split(",") for m in names.split(",") if g == "mixed" or t not in M.SMALL]
+    jobs = [(m, g, t, int(s)) for s in seeds.split(",") for t in TW for g in cfg.split(",") for m in names.split(",") if g == "mixed" or g.startswith("f:") or t not in M.SMALL]
     with Pool(int(os.environ.get("JOBS", 4))) as pool, open(out, "a") as f:
         for r in pool.imap_unordered(M.play, [j for j in jobs if j not in done], chunksize=1):
             f.write(json.dumps(r) + "\n"); f.flush()

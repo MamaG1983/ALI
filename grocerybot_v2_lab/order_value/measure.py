@@ -43,11 +43,13 @@ def variant(name):
         if part == "now":           # claude/depart-now: leave as soon as everything claimed is loaded
             rep(WAIT, "            elif not waiting:\n                go = True   # fully loaded: leave now (waiting 5 ticks for more orders cost points, 24.12)\n")
             continue
-        kind, x = re.fullmatch(r"(lam|mu|gain|ms)(-?[\d.]+)", part).groups()
+        kind, x = re.fullmatch(r"(lam|mu|gain|ms|trip)(-?[\d.]+)", part).groups()
         if kind == "lam":
             rep("self.lam = 7.0 ", f"self.lam = {float(x)} ")
         elif kind == "gain":
             rep("self.min_gain = 0.0", f"self.min_gain = {float(x)}")
+        elif kind == "trip":
+            rep("self.min_trip = -80.0 ", f"self.min_trip = {float(x)} ")
         elif kind == "mu":
             cost = f"{float(x)} * sum(len(orders[q]['items_required']) for q in %s)"
             rep(B, B.replace("self.lam * T", "self.lam * T - " + cost % "seq", 1))

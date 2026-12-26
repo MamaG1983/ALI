@@ -34,10 +34,16 @@ Grocery Bot v2 (grocerybot.no), en ranked bot-konkurranse.
    - Kanseller ikke en kjøring som allerede står i «Meld på og spill ranked».
 
 ## Bevisstandard for strategiendringer
-- En endring i ranked-boten krever en **parret test i blandet liga**.
-  - Samme seeds for base og kandidat, mot ulike motstandere (lam-varianter, ReferenceBot, aggressiv).
-  - Rapporter differanse ± standardfeil og antall kamper.
-- Selvspill alene er ikke nok.
+- En endring i ranked-boten må bestå **alle tre** kravene (godkjent av brukeren 26.12.2026):
+  1. **Kopiligaen:** minst **+300 og minst 2 SE**, kandidat mot base (dagens ranked-bot),
+     der de andre setene er kopier av basen. Kopiligaen er lobby «9» i `grocerybot_v2_lab/next_trip/run.py`.
+  2. **Ikke negativ** med 5 eller 9 spillere.
+  3. **Ikke negativ samlet i blandet liga** (lam-varianter, ReferenceBot, aggressiv).
+  - Samme seeds for base og kandidat. Rapporter differanse ± standardfeil, antall par,
+    andel levert i tide og uleverte ordre ved slutt.
+  - Grunn: den blandede ligaen var for snill. Den gamle boten fikk 22 301 der,
+    mot 19 855 i en lobby med 9 like boter og 19 651 i ekte ranked.
+- Selvspill alene er ikke nok. Kopiligaen teller bare sammen med de to andre kravene.
 - Én ranked-kamp er støy (rating ±150 per kamp er sett). Ikke konkluder fra én kamp.
 - Les `grocerybot_v2_town/KONTROLL.md` før nye eksperimenter. Der står det som allerede er testet og forkastet.
 - Kjente funn:

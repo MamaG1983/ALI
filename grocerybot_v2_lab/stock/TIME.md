@@ -25,3 +25,20 @@ To kandidater, én om gangen mot ranked-boten (`base`), samme seeds:
    Går videre bare med minst +150 i snitt over de 24 parene.
 2. **Bekreftelse** på nye seeds (3421 og oppover): minst +300, minst 2 standardfeil, ikke negativ i noen lobby.
    Ingen par mer enn 30 % under ranked-boten uten at kampen er undersøkt.
+
+## Resultat 26.12: begge strøk i sorteringen
+
+72 kamper, 24 par per kandidat. Hvert par står i `time_pairs.csv`.
+
+| Lobby | Par | `learn1` | `eta1` |
+|---|---:|---:|---:|
+| Blandet, 8 spillere | 10 | +125 ± 207 | −481 ± 298 |
+| Blandet, 5 spillere | 4 | +115 ± 555 | +89 ± 528 |
+| Kopier, 9 spillere | 10 | −38 ± 243 | +8 ± 331 |
+| **Alle** | **24** | **+55 ± 154** | **−182 ± 203** |
+| 95 % intervall for snittet | | −247 til +337 | −558 til +224 |
+| Bedre i | | 14 av 24 | 8 av 24 |
+| Leverte ordrer | | 176,5 → 177,2 | 176,5 → 175,4 |
+
+Ingen nådde +150, så bekreftelsen er ikke kjørt. En liten gevinst av `learn1` er ikke utelukket, men den er heller ikke påvist.
+Den forrige målingen av `eta1` (+350 ± 265) holdt ikke.

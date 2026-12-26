@@ -16,6 +16,8 @@
 | Hold bilen igjen så den treffer rushtiden | Forkastet uten bygging | Tak: +12 per kamp med dagens pris på biltid, se under | `stock/rush_wait.py` |
 | Siste ordre må rekkes 8 tikk før slutt | Forkastet | −23 ± 84 | `next_trip/README.md` |
 | Gratis biltid på siste tur | Forkastet | −521 ± 79 | `next_trip/README.md` |
+| Lær laste- og turtid av egne turer (`learn1`) | Forkastet | +55 ± 154 (24 par), under kravet på +150 | `stock/TIME.md` |
+| Lastetid ut fra hvor robotene står (`eta1`) | Forkastet | −182 ± 203 (24 par) mot dagens bot, +350 ± 265 (10 par) mot den forrige | `stock/TIME.md` |
 | Trafikkstyring for robotene | I boten siden 24.12 | +1 192 ± 179 (29 par) | grenen `claude/robot-traffic` |
 
 ## Rushtid (26.12)

@@ -1,0 +1,28 @@
+name: Grocery Bot toppliste
+on:
+  # Manual only. Reads the standing with GET requests and never checks in or plays,
+  # so it cannot take the ranked seat from grocerybot-ranked.yml.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: grocerybot-leaderboard
+  cancel-in-progress: false
+
+jobs:
+  leaderboard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Hent plassering (bare tall, ingen navn)
+        env:
+          GROCERYBOT_API_KEY: ${{ secrets.GROCERYBOT_API_KEY }}
+        run: python3 -u .github/scripts/leaderboard.py

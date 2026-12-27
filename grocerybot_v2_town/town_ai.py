@@ -836,6 +836,12 @@ class Diag:
         self.stay = {}                 # truck id -> [arrival, last new order, all picked]
         self.stays = []                # finished dock stays: (arrival, last new order, all picked, departure)
         self.fleets = Fleets()         # the same for every player, from what the game shows of their trucks
+        self.sites = {}                # player id -> (shop site id, home node): the site explains most of the spread between equal bots
+        try:
+            site_of = {s["node"]: s.get("id", "?") for s in (start.get("map") or {}).get("shops") or [] if isinstance(s, dict) and "node" in s}
+            self.sites = {pid: (site_of.get(node, "?"), node) for pid, node in (start.get("shops") or {}).items()}
+        except Exception:
+            self.sites = {}
 
     def bucket(self, secs):
         return sum(secs >= b for b in self.BUCKETS)
@@ -989,6 +995,10 @@ class Diag:
             log("DIAG results: " + "  ".join(f"{r.get('name')}: {r.get('delivered')} del/{r.get('onTime')} on time/{r.get('score')}" for r in res))
             if self.fleets is not None:
                 self.fleets.report(res, self.me, self.curve)
+            if self.sites:
+                log(f"DIAG sites ({self.town}): " + "  ".join(
+                    f"#{r.get('placement')} {' '.join(str(r.get('name')).split())}{' (us)' if r.get('id') == self.me else ''}:"
+                    f" {self.sites.get(r.get('id'), ('?', '?'))[0]} (node {self.sites.get(r.get('id'), ('?', '?'))[1]})" for r in res))
 
 
 def main():

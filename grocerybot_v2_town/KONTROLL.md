@@ -292,6 +292,11 @@ Under 30 par regnes derfor ikke som et tegn på noe.
   Målt med `ctdiag.py` (4 kamper, 9 spillere, kopiliga, seed 4301): vi vant 63–163 og tapte 113–385 slike kamper,
   men bare 6–20 per kamp (snitt 11) kunne en annen ledig bil av oss ha vunnet. Taket er ~1 300 brutto,
   og den andre bilen leverer senere. Ikke bygget.
+- **Ordrer rivalen vant, men som en ledig bil av oss ville vunnet** (`ctdiag2.py`, samme 4 kamper):
+  16–54 per kamp (snitt ~35), hvorav ~25 under 400 s fra butikken vår. Boten valgte dem bort selv.
+  «Forsvar eget område» tvang inn slike ordrer og ga ingenting, så taket er ikke en reell gevinst.
+- **Tidsbudsjettet binder ikke:** `act` brukte maks 0,023 s per tick i en hel kamp med 9 spillere
+  (snitt 0,002 s), og kravløkka brøt aldri på budsjettet. Raskere kode gir ikke bedre valg.
 - **Allerede testet tidligere, ikke prøv igjen uten ny grunn:** krav mens bilen er på vei hjem (gjøres allerede),
   forhåndsplukk (−217 ± 115 over 48 par den 25.12) og raskere start (22.12).
 

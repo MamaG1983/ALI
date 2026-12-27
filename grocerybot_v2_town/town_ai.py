@@ -1015,12 +1015,166 @@ class Fleets:
                 f" first departures {'/'.join(map(str, first)) or '-'}, gained per 150 ticks {'/'.join(str(b - a) for a, b in zip(sc, sc[1:]))}")
 
 
+class Stops:
+    """Which orders each player delivers, worked out from what the game shows everybody. An order leaves the list when
+    it is claimed. When a player's score goes up, the delivered orders are the claimed ones that player's trucks can have
+    passed in that tick and whose rewards add up to exactly that. An estimate, used by Diag only, never by the policy."""
+    LIMIT = 1500                       # search steps per player and tick, so that the time is bounded
+
+    def __init__(self, start, roads):
+        self.roads = roads             # read only
+        self.homes = dict(start.get("shops") or {})
+        self.far = {}                  # player -> free-flow seconds from their shop to every node
+        self.open, self.gone = {}, {}  # order id -> (node, reward, expires or claim tick), while open / once claimed
+        self.ours = set()
+        self.me = start["you"]
+        self.trip = {}                 # (player, truck) -> [back at the shop, departure or None, last stop, last status, last place]
+        self.reach = {}                # node -> (seconds to the nodes close after it, seconds from the nodes close before it)
+        self.score, self.rush = {}, False
+        self.seen = {}                 # player -> [(node, metres from the last stop, claim to departure or None if unsure, claimed on the way home, order id)]
+
+    def around(self, node):
+        """Free-flow driving seconds from the node (10 s, the truck stands still the other 10) and to it (20 s)."""
+        if node not in self.reach:
+            both = []
+            for adj, most in ((self.roads.fwd, 11), (self.roads.rev, 21)):
+                dist, q = {node: 0.0}, [(0.0, node)]
+                while q:
+                    c, n = heapq.heappop(q)
+                    if c > dist[n]:
+                        continue
+                    for b, s in adj.get(n, ()):
+                        if c + s < min(most, dist.get(b, 1e9)):
+                            dist[b] = c + s
+                            heapq.heappush(q, (c + s, b))
+                both.append(dist)
+            self.reach[node] = both
+        return self.reach[node]
+
+    def passed(self, node, old, new):
+        """Seconds since the truck can have left the customer, or None if it cannot have been there in this tick."""
+        after, before = self.around(node)
+        if (old[1][1] if old[1] else old[0]) not in before and not (old[1] and old[1][0] == node):
+            return None
+        a = new[1][0] if new[1] else new[0]
+        if a in after:
+            secs = after[a] + (new[2] * self.roads.base.get(tuple(new[1]), 0) if new[1] else 0)
+            return secs if secs <= 11 else None
+        return None
+
+    def update(self, st):
+        tick, rush, scores = st["tick"], bool(st.get("rush_hour")), st["scores"]
+        now = {o["id"]: (o["node"], o["reward"], o["expires_tick"]) for o in st["orders"] if o["status"] == "open"}
+        mine = {o["id"] for o in st["orders"] if o["status"] != "open"}
+        for oid, o in self.open.items():
+            if oid not in now and (oid in mine or tick < o[2]):
+                self.gone[oid] = o[:2] + (tick - 1,)
+                if oid in mine:
+                    self.ours.add(oid)
+        for oid in [oid for oid in now if oid in self.gone]:   # handed back
+            del self.gone[oid]
+        self.open = now
+        near = {}                      # player -> [(truck, [(seconds since it was there, order id)])]
+        for t in st["trucks"]:
+            pid, key = t["owner"], (t["owner"], t["id"])
+            place = (t["node"], t["edge"], t["progress"])
+            trip = self.trip.setdefault(key, [0, None, None, "docked", place])
+            was, old, trip[3], trip[4] = trip[3], trip[4], t["status"], place
+            if t["status"] == "docked":
+                if was != "docked":
+                    self.trip[key] = [tick, None, None, "docked", place]
+                continue
+            if was == "docked":
+                trip[1] = tick
+            if was != "returning" and scores.get(pid, 0) > self.score.get(pid, 0) - 5:
+                found = []
+                for oid, o in self.gone.items():
+                    if o[2] < trip[1] - 1 and (oid in self.ours) == (pid == self.me):
+                        secs = self.passed(o[0], old, place)
+                        if secs is not None:
+                            found.append((secs, oid))
+                if found:
+                    near.setdefault(pid, []).append((key, sorted(found)[:4]))
+        for pid, trucks in near.items():
+            trucks = [(key, [f for f in found if f[1] in self.gone]) for key, found in trucks]
+            for key, oid in self.explain(scores[pid] - self.score.get(pid, 0), trucks, {rush, self.rush}):
+                node, _, claim = self.gone.pop(oid)
+                sure = all(o[0] != node for o in self.gone.values())   # several orders at one address look the same
+                trip = self.trip[key]
+                leg = self.roads.hav(trip[2], node) if trip[2] is not None else None
+                self.seen.setdefault(pid, []).append((node, leg, trip[1] - 1 - claim if sure else None, claim < trip[0], oid))
+                trip[2] = node
+        self.score, self.rush = dict(scores), rush
+        # One shop per tick, late in the match and after our reply: a search over the map takes some hundredths of a second.
+        if tick >= 300 and len(self.far) < len(self.homes):
+            pid = next(p for p in self.homes if p not in self.far)
+            self.far[pid] = self.roads._dijkstra(self.homes[pid])
+
+    def explain(self, gain, trucks, rushes):
+        """The most likely [(truck, order id)] whose points add up to gain: on time and close by first."""
+        best, steps = [1e9, []], [0]
+
+        def points(oid, most):
+            out = {}
+            for late in range(most + 1):
+                p = math.floor(self.gone[oid][1] * max(0.0, 1 - 0.05 * late))
+                for r in rushes:
+                    out.setdefault(p + (math.floor(p * 0.2) if r else 0), late)
+            return out
+
+        def go(i, left, cost, used):
+            steps[0] += 1
+            if cost >= best[0] or steps[0] > self.LIMIT:
+                return
+            if left == 0 and used:
+                best[:] = [cost, used]
+                return
+            if i == len(trucks) or left <= 0:
+                return
+            key, found = trucks[i]
+            go(i + 1, left, cost, used)
+            for m, oid in found:
+                if any(o == oid for _, o in used):
+                    continue
+                for p, late in worth[oid].items():
+                    if 0 < p <= left:
+                        c = cost + 1 + late + m / 10
+                        go(i + 1, left - p, c, used + [(key, oid)])
+                        if sum(k == key for k, _ in used) == 0:   # two customers next to each other in one tick
+                            go(i, left - p, c + 1, used + [(key, oid)])
+
+        for most, fee in ((0, 0), (2, 0), (0, 5), (0, 10), (19, 0)):   # on time first; an order handed back costs 5 points
+            worth = {oid: points(oid, most) for _, found in trucks for _, oid in found}
+            steps[0] = 0
+            go(0, gain + fee, 0.0, [])
+            if best[1]:
+                break
+        return best[1]
+
+    def report(self, results, me):
+        for r in results:
+            pid = r["id"]
+            rows, far = self.seen.get(pid), self.far.get(pid)
+            if not rows or not far:
+                continue
+            n, secs = len(rows), [far.get(row[0], 1e9) for row in rows]
+            legs = sorted(row[1] for row in rows if row[1] is not None)
+            sure = [row for row in rows if row[2] is not None]
+            k = len(sure) or 1
+            name = " ".join(str(r.get("name")).split())
+            log(f"DIAG stops #{r.get('placement')} {name}{' (us)' if pid == me else ''}: {n} of {r['delivered']} deliveries seen,"
+                f" from their shop <200s {100 * sum(s < 200 for s in secs) / n:.0f}% 200-400s {100 * sum(200 <= s < 400 for s in secs) / n:.0f}%"
+                f" >400s {100 * sum(s >= 400 for s in secs) / n:.0f}%,"
+                f" next stop {f'{legs[len(legs) // 2]:.0f}' if legs else '-'} m away (median), claim to departure ~{sum(row[2] for row in sure) / k:.1f} ticks,"
+                f" claimed on the way home ~{100 * sum(row[3] for row in sure) / k:.0f}%")
+
+
 class Diag:
     """Read-only match statistics, printed to stderr at game over. Never affects play:
     it runs after each reply is sent, and any error just switches it off."""
     BUCKETS = (200, 400, 700)          # free-flow seconds from our shop
 
-    def __init__(self, start):
+    def __init__(self, start, roads=None):
         self.me = start["you"]
         self.open = {}                 # order id -> (released_tick, drive_seconds) while open
         self.fate = Counter()          # (bucket, ours|rival|expired)
@@ -1042,6 +1196,10 @@ class Diag:
         self.stay = {}                 # truck id -> [arrival, last new order, all picked]
         self.stays = []                # finished dock stays: (arrival, last new order, all picked, departure)
         self.fleets = Fleets()         # the same for every player, from what the game shows of their trucks
+        try:
+            self.stops = Stops(start, roads) if roads is not None else None   # and where they deliver
+        except Exception:
+            self.stops = None
         self.sites = {}                # player id -> (shop site id, home node): the site explains most of the spread between equal bots
         try:
             site_of = {s["node"]: s.get("id", "?") for s in (start.get("map") or {}).get("shops") or [] if isinstance(s, dict) and "node" in s}
@@ -1130,6 +1288,15 @@ class Diag:
             except Exception as exc:  # keep the other statistics
                 log(f"DIAG fleets off: {exc!r}")
                 self.fleets = None
+        if self.stops is not None:
+            try:
+                t0 = time.perf_counter()
+                self.stops.update(st)
+                if time.perf_counter() - t0 > 0.3:   # normally below 0.03 s: never let logging delay the next tick
+                    raise TimeoutError(f"{time.perf_counter() - t0:.2f} s in tick {tick}")
+            except Exception as exc:
+                log(f"DIAG stops off: {exc!r}")
+                self.stops = None
 
     def report(self, msg):
         def med(xs):
@@ -1205,6 +1372,8 @@ class Diag:
                 log(f"DIAG sites ({self.town}): " + "  ".join(
                     f"#{r.get('placement')} {' '.join(str(r.get('name')).split())}{' (us)' if r.get('id') == self.me else ''}:"
                     f" {self.sites.get(r.get('id'), ('?', '?'))[0]} (node {self.sites.get(r.get('id'), ('?', '?'))[1]})" for r in res))
+            if self.stops is not None:     # last, so that an error here costs no other line
+                self.stops.report(res, self.me)
 
 
 def main():
@@ -1216,7 +1385,7 @@ def main():
         if kind == "match_start":
             policy = Policy(msg)
             try:
-                diag = Diag(msg)
+                diag = Diag(msg, policy.roads)
             except Exception:
                 diag = None
         elif kind == "state":

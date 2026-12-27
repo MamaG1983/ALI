@@ -394,9 +394,9 @@ I sorteringen over spilte alle ni setene samme bot (30 kamper, fem byer).
 Robotene blokkerte hverandre på vei til kaien. Nå planlegges gangen for alle robotene samlet, 6 steg fram
 (`walks` i `town_ai.py`). Finnes ingen plan, brukes den gamle gangen (`floor_greedy`). Krav, ruter, avganger og DIAG er uendret.
 
-Den testede kandidaten er `585110e8…` (PR #49), målt mot `f1e279ac…`. Den bygger på boten før PR #50, så endringen er flettet
-inn i `6231baa7…`. Ny fil-sha256 er `676808f5…`. Den skiller seg fra den testede filen bare med loggingen fra #50,
-og ga identiske handlinger i alle tikk i 12 kamper (alle sju byer, 5 og 9 spillere).
+Den testede kandidaten er `585110e8…` (PR #49), målt mot `f1e279ac…`. Den bygger på boten før PR #50 og #53, så endringen er flettet
+inn i `74c4fda0…`. Ny fil-sha256 er `ab8a3132…`. Den skiller seg fra den testede filen bare med loggingen fra #50 og #53,
+og ga, med loggingen slått på, identiske handlinger i alle tikk i 12 kamper (alle sju byer, 5 og 9 spillere).
 
 | Krav (låst på forhånd) | Bot-økta (PR #49) | Uavhengig kontroll (PR #54) |
 |---|---:|---:|

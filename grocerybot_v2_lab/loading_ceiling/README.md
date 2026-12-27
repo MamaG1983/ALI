@@ -1,0 +1,68 @@
+# Lastetid: robotene er i veien for hverandre ved kaia
+
+**Ranked-boten er uendret.** Kandidaten er `town_ai.py` i denne mappa, bygget på `f53c182`. Endringene står i `changes.diff`.
+
+## Hva er nytt mot #29, #31, #32 og #43?
+
+#43 målte kø til 1 % av kaitiden. Den tellingen fanget bare roboter som sto stille, ikke omveier.
+Her får våre roboter i stedet gå gjennom hverandre (`ceiling.py`, `@ghost`), og alt annet er likt:
+
+| Blandet liga, 14 par, seeds 5002–5003, sju byer | Dagens bot | Uten kollisjoner |
+|---|---:|---:|
+| Poeng | | **+1 032 ± 245**, bedre i 13 |
+| Opphold ved kaia, tikk | 18,2 | 15,8 |
+
+Dette er et tak, ikke en oppnåelig gevinst.
+
+## Testbenk
+
+`bench.py` tar øyeblikksbilder fra ekte kamper (554 fra seed 5004) og lar hver variant laste de samme ordrene fra de samme
+robotposisjonene. Standardfeilen er under 0,1 tikk på et halvt minutt.
+
+Hvor trengselen sitter (`zones.py`, kollisjoner opphevet ett område om gangen, annethvert bilde): kaiplassene −0,97 tikk,
+plassene ved hyllene −0,33, resten av gulvet −0,73, alt −1,54.
+
+## Kandidaten
+
+Bare `floor` er endret (hvordan robotene går). Krav, lam, fordeling av varer, avganger og ruter er like.
+
+1. Robotene planlegger 6 steg (3 tikk) fram i prioritert rekkefølge (kooperativ A*), med motorens regel om at de flytter i id-rekkefølge.
+2. Boten prøver opptil 18 andre rekkefølger og beholder den der bilene blir ferdig lastet først. Tilfeldigheten er sådd med tikken, så samme kamp gir samme spill.
+3. Finnes ingen plan, brukes dagens styring.
+
+| Variant (hver tredje av bildene, brukt i utviklingen) | Tikk per bil mot dagens bot |
+|---|---:|
+| Bare 1, 12 steg | −0,17 ± 0,08 |
+| Bare 1, 6 steg | −0,29 ± 0,08 |
+| 1 + 8 rekkefølger | −0,66 ± 0,07 |
+| **1 + 8 + 10 tilfeldige (valgt)** | **−0,80 ± 0,08** |
+| 1 + 8 + 30 tilfeldige | −0,82 ± 0,08 |
+| Kømodell ved kaia når varer fordeles | ingen gevinst, tatt ut |
+| **Valgt, på 185 bilder som ikke var brukt** | **−0,97 ± 0,08** |
+
+Taket på de siste bildene er −1,95 ± 0,13.
+
+## Sortering: bestått
+
+Regel satt før kjøring: minst +150 over 24 par, seeds 5101–5102.
+
+| Lobby | Par | Diff | Bedre i |
+|---|---:|---:|---:|
+| Blandet liga, sju byer | 14 | +837 ± 195 | 12 |
+| Kopier, 9 spillere, fem byer | 10 | +149 ± 228 | 6 |
+| Alle | 24 | +550 ± 161 | 18 |
+
+Opphold ved kaia 20,0 → 17,3 tikk, turer 53,2 → 57,2, levert 173,7 → 178,0, uleverte 3,5 → 2,8.
+
+## Bekreftelse: plan, låst før kjøring (én kjøring, nye seeds)
+
+Kravene er de i `CLAUDE.md`. Kandidat: sha256 `585110e8a6b3f2b5…`.
+
+| Krav | Lobby | Seeds | Par |
+|---|---|---|---:|
+| 1. Minst +300 og minst 2 SE samlet, ikke under 0 med 5 eller 9 spillere | Kopier, 9 spillere, fem byer | 5201–5206 | 30 |
+| | Kopier, 5 spillere, sju byer | 5211–5214 | 28 |
+| 2. Ikke under 0 samlet | Blandet liga, sju byer | 5221–5224 | 28 |
+| 3. Ikke under 0 samlet | Alle rivaler er kopier av kandidaten, sju byer | 5231–5234 | 28 |
+
+Krav 3 kjøres bare hvis 1 og 2 er bestått. Krav 4 (v6) måles av kontrolløkta. Alle par teller, og ingenting legges til etterpå.

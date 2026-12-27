@@ -312,6 +312,9 @@ I sorteringen over spilte alle ni setene samme bot (30 kamper, fem byer).
 
 - En helt lik bot ligger i snitt ~3 600 bak det heldigste setet. I ranked ligger vi ~3 200 bak vinneren.
   Vinneren er derfor ikke nødvendigvis bedre enn oss, og én kamp sier lite om hvem som har best bot.
+- Det er butikkplassen, ikke bare tilfeldigheter i spillet (`seatvar.py`, Bergen, 9 kopier, seeds 4401–4408):
+  plassen forklarer ~66 % av variansen. Beste plass ligger i snitt +2 696 over kampsnittet og dårligste −1 508,
+  med samme bot. Nettsiden sier at plassene har omtrent lik tilgang til kunder, men det stemmer ikke for vår bot.
 - Ordrer per tur avhenger av setet. Samme bot får 2,0–3,7, og korrelasjonen med poeng er 0,73.
   At vinneren 26.12 kl. 19 hadde 4,3 ordrer per tur mot våre 3,6, er ikke bevis på en bedre strategi.
 - For å vinne de fleste kampene må boten være flere tusen poeng bedre enn feltet.

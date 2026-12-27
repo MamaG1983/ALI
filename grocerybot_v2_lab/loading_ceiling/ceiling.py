@@ -127,7 +127,7 @@ if __name__ == "__main__":
     out, seeds, towns, names, cfg = sys.argv[1:6]
     TW = "bergen bodo grimstad molde oslo tromso trondheim".split() if towns == "all" else towns.split(",")
     done = {(r["cand"], r["cfg"], r["town"], r["seed"]) for r in map(json.loads, open(out))} if os.path.exists(out) else set()
-    J = [(m, g, t, int(s)) for s in seeds.split(",") for t in TW for g in cfg.split(",") for m in names.split(",") if g in ("mixed", "5") or t not in M.SMALL]
+    J = [(m, g, t, int(s)) for s in seeds.split(",") for t in TW for g in cfg.split(",") for m in names.split(",") if g in ("mixed", "5") or g.startswith("f:") or t not in M.SMALL]
     with Pool(int(os.environ.get("JOBS", 4)), maxtasksperchild=4) as p, open(out, "a") as f:
         for r in p.imap_unordered(play, [j for j in J if j not in done], chunksize=1):
             f.write(json.dumps(r) + "\n"); f.flush()

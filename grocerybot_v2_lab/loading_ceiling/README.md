@@ -66,3 +66,15 @@ Kravene er de i `CLAUDE.md`. Kandidat: sha256 `585110e8a6b3f2b5…`.
 | 3. Ikke under 0 samlet | Alle rivaler er kopier av kandidaten, sju byer | 5231–5234 | 28 |
 
 Krav 3 kjøres bare hvis 1 og 2 er bestått. Krav 4 (v6) måles av kontrolløkta. Alle par teller, og ingenting legges til etterpå.
+
+### Resultat 27.12, krav 1 og 2: bestått
+
+| Krav | Par | Diff | Bedre i | Utfall |
+|---|---:|---:|---:|---|
+| 1. Kopier samlet | 58 | **+374 ± 124** (3,0 SE) | 37 | bestått |
+| 9 spillere | 30 | +160 ± 186 | 17 | ikke under 0 |
+| 5 spillere | 28 | +604 ± 154 | 20 | ikke under 0 |
+| 2. Blandet liga | 28 | **+601 ± 192** | 19 | bestått |
+
+Kopier, 58 par: opphold ved kaia 19,9 → 17,9 tikk, turer 58,5 → 61,6, levert 161,1 → 163,6, uleverte 3,2 → 2,3.
+Med 9 spillere er gevinsten ikke påvist alene. Hvert par står i `confirmation_pairs.csv`.

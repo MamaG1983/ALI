@@ -268,3 +268,60 @@ Svakheter:
 - Motstanderne er våre egne varianter og ReferenceBot, ikke de ekte rivalene. Én ranked-kamp er støy.
 
 Tilbakerulling: revert bytte-PR-en. Den setter både boten og hash-låsen tilbake.
+
+## 26.12.2026: fire forkastede spor og et funn om flaks (ingen endring i boten)
+
+Ingen av sporene ble byttet inn. Sortering med 10 par overvurderte gevinsten hver gang.
+Under 30 par regnes derfor ikke som et tegn på noe.
+
+| Spor | Måling | Resultat |
+|---|---|---|
+| `robot_cost` 0,1 / 0,6 / 1,0 (i dag 0,3) | sortering, 10 par per liga | kopiliga −123 ± 319 / +107 ± 214 / −190 ± 221, blandet −76 ± 310 / −319 ± 244 / −26 ± 213 |
+| Ledige roboter venter i midtgangen (rad 6), grenen `claude/park-middle` | streng test i bot-økta | kopiliga +34 ± 114 (58 par), 9 spillere −173 ± 166, 5 spillere +255 ± 147, blandet +69 ± 169 (28 par) |
+| «Forsvar eget område» bare med 7 eller flere spillere (PR #39-passet, gulv −40) | sortering, kopiliga, 9 spillere, 30 par | −11 ± 160, bedre i 13 av 30 |
+| Reservebil for nære ordrer | regnet på DIAG, ikke bygget | taket er ~9 ordrer per kamp, brutto ~1 200 før tapte turer |
+
+- **Midtgangen:** sorteringen med 10 par ga +395 og +627. Den strenge testen ga +34 og +69.
+  Oppholdet ved kaia gikk ned fra 19,7 til 18,5 tick, og turene økte fra 58,1 til 60,3.
+  Leverte ordrer ble likevel 162,6 mot 162,7, fordi tilbudet av ordrer begrenser.
+- **«Forsvar eget område» med 9 spillere** målte +335 ± 131 den 25.12, men −11 nå. Gevinsten var støy.
+- **Reservebilen:** de fleste nære ordrene som går til rivalen, går tapt fordi en ledig bil står hjemme
+  og boten velger dem bort. Det er det samme «forsvar eget område» prøvde, og det ga ingenting.
+- **Velg bilen som vinner kampen om ordren:** motoren gir en omstridt ordre til bilen med kortest kjøretid
+  fra der den er nå (ikke fra butikken), så en bil på vei hjem kan vinne ordrer nær seg.
+  Målt med `ctdiag.py` (4 kamper, 9 spillere, kopiliga, seed 4301): vi vant 63–163 og tapte 113–385 slike kamper,
+  men bare 6–20 per kamp (snitt 11) kunne en annen ledig bil av oss ha vunnet. Taket er ~1 300 brutto,
+  og den andre bilen leverer senere. Ikke bygget.
+- **Ordrer rivalen vant, men som en ledig bil av oss ville vunnet** (`ctdiag2.py`, samme 4 kamper):
+  16–54 per kamp (snitt ~35), hvorav ~25 under 400 s fra butikken vår. Boten valgte dem bort selv.
+  «Forsvar eget område» tvang inn slike ordrer og ga ingenting, så taket er ikke en reell gevinst.
+- **Tidsbudsjettet binder ikke:** `act` brukte maks 0,023 s per tick i en hel kamp med 9 spillere
+  (snitt 0,002 s), og kravløkka brøt aldri på budsjettet. Raskere kode gir ikke bedre valg.
+- **Allerede testet tidligere, ikke prøv igjen uten ny grunn:** krav mens bilen er på vei hjem (gjøres allerede),
+  forhåndsplukk (−217 ± 115 over 48 par den 25.12) og raskere start (22.12).
+
+### Funn: gapet til vinneren er stort sett flaks
+
+I sorteringen over spilte alle ni setene samme bot (30 kamper, fem byer).
+
+| | Ni kopier av vår bot (lab) | Ranked, 18 kamper (14.–26.12) |
+|---|---:|---:|
+| Snittplass | 5,33 av 9 | 4,0 (mest 9-spillerlobbyer) |
+| Bak beste rival, snitt | −3 599 | −3 235 |
+| Spredning (SD) | 2 432 | 2 091 |
+
+- En helt lik bot ligger i snitt ~3 600 bak det heldigste setet. I ranked ligger vi ~3 200 bak vinneren.
+  Vinneren er derfor ikke nødvendigvis bedre enn oss, og én kamp sier lite om hvem som har best bot.
+- Det er butikkplassen, ikke bare tilfeldigheter i spillet (`seatvar.py`, Bergen, 9 kopier, seeds 4401–4408):
+  plassen forklarer ~66 % av variansen. Beste plass ligger i snitt +2 696 over kampsnittet og dårligste −1 508,
+  med samme bot. Nettsiden sier at plassene har omtrent lik tilgang til kunder, men det stemmer ikke for vår bot.
+- Ordrer per tur avhenger av setet. Samme bot får 2,0–3,7, og korrelasjonen med poeng er 0,73.
+  At vinneren 26.12 kl. 19 hadde 4,3 ordrer per tur mot våre 3,6, er ikke bevis på en bedre strategi.
+- For å vinne de fleste kampene må boten være flere tusen poeng bedre enn feltet.
+  Ingen kandidat har vist mer enn ±150 over 30 par.
+
+### Ingen kampdata fra nettsiden
+
+- `/game/<id>`, `/api/leaderboard` og `/api/me` krever innlogging i nettleseren.
+  API-nøkkelen gir 401, så workflowen fra PR #46 kan ikke hente topplisten.
+- Rivalenes biler logges i stedet fra de offentlige feltene i spillet: `DIAG fleet` (PR #47).

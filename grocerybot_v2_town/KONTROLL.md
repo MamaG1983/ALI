@@ -388,3 +388,32 @@ I sorteringen over spilte alle ni setene samme bot (30 kamper, fem byer).
 - `/game/<id>`, `/api/leaderboard` og `/api/me` krever innlogging i nettleseren.
   API-nøkkelen gir 401, så workflowen fra PR #46 kan ikke hente topplisten.
 - Rivalenes biler logges i stedet fra de offentlige feltene i spillet: `DIAG fleet` (PR #47).
+
+## 27.12.2026: robotene planlegger gangen sammen (lastekandidaten): bestått, bytte-PR
+
+Robotene blokkerte hverandre på vei til kaien. Nå planlegges gangen for alle robotene samlet, 6 steg fram
+(`walks` i `town_ai.py`). Finnes ingen plan, brukes den gamle gangen (`floor_greedy`). Krav, ruter, avganger og DIAG er uendret.
+
+Den testede kandidaten er `585110e8…` (PR #49), målt mot `f1e279ac…`. Den bygger på boten før PR #50, så endringen er flettet
+inn i `6231baa7…`. Ny fil-sha256 er `676808f5…`. Den skiller seg fra den testede filen bare med loggingen fra #50,
+og ga identiske handlinger i alle tikk i 12 kamper (alle sju byer, 5 og 9 spillere).
+
+| Krav (låst på forhånd) | Bot-økta (PR #49) | Uavhengig kontroll (PR #54) |
+|---|---:|---:|
+| 1. Kopiliga, samlet (58 par) | +374 ± 124 | **+497 ± 111** |
+| – 9 spillere (30 par) | +160 ± 186 | +510 ± 159 |
+| – 5 spillere (28 par) | +604 ± 154 | +484 ± 157 |
+| 2. Blandet liga (28 par) | +601 ± 192 | +650 ± 181 |
+| 3. Omvendt test (28 par) | +74 ± 169 | +259 ± 151 |
+| 4. Oskar Strands v6 (28 par) | – | +612 ± 190 |
+
+I kontrollens kopiliga gikk andelen levert i tide fra 91,3 til 93,0 %, uleverte fra 3,0 til 2,6 og tiden ved kaia fra 20,0 til 17,6 tikk.
+
+Svakheter:
+- **Omvendt test er ikke påvist over 0** i noen av målingene. Bruker alle kandidaten, kan gevinsten være liten.
+- **Den regner mer:** median 30–44 ms per tikk mot 3–4 ms, og verste tikk 602 ms mot 449 ms i kontrollen.
+  Planleggingen har ingen egen tidsgrense. Svarvinduet er minst 750 ms, så følg med på tapte tikk i de første kampene.
+- Gevinsten er rundt 500 poeng per kamp. Avstanden til vinneren i ranked er ofte 3 000–4 000, så dette gir neppe topp 3 alene.
+- Toppen i ranked er ikke testet.
+
+Tilbakerulling: revert bytte-PR-en. Den setter både boten og hash-låsen tilbake.

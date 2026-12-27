@@ -78,3 +78,19 @@ Krav 3 kjøres bare hvis 1 og 2 er bestått. Krav 4 (v6) måles av kontrolløkta
 
 Kopier, 58 par: opphold ved kaia 19,9 → 17,9 tikk, turer 58,5 → 61,6, levert 161,1 → 163,6, uleverte 3,2 → 2,3.
 Med 9 spillere er gevinsten ikke påvist alene. Hvert par står i `confirmation_pairs.csv`.
+
+### Resultat 27.12, krav 3 (omvendt test): bestått, men gevinsten er ikke påvist
+
+28 par, alle rivaler er kopier av kandidaten: **+74 ± 169**, bedre i 16. Kravet var at snittet ikke er under 0.
+Opphold ved kaia 20,1 → 18,0 tikk, turer 58,2 → 61,8, levert 166,2 → 166,7, uleverte 2,8 → 2,2.
+Når alle laster raskere, er det altså lite eller ingenting igjen av fordelen. Det passer med at tilbudet av ordrer er grensen.
+
+### Offisiell klient
+
+Alene på kartet, Trondheim og Oslo, seeds 1–3: **0 tapte tikk** i alle seks kampene. Dette er målt her, ikke på Actions-maskinen.
+Poeng mot dagens bot: Trondheim +275, +683, +115. Oslo −154, −30, −1 768. For få kamper til å si noe om styrken.
+
+### Mangler
+
+- Andel levert i tide ble ikke lagret i bekreftelsen, enda `CLAUDE.md` ber om det. Kampene er deterministiske, så tallet kan hentes ved å spille dem om igjen.
+- Krav 4 (v6) og den uavhengige kontrollen, som kontrolløkta gjør.

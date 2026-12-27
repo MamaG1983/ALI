@@ -1,0 +1,39 @@
+{
+  "laast": "2026-12-27T13:33:49+00:00",
+  "seeds": [
+    357073,
+    671945,
+    760223,
+    855489
+  ],
+  "byer": [
+    "bergen",
+    "bodo",
+    "grimstad",
+    "molde",
+    "oslo",
+    "tromso",
+    "trondheim"
+  ],
+  "par": 28,
+  "krav": "snittet av kandidat minus dagens ranked-bot er ikke under 0, uansett standardfeil; par der v6 eller en bot feiler er ugyldige; minst 28 gyldige par, ellers er kravet ikke målt",
+  "lobby": "f:osk: v6 i alle rivalplassene, 9 spillere (5 i Grimstad og Molde), GB_DETERMINISTIC=1, PYTHONHASHSEED=0",
+  "sha256": {
+    "kandidat": "585110e8a6b3f2b5c8bc5e306d3b7d405fe5293b805993832dbf7b41ed0099f7",
+    "ranked": "f1e279ac3646a622df28ffdcebdf325c729b258b7ec41dd8b45a1c45bb1521a1",
+    "v6": "787eaab2156ef4ccfa7931652e8c3d64712ae9dfd8b1135b0c8d9ebd87d44413",
+    "klient": "974111109173084a99ad628aba794b55d9f0e6967f1af8d8ec11817010da719d",
+    "kart": {
+      "bergen": "d41b8b7ce599a53765425d4578f16a22bfa4629f9056c4f3532755f8f37eea21",
+      "bodo": "f4c5db774daf4935ed50b8a39bf3d2da5596be819ce7ac22302e4f4c69af7bd2",
+      "grimstad": "3adcbc1dd95b2579c5a17b97d1851e3230581808686b5eb75233197a70701c1f",
+      "molde": "7a09e8067858ab6f14599cafb9110b3401e704c497be2b2844a1c4578d6c3efd",
+      "oslo": "65ac1352e205b20da40cad5fa2a0c069db1cd0899005dddac4d84fc84b371d39",
+      "tromso": "712ae5317a9aea2cf9db20c87ab82f417cff59ad9a786c2fbd5b8810bb7df21e",
+      "trondheim": "65ba603c3c71b47254bbcddf32c03376a3a842deea34fc672bbc9e7b2dedf8e4"
+    },
+    "testkode": "c1cd451e68294fe517012c441baa6771a20c2a64dc87f8d155a2b7646e16a883",
+    "run": "f87f5da988621f0fed142d560205487a5b4740e2ab4cc6d8bf61e573a4235d09",
+    "measure": "905d04fcb3f06a6d7e3b51cb19dcaa4a50b491607cc4d3f6857b7d2a9df4c284"
+  }
+}

@@ -30,7 +30,15 @@ v6 (`787eaab2…`) meldte ingen feil i de 56 kampene. Filen ligger ikke i repoet
 | Dagens bot, 5 kamper | 3–4 ms | 134–449 ms |
 | Kandidaten, 8 kamper | 30–44 ms | 162–602 ms |
 
-Vinduet er minst 750 ms. Ingen tikk var over, men planleggingen har ingen egen tidsgrense, og dette er ikke målt på Actions-maskinen.
+Vinduet er minst 750 ms. Planleggingen har ingen egen tidsgrense.
+
+**Rettelse, samme kveld:** de høye toppene kommer fra målingen, ikke boten. Simulatoren og rivalene lå i samme prosess, og Pythons
+søppeltømming av alt dette minnet tok opptil 906 ms. Når den tilfeldigvis traff botens tikk, så det ut som treghet (Bergen 81003: 383 av 439 ms).
+Uten søppeltømmingen var verste tikk 155–189 ms i tre kamper. Actions-maskinen hadde 0 bommede tikk i 14 kamper (kjøring 52153156167, `ff14eae`).
+
+## Bytte-PR #55, commit `b02aaa5`
+- `town_ai.py` (`ab8a3132…`) er byte for byte lik min egen fletting av kandidaten inn i dagens fil (`74c4fda0…`, med #50 og #53).
+- Identiske handlinger og poeng som den testede kandidaten i tre kamper med loggingen på: Tromsø 81001, Molde 81002 og Bergen 81003.
 
 ## Svakheter
 - **Omvendt test er ikke påvist over 0** (1,7 SE). Bruker alle kandidaten, kan gevinsten være liten. Bot-økta fikk +74 ± 169.

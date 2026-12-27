@@ -411,8 +411,10 @@ I kontrollens kopiliga gikk andelen levert i tide fra 91,3 til 93,0 %, uleverte 
 
 Svakheter:
 - **Omvendt test er ikke påvist over 0** i noen av målingene. Bruker alle kandidaten, kan gevinsten være liten.
-- **Den regner mer:** median 30–44 ms per tikk mot 3–4 ms, og verste tikk 602 ms mot 449 ms i kontrollen.
-  Planleggingen har ingen egen tidsgrense. Svarvinduet er minst 750 ms, så følg med på tapte tikk i de første kampene.
+- **Den regner mer:** median ca. 29 ms per tikk mot 5 ms, og verste tikk 163 ms mot 114 ms. Målt som eget program på
+  fire innspilte kamper med 9 spillere (2 400 tikk), ikke på Actions-maskinen. Svarvinduet er 750–1 000 ms.
+  Kontrollens 602 ms kom trolig av opprydding i simulatoren, som kjørte i samme prosess.
+  Planleggingen har ingen egen tidsgrense, så følg med på tapte tikk i de første kampene.
 - Gevinsten er rundt 500 poeng per kamp. Avstanden til vinneren i ranked er ofte 3 000–4 000, så dette gir neppe topp 3 alene.
 - Toppen i ranked er ikke testet.
 

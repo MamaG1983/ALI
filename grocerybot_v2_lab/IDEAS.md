@@ -25,6 +25,14 @@
 | Ledige roboter venter i midtgangen (`h // 2`) | Forkastet | +34 ± 114 mot kopier (58 par), +69 ± 169 blandet (28) | `next_trip/PARK_MIDDLE.md` |
 | Lastetid ved å følge hver robot (`walk`) | Lagt bort | Bommer 18 % mindre enn dagens anslag, kravet var 20 %; ikke spilt | `stock/TIME.md` |
 | Trafikkstyring for robotene | I boten siden 24.12 | +1 192 ± 179 (29 par) | grenen `claude/robot-traffic` |
+| Gangavstand (BFS) i stedet for luftlinje i valg av robot, hylle og plukkecelle | Forkastet | −704 ± 343 (4 par, eksplorativ), bedre i 1 av 4 | PR #29, grenen `codex/loading-distance` |
+| Plukkdeling: varen til roboten som når kaia først (K = 8 / 12 ledige) | Forkastet | −1 206 ± 282 og −1 159 ± 323 (14 par hver) | `KONTROLL.md`, 23.12 (PR #31) |
+| Flerstart (`ms6`): bygg turen fra de seks beste startordrene | Forkastet | Strøk i kontrollen: +239 ± 128 (65 par), 9 spillere −231 ± 216 | `order_value/README.md` (PR #34) |
+| `robot_cost` 0,1 / 0,6 / 1,0 (i dag 0,3) | Forkastet | Ingen variant over 0 i begge ligaer (10 par per liga) | `KONTROLL.md`, 26.12 |
+| «Forsvar eget område» bare med 7 eller flere spillere | Forkastet | −11 ± 160 (30 par, 9 spillere), +335 ± 131 dagen før var støy | `KONTROLL.md`, 26.12 |
+| Reservebil for nære ordrer | Forkastet uten bygging | Tak ~9 ordrer per kamp; boten velger dem bort selv, og «forsvar eget område» ga ingenting | `KONTROLL.md`, 26.12 |
+| Gi tilbake ulastede ordrer på siste tick | Forkastet uten bygging | +14 ± 2 per kamp (56 kamper, eksakt kontrafaktisk), bedre plass i 4 av 440 | Meldt av økta «Grocerybot v2 AI» 27.12, seeds 3601–3608 |
+| Robotvalg etter hvilken kai varen skal til (`bay`), også med kortere venting på full bil, 5 → 3 tikk (`bayr3`) | Forkastet | Blandet liga +45 ± 183 og +19 ± 163 (28 par hver), alene −74 ± 115 og +14 ± 98 (35 par hver) | PR #32, grenen `cursor/pick-bay-aware-66cc`, mot boten fra 23.12 |
 
 ## Rushtid (26.12)
 

@@ -15,6 +15,7 @@ Kolonner:
 
 ## Bytter av ranked-boten
 - 25.12 15:22: «mindre kresen» (PR #41, `0824e03`, town_ai.py `3f20980f…`). Første kamp med den er 25.12 kl. 19.
+- 28.12 04:07: robotene planlegger gangen sammen (PR #55, `9e24a76`, town_ai.py `ab8a3132…`). Krav 1–4 bestått (PR #49 og #54). Første kamp med den er 28.12 kl. 15.
 
 ## Kamper
 

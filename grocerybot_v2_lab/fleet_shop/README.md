@@ -3,7 +3,8 @@
 En selvstendig bot, skrevet uten kjennskap til `town_ai.py`. Ingenting her brukes i ranked.
 Den ligger her som referanse og som en ekstra motstander med en annen spillestil.
 
-**Den er svakere enn ranked-boten: −673 ± 278 poeng (28 par). Ikke bytt den inn.**
+**Den er svakere enn ranked-boten før byttet 28.12: −673 ± 278 poeng (28 par). Ikke bytt den inn.**
+Den er ikke målt mot dagens ranked-bot (PR #55, sha256 `ab8a3132…`), som slo den forrige i bekreftelsen.
 
 ## Slik virker den
 
@@ -12,12 +13,12 @@ Den ligger her som referanse og som en ekstra motstander med en annen spillestil
 - `Bot`: velger ordrer etter poeng minus pris på biltid, og planlegger avgang og stopprekkefølge.
 - `PARAMS` øverst i `ai.py` inneholder alle innstillingene.
 
-## Måling mot ranked-boten (27.12.2026)
+## Måling mot den forrige ranked-boten (27.12.2026)
 
-Alle rivalene var kopier av ranked-boten (`town_ai.py`, sha256 `74c4fda0…`). I hvert par spilte
+Alle rivalene var kopier av ranked-boten før PR #55 (`town_ai.py`, sha256 `74c4fda0…`). I hvert par spilte
 kandidaten og ranked-boten hver sin kamp på samme seed og plass. Seeds 9001–9028, fire byer, 5 og 9 spillere.
 
-| | Ranked-boten | fleet_shop |
+| | Forrige ranked-bot | fleet_shop |
 |---|---:|---:|
 | Snittpoeng | 20 918 | 20 245 |
 | Snittplass | 3,6 | 4,4 |

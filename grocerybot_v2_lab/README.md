@@ -4,7 +4,7 @@ GitHub Actions spiller `grocerybot_v2_town/town_ai.py`. Ingenting i denne mappa 
 
 ## fleet_shop/: egen bot bygget fra startboten
 
-Svakere enn ranked-boten (−673 ± 278, 28 par i kopiligaen). Se `fleet_shop/README.md`.
+Svakere enn ranked-boten før byttet 28.12 (−673 ± 278, 28 par i kopiligaen). Se `fleet_shop/README.md`.
 
 ## harness.py
 

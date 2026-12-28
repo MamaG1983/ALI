@@ -9,14 +9,20 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from datetime import datetime
 
 HOOK = os.path.join(os.path.dirname(os.path.abspath(__file__)), "protect_ranked.py")
+sys.path.insert(0, os.path.dirname(HOOK))
+sys.dont_write_bytecode = True
+import protect_ranked as hook  # noqa: E402
+
 R = "claude/grocerybot-install-script-sz1wnv"
 BOT = "grocerybot_v2_town/town_ai.py"
 TOML = "grocerybot_v2_town/grocerybot.toml"
 LOCK = ".github/ranked-bot.sha256"
 FLOW = ".github/workflows/grocerybot-ranked.yml"
 API = "gh api -X POST repos/MamaG1983/ALI/actions/workflows/grocerybot-ranked.yml/dispatches -f ref=" + R
+START = API + " -f 'inputs[practice]=false'"     # the command in CLAUDE.md and in the scheduled task
 
 
 class HookTest(unittest.TestCase):
@@ -126,11 +132,40 @@ class HookTest(unittest.TestCase):
 
     def test_starting_ranked_asks(self):
         self.check("ask", [
-            "gh workflow run grocerybot-ranked.yml -f practice=false", f"{API} -f 'inputs[practice]=false'",
-            f"{API} -F inputs[practice]=false", f"{API} --input body.json",
+            "gh workflow run grocerybot-ranked.yml -f practice=false", f"{API} --input body.json",
             "gh workflow run grocerybot-ranked.yml --json < body.json",
             "gh run rerun 123", "gh api -X POST repos/MamaG1983/ALI/actions/runs/123/rerun",
         ])
+
+    def decision_at(self, cmd, hour, minute):
+        check = hook.BashCheck(self.root, self.root, datetime(2026, 12, 28, hour, minute))
+        check.run(cmd)
+        return [d for d, _ in check.found]
+
+    def test_the_scheduled_start_passes_only_in_the_window(self):
+        listing = ("gh api \"repos/MamaG1983/ALI/actions/workflows/grocerybot-ranked.yml/runs?per_page=10\" "
+                   "--jq '.workflow_runs[]|select(.status!=\"completed\")|\"\\(.id) \\(.event)\"'")
+        for cmd in (START, f"{listing}\n{START}", START.replace("-f 'inputs", "-F 'inputs")):
+            for at in ((14, 35), (14, 40), (14, 58), (18, 35), (18, 40), (18, 58)):
+                with self.subTest(cmd=cmd, at=at):
+                    self.assertEqual(self.decision_at(cmd, *at), [])
+            for at in ((0, 0), (14, 34), (14, 59), (15, 0), (18, 34), (18, 59), (22, 0)):
+                with self.subTest(cmd=cmd, at=at):
+                    self.assertEqual(self.decision_at(cmd, *at), ["ask"])
+
+    def test_other_starts_ask_in_the_window_too(self):
+        for cmd in (START.replace(R, "work"), START.replace(f" -f ref={R}", ""), f"{START} -f 'inputs[seeds]=1'",
+                    f"{START} --input body.json", f"{START} --hostname example.com", f"{API} --input body.json",
+                    START.replace("ALI/", "other/"), START.replace("=false", "=$P"),
+                    "gh run rerun 123", "gh api -X POST repos/MamaG1983/ALI/actions/runs/123/rerun"):
+            with self.subTest(cmd=cmd):
+                self.assertEqual(self.decision_at(cmd, 14, 40), ["ask"])
+        self.assertEqual(self.decision_at(f"{START} && git push origin HEAD:{R}", 14, 40), ["deny"])
+
+    def test_clock_is_oslo_time(self):
+        from zoneinfo import ZoneInfo
+        now = datetime.now(ZoneInfo("Europe/Oslo"))
+        self.assertEqual(hook.in_start_window(), hook.in_start_window(now))
 
     def test_practice_and_reading_runs_is_silent(self):
         self.check(None, [

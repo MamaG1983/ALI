@@ -2,7 +2,8 @@
 """Claude Code hook: protect the ranked Grocery Bot.
 
 PreToolUse  Bash            -> deny pushes to the ranked branch; ask before merging a PR, changing the
-                               ranked files from the shell, or starting a real ranked match.
+                               ranked files from the shell, or starting a real ranked match outside
+                               the start window.
 PreToolUse  Edit|Write|...  -> ask before changing the ranked bot, its hash lock or the workflow.
 PostToolUse Edit|Write|...  -> after such a change: compile town_ai.py and check the hash lock
                                (warning only, the edit is never undone).
@@ -14,6 +15,7 @@ import re
 import shlex
 import subprocess
 import sys
+from datetime import datetime
 
 RANKED_BRANCH = "claude/grocerybot-install-script-sz1wnv"
 PROTECTED = (
@@ -91,6 +93,39 @@ MSG_RANKED = ("Dette kan starte en ekte ranked-kamp. Sjekk at brukeren vil det, 
               "(ca. 14:35–14:50 eller 18:35–18:50) og at ingen annen kjøring er i gang.")
 
 
+# A scheduled session starts ranked at 14:40 and 18:40 Oslo time with nobody there to answer a question,
+# so exactly that command passes in the start window. Everything else that can start a match still asks.
+START_WINDOWS = (((14, 35), (14, 58)), ((18, 35), (18, 58)))
+START_PATH = re.compile(r"/?repos/MamaG1983/ALI/actions/workflows/grocerybot-ranked\.yml/dispatches", re.I)
+START_FIELDS = ["inputs[practice]=false", f"ref={RANKED_BRANCH}"]
+
+
+def in_start_window(now=None):
+    if now is None:
+        try:
+            from zoneinfo import ZoneInfo
+            now = datetime.now(ZoneInfo("Europe/Oslo"))
+        except Exception:       # no time zone data: ask rather than guess
+            return False
+    return any(start <= (now.hour, now.minute) <= end for start, end in START_WINDOWS)
+
+
+def is_normal_start(args):
+    """`gh api -X POST .../grocerybot-ranked.yml/dispatches -f ref=<ranked> -f inputs[practice]=false`, nothing more."""
+    fields, plain, i = [], [], 0
+    while i < len(args):
+        if args[i] in ("-X", "--method") and args[i + 1:i + 2] == ["POST"]:
+            i += 1
+        elif args[i] in ("-f", "-F", "--field", "--raw-field") and i + 1 < len(args):
+            i += 1
+            fields.append(args[i])
+        else:
+            plain.append(args[i])
+        i += 1
+    return (len(plain) == 2 and plain[0] == "api" and bool(START_PATH.fullmatch(plain[1]))
+            and sorted(fields) == START_FIELDS)
+
+
 def split_commands(text):
     """Simple commands as word lists; redirections stay in the list as their own words."""
     lex = shlex.shlex(text.replace("\\\n", " "), posix=True, punctuation_chars=";&|()<>\n")
@@ -113,9 +148,10 @@ def split_commands(text):
 
 
 class BashCheck:
-    def __init__(self, root, cwd):
+    def __init__(self, root, cwd, now=None):
         self.root = root
         self.cwd = cwd
+        self.now = now          # Oslo time, only given by the tests
         self.branch = {}        # git folder -> branch after a `git switch` earlier in the command
         self.vars = {}          # shell variables set earlier in the command: NAME=x, for NAME in ...
         self.found = []
@@ -395,7 +431,8 @@ class BashCheck:
             elif re.search(r"/actions/(?:runs|jobs)/\d+/rerun", text):
                 self.add("ask", MSG_RANKED)
             elif re.search(r"/dispatches\b", text) and (no_practice or body):
-                self.add("ask", MSG_RANKED)
+                if not (is_normal_start(args) and in_start_window(self.now)):
+                    self.add("ask", MSG_RANKED)
 
 
 def check_bash(cmd, root, cwd):

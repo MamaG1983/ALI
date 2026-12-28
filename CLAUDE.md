@@ -57,6 +57,8 @@ Grocery Bot v2 (grocerybot.no), en ranked bot-konkurranse.
 - Den blokkerer push til ranked-grenen, også `git push origin HEAD`, `git -C` og skriving via `gh api`.
 - Den spør før merge, før endring av bot-, hash- og workflow-filer (også fra skallet: `sed -i`, `cp`, `git apply`, `>`),
   og før en ekte ranked-kamp startes (`practice=false` eller rerun).
+  Unntak: dispatch-kommandoen over slipper gjennom 14:35–14:58 og 18:35–18:58 Oslo-tid, for den planlagte starten har ingen til å svare.
+  Den må skrives nøyaktig slik. Alle andre varianter spør.
 - Etter slike endringer sjekker den at `town_ai.py` kompilerer og at hash-låsen stemmer. Dette er bare en advarsel.
 
 Hooken fanger feil, den er ikke en sikker sperre: en skriptfil som pusher eller endrer boten, blir ikke sett.

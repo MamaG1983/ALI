@@ -25,13 +25,19 @@ Grocery Bot v2 (grocerybot.no), en ranked bot-konkurranse.
 4. **Hemmeligheter:**
    - API-nøkkelen finnes bare som Actions-secret `GROCERYBOT_API_KEY`.
    - Be aldri om nøkler i chat, og skriv dem aldri i filer, logger eller commits.
+   - Repoet er offentlig: Actions-logger (også `DIAG`), grener og commits kan leses av rivalene.
 5. **Start ranked bare i vinduet.**
-   - Workflowen tillater planlagte kjøringer bare 14:45–14:58 og 18:45–18:58 Oslo-tid.
+   - Workflowen hopper over planlagte kjøringer som starter utenfor 14:45–19:00 Oslo-tid.
    - Manuell dispatch (`practice=false`) bør starte ca. 14:35–14:50 eller 18:35–18:50.
-   - Klienten venter selv når innsjekkingen åpner innen en time. Er den lenger unna, gir ranked-steget opp etter 15 minutter.
+   - `play_ranked.py` venter til innsjekkingen når den er inntil 4 timer unna, og gir opp med en gang ellers.
    - `.github/scripts/play_ranked.py` prøver igjen ved midlertidige feil, men aldri ved ugyldig nøkkel eller endelig avvisning.
      Jobben blir grønn bare når en kamp er spilt.
    - Kanseller ikke en kjøring som allerede står i «Meld på og spill ranked».
+
+## Hvor ting ligger
+- `grocerybot_v2_town/`: ranked-boten, `KONTROLL.md` (tidligere eksperimenter) og `RANKED_LOG.md` (spilte kamper).
+- `grocerybot_v2_lab/`: lokale forsøk. `IDEAS.md` lister idéer som allerede er målt.
+- `grocerybot_v2/` og `grocerybot/`: brukes ikke i ranked så lenge `grocerybot_v2_town/` finnes.
 
 ## Bevisstandard for strategiendringer
 - En endring i ranked-boten må bestå **alle** kravene under. Bot-økta kjører bekreftelsen, og kontrolløkta kjører
@@ -55,7 +61,7 @@ Grocery Bot v2 (grocerybot.no), en ranked bot-konkurranse.
   - Rapporter differanse ± standardfeil, antall par, andel levert i tide og uleverte ordrer ved slutt.
   - Bare brukeren godkjenner bytte, merge og nettkamper.
 - Én ranked-kamp er støy (rating ±150 per kamp er sett). Ikke konkluder fra én kamp.
-- Les `grocerybot_v2_town/KONTROLL.md` før nye eksperimenter. Der står det som allerede er testet og forkastet.
+- Les `grocerybot_v2_town/KONTROLL.md` og `grocerybot_v2_lab/IDEAS.md` før en ny idé foreslås. Der står det som allerede er testet.
 - Kjente funn:
   - Tapte omstridte ordrer koster nesten ingenting.
   - Systemet er begrenset av tilbudet av ordrer.
@@ -63,6 +69,8 @@ Grocery Bot v2 (grocerybot.no), en ranked bot-konkurranse.
 - Endringer som bare logger (f.eks. DIAG) skal bevises å gi identisk spill: samme poeng på faste seeds med og uten.
 
 ## Nyttige kommandoer
+- `/bekreft <kandidat.py>` måler krav 1–3 (ca. 1 time). Bruk den ikke til sortering.
+- Tester: `python3 -m unittest discover -s .github/scripts` og `python3 -m unittest discover grocerybot_v2_lab/bekreft`.
 - Dispatch ranked:
   `gh api -X POST repos/MamaG1983/ALI/actions/workflows/grocerybot-ranked.yml/dispatches -f ref=claude/grocerybot-install-script-sz1wnv -f 'inputs[practice]=false'`
 - Jobblogg (først tilgjengelig når jobben er ferdig): `gh api repos/MamaG1983/ALI/actions/jobs/<job_id>/logs`

@@ -1,0 +1,3530 @@
+{
+  "start_seed": 0,
+  "seeds": 20,
+  "null_countdown": false,
+  "old": "bot_v40",
+  "new": "bot",
+  "warning": "Synthetic offline simulations, not official engine or ranked results.",
+  "results": [
+    {
+      "engine": "minisim",
+      "store": "easy",
+      "games": [
+        {
+          "seed": 0,
+          "old": {
+            "score": 110,
+            "errors": 0,
+            "decision_ms_median": 0.0451589999670432,
+            "decision_ms_p95": 0.13544400007958757,
+            "decision_ms_max": 1.2355039999647488
+          },
+          "new": {
+            "score": 110,
+            "errors": 0,
+            "decision_ms_median": 0.06546250000383225,
+            "decision_ms_p95": 0.25558499999078776,
+            "decision_ms_max": 1.4094550000436357
+          }
+        },
+        {
+          "seed": 1,
+          "old": {
+            "score": 125,
+            "errors": 0,
+            "decision_ms_median": 0.045539500035829406,
+            "decision_ms_p95": 0.1593060000004698,
+            "decision_ms_max": 1.3250279999965642
+          },
+          "new": {
+            "score": 125,
+            "errors": 0,
+            "decision_ms_median": 0.06171950002453741,
+            "decision_ms_p95": 0.2111469999590554,
+            "decision_ms_max": 0.9312860000818546
+          }
+        },
+        {
+          "seed": 2,
+          "old": {
+            "score": 112,
+            "errors": 0,
+            "decision_ms_median": 0.04252249999581181,
+            "decision_ms_p95": 0.1788260000239461,
+            "decision_ms_max": 0.9767789999841625
+          },
+          "new": {
+            "score": 106,
+            "errors": 0,
+            "decision_ms_median": 0.058501000012256554,
+            "decision_ms_p95": 0.2272140000059153,
+            "decision_ms_max": 1.2459719999924346
+          }
+        },
+        {
+          "seed": 3,
+          "old": {
+            "score": 94,
+            "errors": 0,
+            "decision_ms_median": 0.04371950001313962,
+            "decision_ms_p95": 0.12758899993059458,
+            "decision_ms_max": 0.8522829999719761
+          },
+          "new": {
+            "score": 94,
+            "errors": 0,
+            "decision_ms_median": 0.05790500000557586,
+            "decision_ms_p95": 0.18433000002460176,
+            "decision_ms_max": 1.4147239999147132
+          }
+        },
+        {
+          "seed": 4,
+          "old": {
+            "score": 98,
+            "errors": 0,
+            "decision_ms_median": 0.04387149999729445,
+            "decision_ms_p95": 0.15641400000276917,
+            "decision_ms_max": 1.1262970000416317
+          },
+          "new": {
+            "score": 98,
+            "errors": 0,
+            "decision_ms_median": 0.06173999997827195,
+            "decision_ms_p95": 0.17543999990721204,
+            "decision_ms_max": 0.9082189999389811
+          }
+        },
+        {
+          "seed": 5,
+          "old": {
+            "score": 92,
+            "errors": 0,
+            "decision_ms_median": 0.04564099998560778,
+            "decision_ms_p95": 0.16872399999101617,
+            "decision_ms_max": 1.093210000021827
+          },
+          "new": {
+            "score": 92,
+            "errors": 0,
+            "decision_ms_median": 0.059800499968787335,
+            "decision_ms_p95": 0.19631600002867344,
+            "decision_ms_max": 1.376666000055593
+          }
+        },
+        {
+          "seed": 6,
+          "old": {
+            "score": 111,
+            "errors": 0,
+            "decision_ms_median": 0.04849699996611889,
+            "decision_ms_p95": 0.16760900007284363,
+            "decision_ms_max": 1.0096779999457794
+          },
+          "new": {
+            "score": 111,
+            "errors": 0,
+            "decision_ms_median": 0.061599999980899156,
+            "decision_ms_p95": 0.17928800002664502,
+            "decision_ms_max": 0.9190490000037244
+          }
+        },
+        {
+          "seed": 7,
+          "old": {
+            "score": 104,
+            "errors": 0,
+            "decision_ms_median": 0.04627350000419028,
+            "decision_ms_p95": 0.19870800008447986,
+            "decision_ms_max": 1.1011169999619597
+          },
+          "new": {
+            "score": 104,
+            "errors": 0,
+            "decision_ms_median": 0.062043500008712726,
+            "decision_ms_p95": 0.19176399996467808,
+            "decision_ms_max": 1.0373829999252848
+          }
+        },
+        {
+          "seed": 8,
+          "old": {
+            "score": 110,
+            "errors": 0,
+            "decision_ms_median": 0.04331199994567214,
+            "decision_ms_p95": 0.13661200000569806,
+            "decision_ms_max": 0.8965380000063305
+          },
+          "new": {
+            "score": 110,
+            "errors": 0,
+            "decision_ms_median": 0.06552400003556613,
+            "decision_ms_p95": 0.20047999998951127,
+            "decision_ms_max": 1.3349529999686638
+          }
+        },
+        {
+          "seed": 9,
+          "old": {
+            "score": 102,
+            "errors": 0,
+            "decision_ms_median": 0.043270500043490756,
+            "decision_ms_p95": 0.17737099994974415,
+            "decision_ms_max": 1.0477619999846866
+          },
+          "new": {
+            "score": 102,
+            "errors": 0,
+            "decision_ms_median": 0.0583770000162076,
+            "decision_ms_p95": 0.17070200010493863,
+            "decision_ms_max": 1.6201769999497628
+          }
+        },
+        {
+          "seed": 10,
+          "old": {
+            "score": 126,
+            "errors": 0,
+            "decision_ms_median": 0.04572699998561802,
+            "decision_ms_p95": 0.15907200008768996,
+            "decision_ms_max": 1.0929459999715618
+          },
+          "new": {
+            "score": 126,
+            "errors": 0,
+            "decision_ms_median": 0.062398000011398835,
+            "decision_ms_p95": 0.2126329999327936,
+            "decision_ms_max": 1.4210219999313267
+          }
+        },
+        {
+          "seed": 11,
+          "old": {
+            "score": 122,
+            "errors": 0,
+            "decision_ms_median": 0.05015549999143332,
+            "decision_ms_p95": 0.31005999994704325,
+            "decision_ms_max": 1.0718119999637565
+          },
+          "new": {
+            "score": 122,
+            "errors": 0,
+            "decision_ms_median": 0.060984000015196216,
+            "decision_ms_p95": 0.25822199995673145,
+            "decision_ms_max": 1.8190389999972467
+          }
+        },
+        {
+          "seed": 12,
+          "old": {
+            "score": 104,
+            "errors": 0,
+            "decision_ms_median": 0.0434749999271844,
+            "decision_ms_p95": 0.11301200004254497,
+            "decision_ms_max": 1.904916999933448
+          },
+          "new": {
+            "score": 103,
+            "errors": 0,
+            "decision_ms_median": 0.06331850005381057,
+            "decision_ms_p95": 0.228374000016629,
+            "decision_ms_max": 1.0238080000135596
+          }
+        },
+        {
+          "seed": 13,
+          "old": {
+            "score": 119,
+            "errors": 0,
+            "decision_ms_median": 0.043761000029007846,
+            "decision_ms_p95": 0.16719899997497123,
+            "decision_ms_max": 0.9835719999955472
+          },
+          "new": {
+            "score": 119,
+            "errors": 0,
+            "decision_ms_median": 0.0602074999846991,
+            "decision_ms_p95": 0.19579199999952834,
+            "decision_ms_max": 1.4011499999924126
+          }
+        },
+        {
+          "seed": 14,
+          "old": {
+            "score": 111,
+            "errors": 0,
+            "decision_ms_median": 0.045129000000088126,
+            "decision_ms_p95": 0.14178699996136856,
+            "decision_ms_max": 0.8357960000466846
+          },
+          "new": {
+            "score": 111,
+            "errors": 0,
+            "decision_ms_median": 0.056585499976335996,
+            "decision_ms_p95": 0.19670000006044575,
+            "decision_ms_max": 1.1093729999629431
+          }
+        },
+        {
+          "seed": 15,
+          "old": {
+            "score": 96,
+            "errors": 0,
+            "decision_ms_median": 0.04501250003841051,
+            "decision_ms_p95": 0.13846900003500195,
+            "decision_ms_max": 1.2668690000054994
+          },
+          "new": {
+            "score": 96,
+            "errors": 0,
+            "decision_ms_median": 0.05601250001063818,
+            "decision_ms_p95": 0.16358300001684256,
+            "decision_ms_max": 0.9918640000705636
+          }
+        },
+        {
+          "seed": 16,
+          "old": {
+            "score": 113,
+            "errors": 0,
+            "decision_ms_median": 0.048538999976699415,
+            "decision_ms_p95": 0.18217000001641281,
+            "decision_ms_max": 0.8311249999906067
+          },
+          "new": {
+            "score": 113,
+            "errors": 0,
+            "decision_ms_median": 0.06245100001933679,
+            "decision_ms_p95": 0.20545899997159722,
+            "decision_ms_max": 2.8613239999231155
+          }
+        },
+        {
+          "seed": 17,
+          "old": {
+            "score": 113,
+            "errors": 0,
+            "decision_ms_median": 0.04439800000000105,
+            "decision_ms_p95": 0.15608300009262166,
+            "decision_ms_max": 1.0133160000123098
+          },
+          "new": {
+            "score": 113,
+            "errors": 0,
+            "decision_ms_median": 0.06112800002711083,
+            "decision_ms_p95": 0.22191499999735242,
+            "decision_ms_max": 0.9340220000240151
+          }
+        },
+        {
+          "seed": 18,
+          "old": {
+            "score": 111,
+            "errors": 0,
+            "decision_ms_median": 0.04453349998811973,
+            "decision_ms_p95": 0.10013700000399695,
+            "decision_ms_max": 1.5378680000139866
+          },
+          "new": {
+            "score": 111,
+            "errors": 0,
+            "decision_ms_median": 0.06197199996904601,
+            "decision_ms_p95": 0.1963469999282097,
+            "decision_ms_max": 1.2751830000752307
+          }
+        },
+        {
+          "seed": 19,
+          "old": {
+            "score": 106,
+            "errors": 0,
+            "decision_ms_median": 0.047443000028124516,
+            "decision_ms_p95": 0.12164399993253028,
+            "decision_ms_max": 0.8579510000572554
+          },
+          "new": {
+            "score": 100,
+            "errors": 0,
+            "decision_ms_median": 0.06761650001863018,
+            "decision_ms_p95": 0.2842920000603044,
+            "decision_ms_max": 1.5039329999808615
+          }
+        }
+      ],
+      "old_mean": 108.95,
+      "new_mean": 108.3,
+      "mean_delta": -0.65,
+      "wins": 0,
+      "ties": 17,
+      "losses": 3
+    },
+    {
+      "engine": "minisim",
+      "store": "medium",
+      "games": [
+        {
+          "seed": 0,
+          "old": {
+            "score": 193,
+            "errors": 0,
+            "decision_ms_median": 0.1487195000322572,
+            "decision_ms_p95": 0.47225399998751527,
+            "decision_ms_max": 2.4512250000725544
+          },
+          "new": {
+            "score": 186,
+            "errors": 0,
+            "decision_ms_median": 0.21067650004624738,
+            "decision_ms_p95": 0.6330100000013772,
+            "decision_ms_max": 4.541370999959327
+          }
+        },
+        {
+          "seed": 1,
+          "old": {
+            "score": 187,
+            "errors": 0,
+            "decision_ms_median": 0.15481799999861323,
+            "decision_ms_p95": 0.47370800007229263,
+            "decision_ms_max": 2.754505999973844
+          },
+          "new": {
+            "score": 179,
+            "errors": 0,
+            "decision_ms_median": 0.2177220000021407,
+            "decision_ms_p95": 0.6384869999465081,
+            "decision_ms_max": 3.175551000026644
+          }
+        },
+        {
+          "seed": 2,
+          "old": {
+            "score": 204,
+            "errors": 0,
+            "decision_ms_median": 0.16555849998667327,
+            "decision_ms_p95": 0.4424070000368374,
+            "decision_ms_max": 2.9217960000096355
+          },
+          "new": {
+            "score": 192,
+            "errors": 0,
+            "decision_ms_median": 0.24391899995634958,
+            "decision_ms_p95": 0.7129260000056092,
+            "decision_ms_max": 3.69908300001498
+          }
+        },
+        {
+          "seed": 3,
+          "old": {
+            "score": 195,
+            "errors": 0,
+            "decision_ms_median": 0.17178500002046349,
+            "decision_ms_p95": 0.5241480000677257,
+            "decision_ms_max": 3.0205980000346244
+          },
+          "new": {
+            "score": 196,
+            "errors": 0,
+            "decision_ms_median": 0.24524149995386324,
+            "decision_ms_p95": 0.8579770000096687,
+            "decision_ms_max": 4.96921299998121
+          }
+        },
+        {
+          "seed": 4,
+          "old": {
+            "score": 174,
+            "errors": 0,
+            "decision_ms_median": 0.1602939999543196,
+            "decision_ms_p95": 0.6730610000431625,
+            "decision_ms_max": 3.7673400000812762
+          },
+          "new": {
+            "score": 183,
+            "errors": 0,
+            "decision_ms_median": 0.2056644999584023,
+            "decision_ms_p95": 0.6885249999868392,
+            "decision_ms_max": 2.917071000069882
+          }
+        },
+        {
+          "seed": 5,
+          "old": {
+            "score": 178,
+            "errors": 0,
+            "decision_ms_median": 0.153615999977319,
+            "decision_ms_p95": 0.5011370000147508,
+            "decision_ms_max": 4.2962879999777215
+          },
+          "new": {
+            "score": 186,
+            "errors": 0,
+            "decision_ms_median": 0.21140650000006644,
+            "decision_ms_p95": 0.6180719999520079,
+            "decision_ms_max": 3.2420569999658255
+          }
+        },
+        {
+          "seed": 6,
+          "old": {
+            "score": 190,
+            "errors": 0,
+            "decision_ms_median": 0.1583279999977094,
+            "decision_ms_p95": 0.5303119999098271,
+            "decision_ms_max": 2.87354600004619
+          },
+          "new": {
+            "score": 179,
+            "errors": 0,
+            "decision_ms_median": 0.19343149995165732,
+            "decision_ms_p95": 0.6357480000360738,
+            "decision_ms_max": 3.4795510000549257
+          }
+        },
+        {
+          "seed": 7,
+          "old": {
+            "score": 183,
+            "errors": 0,
+            "decision_ms_median": 0.15148100004580556,
+            "decision_ms_p95": 0.45919600006527617,
+            "decision_ms_max": 3.101194000009855
+          },
+          "new": {
+            "score": 184,
+            "errors": 0,
+            "decision_ms_median": 0.22041949995355026,
+            "decision_ms_p95": 0.8055170000034195,
+            "decision_ms_max": 3.077153999925031
+          }
+        },
+        {
+          "seed": 8,
+          "old": {
+            "score": 181,
+            "errors": 0,
+            "decision_ms_median": 0.1560024999776033,
+            "decision_ms_p95": 0.5522339999970427,
+            "decision_ms_max": 3.388279000091643
+          },
+          "new": {
+            "score": 201,
+            "errors": 0,
+            "decision_ms_median": 0.21632749997024803,
+            "decision_ms_p95": 0.6581910000704738,
+            "decision_ms_max": 3.473573000064789
+          }
+        },
+        {
+          "seed": 9,
+          "old": {
+            "score": 182,
+            "errors": 0,
+            "decision_ms_median": 0.1657114999602527,
+            "decision_ms_p95": 0.8562770000253295,
+            "decision_ms_max": 3.652121000072839
+          },
+          "new": {
+            "score": 198,
+            "errors": 0,
+            "decision_ms_median": 0.2015385000504466,
+            "decision_ms_p95": 0.8238179999580098,
+            "decision_ms_max": 3.857026999980917
+          }
+        },
+        {
+          "seed": 10,
+          "old": {
+            "score": 181,
+            "errors": 0,
+            "decision_ms_median": 0.13466899997638393,
+            "decision_ms_p95": 0.47359499990307086,
+            "decision_ms_max": 3.0432570000584747
+          },
+          "new": {
+            "score": 197,
+            "errors": 0,
+            "decision_ms_median": 0.20267950003471924,
+            "decision_ms_p95": 0.8109679999961372,
+            "decision_ms_max": 4.080631999954676
+          }
+        },
+        {
+          "seed": 11,
+          "old": {
+            "score": 186,
+            "errors": 0,
+            "decision_ms_median": 0.16068250005218943,
+            "decision_ms_p95": 0.5300010000155453,
+            "decision_ms_max": 4.092902000024878
+          },
+          "new": {
+            "score": 189,
+            "errors": 0,
+            "decision_ms_median": 0.21124450000797879,
+            "decision_ms_p95": 0.8021280000320985,
+            "decision_ms_max": 3.7296040000001085
+          }
+        },
+        {
+          "seed": 12,
+          "old": {
+            "score": 197,
+            "errors": 0,
+            "decision_ms_median": 0.1589225000202532,
+            "decision_ms_p95": 0.5193870000539391,
+            "decision_ms_max": 3.594349999957558
+          },
+          "new": {
+            "score": 178,
+            "errors": 0,
+            "decision_ms_median": 0.21270000002004963,
+            "decision_ms_p95": 0.7677419999936319,
+            "decision_ms_max": 3.6545699999805947
+          }
+        },
+        {
+          "seed": 13,
+          "old": {
+            "score": 177,
+            "errors": 0,
+            "decision_ms_median": 0.14502299995911017,
+            "decision_ms_p95": 0.4586040000731373,
+            "decision_ms_max": 2.6824299999361756
+          },
+          "new": {
+            "score": 190,
+            "errors": 0,
+            "decision_ms_median": 0.27281100005893677,
+            "decision_ms_p95": 0.703060000091682,
+            "decision_ms_max": 2.729455999997299
+          }
+        },
+        {
+          "seed": 14,
+          "old": {
+            "score": 181,
+            "errors": 0,
+            "decision_ms_median": 0.1544870000316223,
+            "decision_ms_p95": 0.40454600002703955,
+            "decision_ms_max": 2.7824320000036096
+          },
+          "new": {
+            "score": 199,
+            "errors": 0,
+            "decision_ms_median": 0.23163200000908546,
+            "decision_ms_p95": 0.6340300000147181,
+            "decision_ms_max": 2.8044370000088747
+          }
+        },
+        {
+          "seed": 15,
+          "old": {
+            "score": 185,
+            "errors": 0,
+            "decision_ms_median": 0.14366549999067502,
+            "decision_ms_p95": 0.41900600001554267,
+            "decision_ms_max": 3.0642479999869465
+          },
+          "new": {
+            "score": 184,
+            "errors": 0,
+            "decision_ms_median": 0.205242999982147,
+            "decision_ms_p95": 0.7162429999425513,
+            "decision_ms_max": 3.2081340000331693
+          }
+        },
+        {
+          "seed": 16,
+          "old": {
+            "score": 172,
+            "errors": 0,
+            "decision_ms_median": 0.15552000002116984,
+            "decision_ms_p95": 0.4648110000289307,
+            "decision_ms_max": 2.4862209999128027
+          },
+          "new": {
+            "score": 181,
+            "errors": 0,
+            "decision_ms_median": 0.20634450004308746,
+            "decision_ms_p95": 0.5765360000395958,
+            "decision_ms_max": 3.5557559999688237
+          }
+        },
+        {
+          "seed": 17,
+          "old": {
+            "score": 175,
+            "errors": 0,
+            "decision_ms_median": 0.1484345000335452,
+            "decision_ms_p95": 0.48869700003706384,
+            "decision_ms_max": 4.171557999939068
+          },
+          "new": {
+            "score": 179,
+            "errors": 0,
+            "decision_ms_median": 0.220393500001137,
+            "decision_ms_p95": 0.6404629999678946,
+            "decision_ms_max": 4.8521459999619765
+          }
+        },
+        {
+          "seed": 18,
+          "old": {
+            "score": 200,
+            "errors": 0,
+            "decision_ms_median": 0.15279550001423559,
+            "decision_ms_p95": 0.47522200009098015,
+            "decision_ms_max": 3.4326689999488735
+          },
+          "new": {
+            "score": 182,
+            "errors": 0,
+            "decision_ms_median": 0.19581999998763422,
+            "decision_ms_p95": 0.5260560000124315,
+            "decision_ms_max": 3.19415299998127
+          }
+        },
+        {
+          "seed": 19,
+          "old": {
+            "score": 181,
+            "errors": 0,
+            "decision_ms_median": 0.16422349995082186,
+            "decision_ms_p95": 0.5878709999933562,
+            "decision_ms_max": 2.828036999972028
+          },
+          "new": {
+            "score": 188,
+            "errors": 0,
+            "decision_ms_median": 0.23462300003984637,
+            "decision_ms_p95": 0.7755230000157098,
+            "decision_ms_max": 2.8758559999459976
+          }
+        }
+      ],
+      "old_mean": 185.1,
+      "new_mean": 187.55,
+      "mean_delta": 2.45,
+      "wins": 13,
+      "ties": 0,
+      "losses": 7
+    },
+    {
+      "engine": "minisim",
+      "store": "hard",
+      "games": [
+        {
+          "seed": 0,
+          "old": {
+            "score": 235,
+            "errors": 0,
+            "decision_ms_median": 0.23694200001500576,
+            "decision_ms_p95": 0.798595999981444,
+            "decision_ms_max": 6.881986000053075
+          },
+          "new": {
+            "score": 227,
+            "errors": 0,
+            "decision_ms_median": 0.3365499999858912,
+            "decision_ms_p95": 1.4116370000465395,
+            "decision_ms_max": 6.55466900002466
+          }
+        },
+        {
+          "seed": 1,
+          "old": {
+            "score": 231,
+            "errors": 0,
+            "decision_ms_median": 0.24123700001155157,
+            "decision_ms_p95": 0.7434370000964918,
+            "decision_ms_max": 5.853542000068046
+          },
+          "new": {
+            "score": 237,
+            "errors": 0,
+            "decision_ms_median": 0.32003350003151354,
+            "decision_ms_p95": 0.9148799999820767,
+            "decision_ms_max": 7.292805000020053
+          }
+        },
+        {
+          "seed": 2,
+          "old": {
+            "score": 224,
+            "errors": 0,
+            "decision_ms_median": 0.21094449999736753,
+            "decision_ms_p95": 0.8828329999914786,
+            "decision_ms_max": 6.060515000058331
+          },
+          "new": {
+            "score": 212,
+            "errors": 0,
+            "decision_ms_median": 0.30727550000619885,
+            "decision_ms_p95": 0.990788000081011,
+            "decision_ms_max": 6.624142999953619
+          }
+        },
+        {
+          "seed": 3,
+          "old": {
+            "score": 222,
+            "errors": 0,
+            "decision_ms_median": 0.2318935000289457,
+            "decision_ms_p95": 0.6795640000518688,
+            "decision_ms_max": 6.672798999943552
+          },
+          "new": {
+            "score": 215,
+            "errors": 0,
+            "decision_ms_median": 0.3064484999413253,
+            "decision_ms_p95": 0.9815680000428983,
+            "decision_ms_max": 7.335782999916773
+          }
+        },
+        {
+          "seed": 4,
+          "old": {
+            "score": 218,
+            "errors": 0,
+            "decision_ms_median": 0.2611135000165632,
+            "decision_ms_p95": 0.8133129999805533,
+            "decision_ms_max": 4.8866319999660845
+          },
+          "new": {
+            "score": 211,
+            "errors": 0,
+            "decision_ms_median": 0.3851234999956432,
+            "decision_ms_p95": 1.127142999962416,
+            "decision_ms_max": 5.765569000004689
+          }
+        },
+        {
+          "seed": 5,
+          "old": {
+            "score": 219,
+            "errors": 0,
+            "decision_ms_median": 0.2502829999571077,
+            "decision_ms_p95": 0.9553730000106953,
+            "decision_ms_max": 6.165668999983609
+          },
+          "new": {
+            "score": 212,
+            "errors": 0,
+            "decision_ms_median": 0.33555050003997167,
+            "decision_ms_p95": 1.4854470000500442,
+            "decision_ms_max": 6.534259999966707
+          }
+        },
+        {
+          "seed": 6,
+          "old": {
+            "score": 233,
+            "errors": 0,
+            "decision_ms_median": 0.28895700000930447,
+            "decision_ms_p95": 0.9306700000024648,
+            "decision_ms_max": 7.724924000058309
+          },
+          "new": {
+            "score": 226,
+            "errors": 0,
+            "decision_ms_median": 0.3550839999775235,
+            "decision_ms_p95": 1.3319949999868186,
+            "decision_ms_max": 6.337585999972362
+          }
+        },
+        {
+          "seed": 7,
+          "old": {
+            "score": 222,
+            "errors": 0,
+            "decision_ms_median": 0.24441850001721832,
+            "decision_ms_p95": 0.8087579999482841,
+            "decision_ms_max": 7.973302999971565
+          },
+          "new": {
+            "score": 205,
+            "errors": 0,
+            "decision_ms_median": 0.3055364999795529,
+            "decision_ms_p95": 1.2621729999864328,
+            "decision_ms_max": 9.987292000005255
+          }
+        },
+        {
+          "seed": 8,
+          "old": {
+            "score": 218,
+            "errors": 0,
+            "decision_ms_median": 0.26967550002154894,
+            "decision_ms_p95": 0.9206580000409303,
+            "decision_ms_max": 6.0192229999529445
+          },
+          "new": {
+            "score": 218,
+            "errors": 0,
+            "decision_ms_median": 0.37641350002104446,
+            "decision_ms_p95": 1.2824730000602358,
+            "decision_ms_max": 6.650142000012238
+          }
+        },
+        {
+          "seed": 9,
+          "old": {
+            "score": 212,
+            "errors": 0,
+            "decision_ms_median": 0.2686735000452245,
+            "decision_ms_p95": 1.0127130000228135,
+            "decision_ms_max": 5.368416999999681
+          },
+          "new": {
+            "score": 196,
+            "errors": 0,
+            "decision_ms_median": 0.29536049999023817,
+            "decision_ms_p95": 1.1217869999882168,
+            "decision_ms_max": 6.175374999997985
+          }
+        },
+        {
+          "seed": 10,
+          "old": {
+            "score": 222,
+            "errors": 0,
+            "decision_ms_median": 0.2558884999643851,
+            "decision_ms_p95": 0.9540510000078939,
+            "decision_ms_max": 8.02141400004075
+          },
+          "new": {
+            "score": 200,
+            "errors": 0,
+            "decision_ms_median": 0.38267449997420044,
+            "decision_ms_p95": 1.133714000047803,
+            "decision_ms_max": 6.416672999989714
+          }
+        },
+        {
+          "seed": 11,
+          "old": {
+            "score": 199,
+            "errors": 0,
+            "decision_ms_median": 0.2563350000173159,
+            "decision_ms_p95": 0.8693209999819373,
+            "decision_ms_max": 5.96992600003432
+          },
+          "new": {
+            "score": 205,
+            "errors": 0,
+            "decision_ms_median": 0.32021899994560954,
+            "decision_ms_p95": 1.1103059999868492,
+            "decision_ms_max": 6.66741700001694
+          }
+        },
+        {
+          "seed": 12,
+          "old": {
+            "score": 227,
+            "errors": 0,
+            "decision_ms_median": 0.24232250001432476,
+            "decision_ms_p95": 0.9404500000300686,
+            "decision_ms_max": 5.883098000026621
+          },
+          "new": {
+            "score": 218,
+            "errors": 0,
+            "decision_ms_median": 0.3739950000181125,
+            "decision_ms_p95": 1.3875890000463187,
+            "decision_ms_max": 9.444114999951125
+          }
+        },
+        {
+          "seed": 13,
+          "old": {
+            "score": 201,
+            "errors": 0,
+            "decision_ms_median": 0.280088999943473,
+            "decision_ms_p95": 0.8438689999366034,
+            "decision_ms_max": 5.801645000019562
+          },
+          "new": {
+            "score": 218,
+            "errors": 0,
+            "decision_ms_median": 0.37806000000273343,
+            "decision_ms_p95": 1.204706999942573,
+            "decision_ms_max": 9.634431999984372
+          }
+        },
+        {
+          "seed": 14,
+          "old": {
+            "score": 232,
+            "errors": 0,
+            "decision_ms_median": 0.23810649997813016,
+            "decision_ms_p95": 0.7638029999270657,
+            "decision_ms_max": 7.748211999910382
+          },
+          "new": {
+            "score": 227,
+            "errors": 0,
+            "decision_ms_median": 0.3210539999258799,
+            "decision_ms_p95": 1.0916810000480837,
+            "decision_ms_max": 5.884315000002971
+          }
+        },
+        {
+          "seed": 15,
+          "old": {
+            "score": 211,
+            "errors": 0,
+            "decision_ms_median": 0.21390600005588567,
+            "decision_ms_p95": 0.7652020000250559,
+            "decision_ms_max": 5.916324000054374
+          },
+          "new": {
+            "score": 223,
+            "errors": 0,
+            "decision_ms_median": 0.3345750000107728,
+            "decision_ms_p95": 1.0912049999660667,
+            "decision_ms_max": 7.675297999981012
+          }
+        },
+        {
+          "seed": 16,
+          "old": {
+            "score": 224,
+            "errors": 0,
+            "decision_ms_median": 0.24245700006986226,
+            "decision_ms_p95": 0.8470889999898645,
+            "decision_ms_max": 10.972515000048588
+          },
+          "new": {
+            "score": 207,
+            "errors": 0,
+            "decision_ms_median": 0.3214654999510458,
+            "decision_ms_p95": 1.0089509999033908,
+            "decision_ms_max": 6.473407000044062
+          }
+        },
+        {
+          "seed": 17,
+          "old": {
+            "score": 214,
+            "errors": 0,
+            "decision_ms_median": 0.27143350001779254,
+            "decision_ms_p95": 1.0280349999902683,
+            "decision_ms_max": 6.491911000011896
+          },
+          "new": {
+            "score": 216,
+            "errors": 0,
+            "decision_ms_median": 0.3497330000072907,
+            "decision_ms_p95": 1.2957769999957236,
+            "decision_ms_max": 9.266490999948473
+          }
+        },
+        {
+          "seed": 18,
+          "old": {
+            "score": 217,
+            "errors": 0,
+            "decision_ms_median": 0.22678400000586407,
+            "decision_ms_p95": 0.873146000003544,
+            "decision_ms_max": 5.619247000026917
+          },
+          "new": {
+            "score": 233,
+            "errors": 0,
+            "decision_ms_median": 0.33502049996059213,
+            "decision_ms_p95": 1.8872570000212363,
+            "decision_ms_max": 7.066929000075106
+          }
+        },
+        {
+          "seed": 19,
+          "old": {
+            "score": 213,
+            "errors": 0,
+            "decision_ms_median": 0.2723280000509476,
+            "decision_ms_p95": 2.0567410000467135,
+            "decision_ms_max": 8.114493999983097
+          },
+          "new": {
+            "score": 231,
+            "errors": 0,
+            "decision_ms_median": 0.37578399997073575,
+            "decision_ms_p95": 1.5893659999619558,
+            "decision_ms_max": 12.910019999935685
+          }
+        }
+      ],
+      "old_mean": 219.7,
+      "new_mean": 216.85,
+      "mean_delta": -2.85,
+      "wins": 7,
+      "ties": 1,
+      "losses": 12
+    },
+    {
+      "engine": "minisim",
+      "store": "expert",
+      "games": [
+        {
+          "seed": 0,
+          "old": {
+            "score": 256,
+            "errors": 0,
+            "decision_ms_median": 0.8292495000432609,
+            "decision_ms_p95": 3.3263620000525407,
+            "decision_ms_max": 15.669279000007919
+          },
+          "new": {
+            "score": 245,
+            "errors": 0,
+            "decision_ms_median": 0.857853500008332,
+            "decision_ms_p95": 3.9769649999925605,
+            "decision_ms_max": 17.567070000040985
+          }
+        },
+        {
+          "seed": 1,
+          "old": {
+            "score": 272,
+            "errors": 0,
+            "decision_ms_median": 0.7445304999578184,
+            "decision_ms_p95": 3.034835999983443,
+            "decision_ms_max": 13.738176000060776
+          },
+          "new": {
+            "score": 244,
+            "errors": 0,
+            "decision_ms_median": 0.9137220000070556,
+            "decision_ms_p95": 3.7550939999846378,
+            "decision_ms_max": 16.149410000025455
+          }
+        },
+        {
+          "seed": 2,
+          "old": {
+            "score": 243,
+            "errors": 0,
+            "decision_ms_median": 0.6307424999931754,
+            "decision_ms_p95": 2.461015999983829,
+            "decision_ms_max": 19.883374000073673
+          },
+          "new": {
+            "score": 253,
+            "errors": 0,
+            "decision_ms_median": 1.0103670000489728,
+            "decision_ms_p95": 3.345091000028333,
+            "decision_ms_max": 16.033010000001013
+          }
+        },
+        {
+          "seed": 3,
+          "old": {
+            "score": 273,
+            "errors": 0,
+            "decision_ms_median": 0.7586044999925434,
+            "decision_ms_p95": 2.881879999904413,
+            "decision_ms_max": 17.159220999928948
+          },
+          "new": {
+            "score": 244,
+            "errors": 0,
+            "decision_ms_median": 0.872847999971782,
+            "decision_ms_p95": 3.889711000056195,
+            "decision_ms_max": 20.27851599996211
+          }
+        },
+        {
+          "seed": 4,
+          "old": {
+            "score": 286,
+            "errors": 0,
+            "decision_ms_median": 0.5232654999645092,
+            "decision_ms_p95": 2.161653000030128,
+            "decision_ms_max": 15.12991399999919
+          },
+          "new": {
+            "score": 266,
+            "errors": 0,
+            "decision_ms_median": 0.7830724999848826,
+            "decision_ms_p95": 3.4642949999579287,
+            "decision_ms_max": 15.19159800000125
+          }
+        },
+        {
+          "seed": 5,
+          "old": {
+            "score": 266,
+            "errors": 0,
+            "decision_ms_median": 0.625898000066627,
+            "decision_ms_p95": 2.085037999904671,
+            "decision_ms_max": 16.15469800003666
+          },
+          "new": {
+            "score": 243,
+            "errors": 0,
+            "decision_ms_median": 0.8557324999856064,
+            "decision_ms_p95": 4.323962000057691,
+            "decision_ms_max": 25.828379000017776
+          }
+        },
+        {
+          "seed": 6,
+          "old": {
+            "score": 252,
+            "errors": 0,
+            "decision_ms_median": 0.6469134999633752,
+            "decision_ms_p95": 3.309974999979204,
+            "decision_ms_max": 14.952325999956884
+          },
+          "new": {
+            "score": 265,
+            "errors": 0,
+            "decision_ms_median": 1.1040154999477636,
+            "decision_ms_p95": 7.374427999934596,
+            "decision_ms_max": 27.700971000058416
+          }
+        },
+        {
+          "seed": 7,
+          "old": {
+            "score": 245,
+            "errors": 0,
+            "decision_ms_median": 0.8865825000157201,
+            "decision_ms_p95": 3.6133440000867267,
+            "decision_ms_max": 14.214344000038182
+          },
+          "new": {
+            "score": 251,
+            "errors": 0,
+            "decision_ms_median": 0.8946125000193206,
+            "decision_ms_p95": 3.79136699996252,
+            "decision_ms_max": 28.224308000062592
+          }
+        },
+        {
+          "seed": 8,
+          "old": {
+            "score": 272,
+            "errors": 0,
+            "decision_ms_median": 0.650614499988933,
+            "decision_ms_p95": 3.0535440000676317,
+            "decision_ms_max": 18.07936900002005
+          },
+          "new": {
+            "score": 232,
+            "errors": 0,
+            "decision_ms_median": 0.8653819999722145,
+            "decision_ms_p95": 3.089829000032296,
+            "decision_ms_max": 16.70683800000461
+          }
+        },
+        {
+          "seed": 9,
+          "old": {
+            "score": 229,
+            "errors": 0,
+            "decision_ms_median": 0.7445544999882259,
+            "decision_ms_p95": 2.68195499995727,
+            "decision_ms_max": 22.466259999987415
+          },
+          "new": {
+            "score": 258,
+            "errors": 0,
+            "decision_ms_median": 0.8207264999668951,
+            "decision_ms_p95": 4.832433000046876,
+            "decision_ms_max": 14.893867999944632
+          }
+        },
+        {
+          "seed": 10,
+          "old": {
+            "score": 263,
+            "errors": 0,
+            "decision_ms_median": 0.7679374999725042,
+            "decision_ms_p95": 4.190047000065533,
+            "decision_ms_max": 17.46145799995702
+          },
+          "new": {
+            "score": 253,
+            "errors": 0,
+            "decision_ms_median": 1.167170500082193,
+            "decision_ms_p95": 4.346940999994331,
+            "decision_ms_max": 36.27594500005671
+          }
+        },
+        {
+          "seed": 11,
+          "old": {
+            "score": 260,
+            "errors": 0,
+            "decision_ms_median": 0.5667584999287101,
+            "decision_ms_p95": 2.7789060000031895,
+            "decision_ms_max": 31.597248000025502
+          },
+          "new": {
+            "score": 240,
+            "errors": 0,
+            "decision_ms_median": 0.8375615000204562,
+            "decision_ms_p95": 3.5249189999149166,
+            "decision_ms_max": 15.832192999937433
+          }
+        },
+        {
+          "seed": 12,
+          "old": {
+            "score": 253,
+            "errors": 0,
+            "decision_ms_median": 0.6932354999662493,
+            "decision_ms_p95": 2.601651999952992,
+            "decision_ms_max": 21.85175399995387
+          },
+          "new": {
+            "score": 255,
+            "errors": 0,
+            "decision_ms_median": 1.0248500000216154,
+            "decision_ms_p95": 4.474621000099432,
+            "decision_ms_max": 16.471367000008286
+          }
+        },
+        {
+          "seed": 13,
+          "old": {
+            "score": 267,
+            "errors": 0,
+            "decision_ms_median": 0.6809624999846164,
+            "decision_ms_p95": 2.5926470000285917,
+            "decision_ms_max": 17.083176999904026
+          },
+          "new": {
+            "score": 254,
+            "errors": 0,
+            "decision_ms_median": 0.9092590000250311,
+            "decision_ms_p95": 4.551798999955281,
+            "decision_ms_max": 17.374895999978435
+          }
+        },
+        {
+          "seed": 14,
+          "old": {
+            "score": 269,
+            "errors": 0,
+            "decision_ms_median": 0.7019739999805097,
+            "decision_ms_p95": 2.2159620000365976,
+            "decision_ms_max": 12.989507999918715
+          },
+          "new": {
+            "score": 270,
+            "errors": 0,
+            "decision_ms_median": 0.9958974999904058,
+            "decision_ms_p95": 3.487062000090191,
+            "decision_ms_max": 17.88761299997077
+          }
+        },
+        {
+          "seed": 15,
+          "old": {
+            "score": 269,
+            "errors": 0,
+            "decision_ms_median": 0.6968300000380623,
+            "decision_ms_p95": 2.6207090000980315,
+            "decision_ms_max": 15.866369999912422
+          },
+          "new": {
+            "score": 239,
+            "errors": 0,
+            "decision_ms_median": 0.9139884999740389,
+            "decision_ms_p95": 3.3957200000713783,
+            "decision_ms_max": 16.15239099999144
+          }
+        },
+        {
+          "seed": 16,
+          "old": {
+            "score": 270,
+            "errors": 0,
+            "decision_ms_median": 0.587036999945667,
+            "decision_ms_p95": 2.5262350000048173,
+            "decision_ms_max": 14.204297999981463
+          },
+          "new": {
+            "score": 248,
+            "errors": 0,
+            "decision_ms_median": 1.0131665000017165,
+            "decision_ms_p95": 3.7122269999372293,
+            "decision_ms_max": 27.07339599999159
+          }
+        },
+        {
+          "seed": 17,
+          "old": {
+            "score": 260,
+            "errors": 0,
+            "decision_ms_median": 0.6556529999670602,
+            "decision_ms_p95": 3.1735489999391575,
+            "decision_ms_max": 19.465921000005437
+          },
+          "new": {
+            "score": 245,
+            "errors": 0,
+            "decision_ms_median": 0.8857540000235531,
+            "decision_ms_p95": 3.823763000013969,
+            "decision_ms_max": 17.043866999983948
+          }
+        },
+        {
+          "seed": 18,
+          "old": {
+            "score": 256,
+            "errors": 0,
+            "decision_ms_median": 0.5422610000209716,
+            "decision_ms_p95": 1.937967000003482,
+            "decision_ms_max": 15.59934899989912
+          },
+          "new": {
+            "score": 266,
+            "errors": 0,
+            "decision_ms_median": 0.7720225000298342,
+            "decision_ms_p95": 2.8374729999995907,
+            "decision_ms_max": 17.217364999964957
+          }
+        },
+        {
+          "seed": 19,
+          "old": {
+            "score": 267,
+            "errors": 0,
+            "decision_ms_median": 0.630258999990474,
+            "decision_ms_p95": 2.3117149999052344,
+            "decision_ms_max": 17.987052999956177
+          },
+          "new": {
+            "score": 258,
+            "errors": 0,
+            "decision_ms_median": 0.7915364999462327,
+            "decision_ms_p95": 3.8381350000236125,
+            "decision_ms_max": 17.18748799999048
+          }
+        }
+      ],
+      "old_mean": 261.4,
+      "new_mean": 251.45,
+      "mean_delta": -9.95,
+      "wins": 7,
+      "ties": 0,
+      "losses": 13
+    },
+    {
+      "engine": "minisim",
+      "store": "nightmare",
+      "games": [
+        {
+          "seed": 0,
+          "old": {
+            "score": 630,
+            "errors": 0,
+            "decision_ms_median": 1.6913034999674892,
+            "decision_ms_p95": 5.961501999991015,
+            "decision_ms_max": 27.335375000006934
+          },
+          "new": {
+            "score": 588,
+            "errors": 0,
+            "decision_ms_median": 2.482264499917619,
+            "decision_ms_p95": 8.544484999902124,
+            "decision_ms_max": 32.17395199999373
+          }
+        },
+        {
+          "seed": 1,
+          "old": {
+            "score": 625,
+            "errors": 0,
+            "decision_ms_median": 1.3726184999995894,
+            "decision_ms_p95": 6.475171999909435,
+            "decision_ms_max": 29.818707000003997
+          },
+          "new": {
+            "score": 594,
+            "errors": 0,
+            "decision_ms_median": 2.4742715000343196,
+            "decision_ms_p95": 8.049036999977943,
+            "decision_ms_max": 28.115584000033778
+          }
+        },
+        {
+          "seed": 2,
+          "old": {
+            "score": 629,
+            "errors": 0,
+            "decision_ms_median": 1.622227000041221,
+            "decision_ms_p95": 6.278797000049963,
+            "decision_ms_max": 24.65986200002135
+          },
+          "new": {
+            "score": 547,
+            "errors": 0,
+            "decision_ms_median": 2.5064409999799864,
+            "decision_ms_p95": 9.382314999925256,
+            "decision_ms_max": 27.400105999959123
+          }
+        },
+        {
+          "seed": 3,
+          "old": {
+            "score": 597,
+            "errors": 0,
+            "decision_ms_median": 1.8059724999943683,
+            "decision_ms_p95": 5.906475999950089,
+            "decision_ms_max": 26.99367400009578
+          },
+          "new": {
+            "score": 605,
+            "errors": 0,
+            "decision_ms_median": 2.424653499986107,
+            "decision_ms_p95": 7.904306000000361,
+            "decision_ms_max": 55.83303100002013
+          }
+        },
+        {
+          "seed": 4,
+          "old": {
+            "score": 600,
+            "errors": 0,
+            "decision_ms_median": 1.6269459999875835,
+            "decision_ms_p95": 7.578833000025043,
+            "decision_ms_max": 27.36077800000203
+          },
+          "new": {
+            "score": 578,
+            "errors": 0,
+            "decision_ms_median": 2.0581675000244104,
+            "decision_ms_p95": 7.984467000028417,
+            "decision_ms_max": 161.20151600000554
+          }
+        },
+        {
+          "seed": 5,
+          "old": {
+            "score": 624,
+            "errors": 0,
+            "decision_ms_median": 1.8510439999772643,
+            "decision_ms_p95": 7.041909000008673,
+            "decision_ms_max": 26.17226099994241
+          },
+          "new": {
+            "score": 570,
+            "errors": 0,
+            "decision_ms_median": 2.5825250000366395,
+            "decision_ms_p95": 8.869921000041359,
+            "decision_ms_max": 31.238479999956326
+          }
+        },
+        {
+          "seed": 6,
+          "old": {
+            "score": 600,
+            "errors": 0,
+            "decision_ms_median": 1.6968859999906272,
+            "decision_ms_p95": 5.8685739999191355,
+            "decision_ms_max": 29.158823999978267
+          },
+          "new": {
+            "score": 561,
+            "errors": 0,
+            "decision_ms_median": 2.1780939999871407,
+            "decision_ms_p95": 9.64730900000177,
+            "decision_ms_max": 34.93605599999228
+          }
+        },
+        {
+          "seed": 7,
+          "old": {
+            "score": 629,
+            "errors": 0,
+            "decision_ms_median": 1.468124999973952,
+            "decision_ms_p95": 5.877227000041785,
+            "decision_ms_max": 38.711398000032204
+          },
+          "new": {
+            "score": 555,
+            "errors": 0,
+            "decision_ms_median": 2.336371000012605,
+            "decision_ms_p95": 8.168073999968328,
+            "decision_ms_max": 26.93430800002261
+          }
+        },
+        {
+          "seed": 8,
+          "old": {
+            "score": 617,
+            "errors": 0,
+            "decision_ms_median": 1.5572015000202555,
+            "decision_ms_p95": 6.205068999975083,
+            "decision_ms_max": 23.487443000021813
+          },
+          "new": {
+            "score": 593,
+            "errors": 0,
+            "decision_ms_median": 2.0746320000739615,
+            "decision_ms_p95": 7.176391999905718,
+            "decision_ms_max": 29.203591000054985
+          }
+        },
+        {
+          "seed": 9,
+          "old": {
+            "score": 576,
+            "errors": 0,
+            "decision_ms_median": 1.656007000065074,
+            "decision_ms_p95": 6.597226999929262,
+            "decision_ms_max": 30.840506999993522
+          },
+          "new": {
+            "score": 568,
+            "errors": 0,
+            "decision_ms_median": 2.0228165000162335,
+            "decision_ms_p95": 8.018853999942621,
+            "decision_ms_max": 28.36259000002883
+          }
+        },
+        {
+          "seed": 10,
+          "old": {
+            "score": 596,
+            "errors": 0,
+            "decision_ms_median": 1.560799499998211,
+            "decision_ms_p95": 6.257774999994581,
+            "decision_ms_max": 28.590574999952878
+          },
+          "new": {
+            "score": 586,
+            "errors": 0,
+            "decision_ms_median": 2.4841824999839446,
+            "decision_ms_p95": 8.141820999981064,
+            "decision_ms_max": 31.206080000060865
+          }
+        },
+        {
+          "seed": 11,
+          "old": {
+            "score": 628,
+            "errors": 0,
+            "decision_ms_median": 1.6023485000005167,
+            "decision_ms_p95": 5.279190999999628,
+            "decision_ms_max": 24.617662999958156
+          },
+          "new": {
+            "score": 563,
+            "errors": 0,
+            "decision_ms_median": 2.0016114999634738,
+            "decision_ms_p95": 7.8919989999803875,
+            "decision_ms_max": 36.41357899994091
+          }
+        },
+        {
+          "seed": 12,
+          "old": {
+            "score": 622,
+            "errors": 0,
+            "decision_ms_median": 1.5766139999300322,
+            "decision_ms_p95": 7.907836999947904,
+            "decision_ms_max": 32.532055999922704
+          },
+          "new": {
+            "score": 627,
+            "errors": 0,
+            "decision_ms_median": 2.4032974999954604,
+            "decision_ms_p95": 8.21710900004291,
+            "decision_ms_max": 30.61115000002701
+          }
+        },
+        {
+          "seed": 13,
+          "old": {
+            "score": 616,
+            "errors": 0,
+            "decision_ms_median": 1.4730775000089125,
+            "decision_ms_p95": 6.242066999902818,
+            "decision_ms_max": 26.85891700002685
+          },
+          "new": {
+            "score": 593,
+            "errors": 0,
+            "decision_ms_median": 2.048188499998105,
+            "decision_ms_p95": 7.698657999981151,
+            "decision_ms_max": 34.244640999986586
+          }
+        },
+        {
+          "seed": 14,
+          "old": {
+            "score": 595,
+            "errors": 0,
+            "decision_ms_median": 1.582796500031236,
+            "decision_ms_p95": 6.219569999984742,
+            "decision_ms_max": 31.61191599997437
+          },
+          "new": {
+            "score": 610,
+            "errors": 0,
+            "decision_ms_median": 2.2765819999790438,
+            "decision_ms_p95": 8.172808999916015,
+            "decision_ms_max": 28.336209000030976
+          }
+        },
+        {
+          "seed": 15,
+          "old": {
+            "score": 613,
+            "errors": 0,
+            "decision_ms_median": 1.7050540000127512,
+            "decision_ms_p95": 6.591770999989421,
+            "decision_ms_max": 28.480704999992668
+          },
+          "new": {
+            "score": 553,
+            "errors": 0,
+            "decision_ms_median": 2.294753500052593,
+            "decision_ms_p95": 6.356283000059193,
+            "decision_ms_max": 30.406433999928595
+          }
+        },
+        {
+          "seed": 16,
+          "old": {
+            "score": 603,
+            "errors": 0,
+            "decision_ms_median": 1.3908879999462442,
+            "decision_ms_p95": 5.751296999960687,
+            "decision_ms_max": 24.02419700001701
+          },
+          "new": {
+            "score": 646,
+            "errors": 0,
+            "decision_ms_median": 2.3218025000346643,
+            "decision_ms_p95": 7.610403000057886,
+            "decision_ms_max": 25.635239000052934
+          }
+        },
+        {
+          "seed": 17,
+          "old": {
+            "score": 663,
+            "errors": 0,
+            "decision_ms_median": 1.7222380000134763,
+            "decision_ms_p95": 7.0594670000900805,
+            "decision_ms_max": 28.206917000034082
+          },
+          "new": {
+            "score": 620,
+            "errors": 0,
+            "decision_ms_median": 2.4142094999888286,
+            "decision_ms_p95": 6.779650999988007,
+            "decision_ms_max": 28.582620000065617
+          }
+        },
+        {
+          "seed": 18,
+          "old": {
+            "score": 638,
+            "errors": 0,
+            "decision_ms_median": 1.702310000041507,
+            "decision_ms_p95": 5.364128999985951,
+            "decision_ms_max": 25.527674999921146
+          },
+          "new": {
+            "score": 594,
+            "errors": 0,
+            "decision_ms_median": 1.8679340000176126,
+            "decision_ms_p95": 7.8408900000113135,
+            "decision_ms_max": 37.10964399999739
+          }
+        },
+        {
+          "seed": 19,
+          "old": {
+            "score": 600,
+            "errors": 0,
+            "decision_ms_median": 1.7008359999977074,
+            "decision_ms_p95": 6.795648999968762,
+            "decision_ms_max": 25.740028999962306
+          },
+          "new": {
+            "score": 562,
+            "errors": 0,
+            "decision_ms_median": 2.6712205000194444,
+            "decision_ms_p95": 8.859847000053378,
+            "decision_ms_max": 24.82420399996954
+          }
+        }
+      ],
+      "old_mean": 615.05,
+      "new_mean": 585.65,
+      "mean_delta": -29.4,
+      "wins": 4,
+      "ties": 0,
+      "losses": 16
+    },
+    {
+      "engine": "minisim_protocol",
+      "store": "easy",
+      "games": [
+        {
+          "seed": 0,
+          "old": {
+            "score": 110,
+            "errors": 0,
+            "decision_ms_median": 0.04627399994205916,
+            "decision_ms_p95": 0.12690599999132246,
+            "decision_ms_max": 1.1844759999348753
+          },
+          "new": {
+            "score": 110,
+            "errors": 0,
+            "decision_ms_median": 0.06926899999371017,
+            "decision_ms_p95": 0.25532799998018163,
+            "decision_ms_max": 1.6728370000009818
+          }
+        },
+        {
+          "seed": 1,
+          "old": {
+            "score": 112,
+            "errors": 0,
+            "decision_ms_median": 0.05015549999143332,
+            "decision_ms_p95": 0.15881999991051998,
+            "decision_ms_max": 1.370574000020497
+          },
+          "new": {
+            "score": 112,
+            "errors": 0,
+            "decision_ms_median": 0.06837500001211083,
+            "decision_ms_p95": 0.31455600003482687,
+            "decision_ms_max": 2.006894000032844
+          }
+        },
+        {
+          "seed": 2,
+          "old": {
+            "score": 106,
+            "errors": 0,
+            "decision_ms_median": 0.04476150002119539,
+            "decision_ms_p95": 0.17810400004236726,
+            "decision_ms_max": 0.8404220000102214
+          },
+          "new": {
+            "score": 113,
+            "errors": 0,
+            "decision_ms_median": 0.05778500008091214,
+            "decision_ms_p95": 0.18800399993779138,
+            "decision_ms_max": 0.9112390000609594
+          }
+        },
+        {
+          "seed": 3,
+          "old": {
+            "score": 110,
+            "errors": 0,
+            "decision_ms_median": 0.049075999925207725,
+            "decision_ms_p95": 0.18681300002754142,
+            "decision_ms_max": 1.0768200000939032
+          },
+          "new": {
+            "score": 110,
+            "errors": 0,
+            "decision_ms_median": 0.06131900005357238,
+            "decision_ms_p95": 0.27837200002522877,
+            "decision_ms_max": 1.255028999935348
+          }
+        },
+        {
+          "seed": 4,
+          "old": {
+            "score": 104,
+            "errors": 0,
+            "decision_ms_median": 0.043511499995929626,
+            "decision_ms_p95": 0.17090099993311014,
+            "decision_ms_max": 2.021994000074301
+          },
+          "new": {
+            "score": 104,
+            "errors": 0,
+            "decision_ms_median": 0.060813999994024925,
+            "decision_ms_p95": 0.20381000001634675,
+            "decision_ms_max": 1.1188700000275276
+          }
+        },
+        {
+          "seed": 5,
+          "old": {
+            "score": 103,
+            "errors": 0,
+            "decision_ms_median": 0.041493000026093796,
+            "decision_ms_p95": 0.09864800006198493,
+            "decision_ms_max": 0.9271919999491729
+          },
+          "new": {
+            "score": 103,
+            "errors": 0,
+            "decision_ms_median": 0.06350099999963277,
+            "decision_ms_p95": 0.19088099998043617,
+            "decision_ms_max": 1.1609450000378274
+          }
+        },
+        {
+          "seed": 6,
+          "old": {
+            "score": 117,
+            "errors": 0,
+            "decision_ms_median": 0.047477999999046006,
+            "decision_ms_p95": 0.158745000021554,
+            "decision_ms_max": 1.3996110000107365
+          },
+          "new": {
+            "score": 117,
+            "errors": 0,
+            "decision_ms_median": 0.061625000000731234,
+            "decision_ms_p95": 0.2666739999312995,
+            "decision_ms_max": 1.324640999996518
+          }
+        },
+        {
+          "seed": 7,
+          "old": {
+            "score": 108,
+            "errors": 0,
+            "decision_ms_median": 0.04689100001087354,
+            "decision_ms_p95": 0.15145500003654888,
+            "decision_ms_max": 0.8858400000235633
+          },
+          "new": {
+            "score": 108,
+            "errors": 0,
+            "decision_ms_median": 0.06238150001536269,
+            "decision_ms_p95": 0.25357699996675365,
+            "decision_ms_max": 1.3799629999766694
+          }
+        },
+        {
+          "seed": 8,
+          "old": {
+            "score": 98,
+            "errors": 0,
+            "decision_ms_median": 0.04330299998400733,
+            "decision_ms_p95": 0.20455799995033885,
+            "decision_ms_max": 1.1479500000177723
+          },
+          "new": {
+            "score": 104,
+            "errors": 0,
+            "decision_ms_median": 0.05656550001731375,
+            "decision_ms_p95": 0.16308499994011072,
+            "decision_ms_max": 1.1261600000125327
+          }
+        },
+        {
+          "seed": 9,
+          "old": {
+            "score": 107,
+            "errors": 0,
+            "decision_ms_median": 0.04455399999869769,
+            "decision_ms_p95": 0.1430979999668125,
+            "decision_ms_max": 1.459618000012597
+          },
+          "new": {
+            "score": 107,
+            "errors": 0,
+            "decision_ms_median": 0.05847250002943838,
+            "decision_ms_p95": 0.23048500008826522,
+            "decision_ms_max": 1.1003019999407115
+          }
+        },
+        {
+          "seed": 10,
+          "old": {
+            "score": 104,
+            "errors": 0,
+            "decision_ms_median": 0.04625000002533852,
+            "decision_ms_p95": 0.1405729999532923,
+            "decision_ms_max": 1.62071299996569
+          },
+          "new": {
+            "score": 104,
+            "errors": 0,
+            "decision_ms_median": 0.06298249996916638,
+            "decision_ms_p95": 0.23483400002533017,
+            "decision_ms_max": 3.6374649999970643
+          }
+        },
+        {
+          "seed": 11,
+          "old": {
+            "score": 119,
+            "errors": 0,
+            "decision_ms_median": 0.04282150001699847,
+            "decision_ms_p95": 0.1605380000455625,
+            "decision_ms_max": 1.085794999994505
+          },
+          "new": {
+            "score": 119,
+            "errors": 0,
+            "decision_ms_median": 0.06078699999534365,
+            "decision_ms_p95": 0.16805500001737528,
+            "decision_ms_max": 1.5413940000144066
+          }
+        },
+        {
+          "seed": 12,
+          "old": {
+            "score": 103,
+            "errors": 0,
+            "decision_ms_median": 0.04316350003819025,
+            "decision_ms_p95": 0.1375350000216713,
+            "decision_ms_max": 1.7372070000192252
+          },
+          "new": {
+            "score": 109,
+            "errors": 0,
+            "decision_ms_median": 0.06226400000741705,
+            "decision_ms_p95": 0.23903499993593869,
+            "decision_ms_max": 1.7955769999389304
+          }
+        },
+        {
+          "seed": 13,
+          "old": {
+            "score": 113,
+            "errors": 0,
+            "decision_ms_median": 0.039829499996812956,
+            "decision_ms_p95": 0.14202800002749427,
+            "decision_ms_max": 1.044845999899735
+          },
+          "new": {
+            "score": 113,
+            "errors": 0,
+            "decision_ms_median": 0.05459400000518144,
+            "decision_ms_p95": 0.1424319999614454,
+            "decision_ms_max": 0.9369910000032178
+          }
+        },
+        {
+          "seed": 14,
+          "old": {
+            "score": 107,
+            "errors": 0,
+            "decision_ms_median": 0.041883999983838294,
+            "decision_ms_p95": 0.13055299996267422,
+            "decision_ms_max": 1.5285499999890817
+          },
+          "new": {
+            "score": 107,
+            "errors": 0,
+            "decision_ms_median": 0.062137999975675484,
+            "decision_ms_p95": 0.17278699999678793,
+            "decision_ms_max": 1.2457899999844813
+          }
+        },
+        {
+          "seed": 15,
+          "old": {
+            "score": 94,
+            "errors": 0,
+            "decision_ms_median": 0.048172999981943576,
+            "decision_ms_p95": 0.13965400000870432,
+            "decision_ms_max": 1.1238289999937479
+          },
+          "new": {
+            "score": 94,
+            "errors": 0,
+            "decision_ms_median": 0.06050100000720704,
+            "decision_ms_p95": 0.16583499996158935,
+            "decision_ms_max": 0.9046740000258069
+          }
+        },
+        {
+          "seed": 16,
+          "old": {
+            "score": 109,
+            "errors": 0,
+            "decision_ms_median": 0.044333499999993364,
+            "decision_ms_p95": 0.1591960000268955,
+            "decision_ms_max": 1.591102000020328
+          },
+          "new": {
+            "score": 103,
+            "errors": 0,
+            "decision_ms_median": 0.05682950006757892,
+            "decision_ms_p95": 0.16984000001230015,
+            "decision_ms_max": 1.0225810000292768
+          }
+        },
+        {
+          "seed": 17,
+          "old": {
+            "score": 99,
+            "errors": 0,
+            "decision_ms_median": 0.04330249998929503,
+            "decision_ms_p95": 0.1470640000889034,
+            "decision_ms_max": 1.0566070000095351
+          },
+          "new": {
+            "score": 99,
+            "errors": 0,
+            "decision_ms_median": 0.055240499989395175,
+            "decision_ms_p95": 0.17932800005837635,
+            "decision_ms_max": 1.0080080000989255
+          }
+        },
+        {
+          "seed": 18,
+          "old": {
+            "score": 110,
+            "errors": 0,
+            "decision_ms_median": 0.0491260000217153,
+            "decision_ms_p95": 0.14919299997018243,
+            "decision_ms_max": 1.8129189999172013
+          },
+          "new": {
+            "score": 110,
+            "errors": 0,
+            "decision_ms_median": 0.06562149997080269,
+            "decision_ms_p95": 0.20438100000319537,
+            "decision_ms_max": 1.3492139999016217
+          }
+        },
+        {
+          "seed": 19,
+          "old": {
+            "score": 106,
+            "errors": 0,
+            "decision_ms_median": 0.0481025000453883,
+            "decision_ms_p95": 0.12989200001811696,
+            "decision_ms_max": 1.1683070000572116
+          },
+          "new": {
+            "score": 113,
+            "errors": 0,
+            "decision_ms_median": 0.06307399996785534,
+            "decision_ms_p95": 0.17926500004250556,
+            "decision_ms_max": 1.1472319999938918
+          }
+        }
+      ],
+      "old_mean": 106.95,
+      "new_mean": 107.95,
+      "mean_delta": 1,
+      "wins": 4,
+      "ties": 15,
+      "losses": 1
+    },
+    {
+      "engine": "minisim_protocol",
+      "store": "medium",
+      "games": [
+        {
+          "seed": 0,
+          "old": {
+            "score": 172,
+            "errors": 0,
+            "decision_ms_median": 0.1423274999865498,
+            "decision_ms_p95": 0.6120360000068104,
+            "decision_ms_max": 2.8068809999695077
+          },
+          "new": {
+            "score": 178,
+            "errors": 0,
+            "decision_ms_median": 0.1999964999868098,
+            "decision_ms_p95": 0.6233479999764313,
+            "decision_ms_max": 4.691550999950778
+          }
+        },
+        {
+          "seed": 1,
+          "old": {
+            "score": 181,
+            "errors": 0,
+            "decision_ms_median": 0.14626500001213572,
+            "decision_ms_p95": 0.5593260000296141,
+            "decision_ms_max": 3.0615560000342157
+          },
+          "new": {
+            "score": 191,
+            "errors": 0,
+            "decision_ms_median": 0.19882949999328048,
+            "decision_ms_p95": 1.0863029999654827,
+            "decision_ms_max": 3.327830999978687
+          }
+        },
+        {
+          "seed": 2,
+          "old": {
+            "score": 201,
+            "errors": 0,
+            "decision_ms_median": 0.1486174999740797,
+            "decision_ms_p95": 0.4395230000682204,
+            "decision_ms_max": 2.8003940000189687
+          },
+          "new": {
+            "score": 194,
+            "errors": 0,
+            "decision_ms_median": 0.21125950001987803,
+            "decision_ms_p95": 0.7976860000553643,
+            "decision_ms_max": 2.6262890000907646
+          }
+        },
+        {
+          "seed": 3,
+          "old": {
+            "score": 174,
+            "errors": 0,
+            "decision_ms_median": 0.15296300000500196,
+            "decision_ms_p95": 0.4944629999954486,
+            "decision_ms_max": 3.3925690000842224
+          },
+          "new": {
+            "score": 195,
+            "errors": 0,
+            "decision_ms_median": 0.2057245000059993,
+            "decision_ms_p95": 0.7283699999334203,
+            "decision_ms_max": 3.105683999933717
+          }
+        },
+        {
+          "seed": 4,
+          "old": {
+            "score": 198,
+            "errors": 0,
+            "decision_ms_median": 0.13333399999737594,
+            "decision_ms_p95": 0.42227100004765816,
+            "decision_ms_max": 3.098908000083611
+          },
+          "new": {
+            "score": 181,
+            "errors": 0,
+            "decision_ms_median": 0.18247349999001017,
+            "decision_ms_p95": 0.7757070000025124,
+            "decision_ms_max": 3.926738000018304
+          }
+        },
+        {
+          "seed": 5,
+          "old": {
+            "score": 189,
+            "errors": 0,
+            "decision_ms_median": 0.14560450000544733,
+            "decision_ms_p95": 0.5860619999111805,
+            "decision_ms_max": 5.034602000023369
+          },
+          "new": {
+            "score": 195,
+            "errors": 0,
+            "decision_ms_median": 0.17911700001604913,
+            "decision_ms_p95": 0.7427650000408903,
+            "decision_ms_max": 3.3111610000560177
+          }
+        },
+        {
+          "seed": 6,
+          "old": {
+            "score": 196,
+            "errors": 0,
+            "decision_ms_median": 0.1605395000296994,
+            "decision_ms_p95": 0.5151459999979124,
+            "decision_ms_max": 5.03004199993029
+          },
+          "new": {
+            "score": 189,
+            "errors": 0,
+            "decision_ms_median": 0.22035649993767947,
+            "decision_ms_p95": 0.8029419999502352,
+            "decision_ms_max": 14.564685999971516
+          }
+        },
+        {
+          "seed": 7,
+          "old": {
+            "score": 181,
+            "errors": 0,
+            "decision_ms_median": 0.1464000000055421,
+            "decision_ms_p95": 0.5422049999879164,
+            "decision_ms_max": 5.605468999988261
+          },
+          "new": {
+            "score": 182,
+            "errors": 0,
+            "decision_ms_median": 0.19505750003645517,
+            "decision_ms_p95": 0.5555949999234144,
+            "decision_ms_max": 3.2739810000066427
+          }
+        },
+        {
+          "seed": 8,
+          "old": {
+            "score": 182,
+            "errors": 0,
+            "decision_ms_median": 0.1493524999887086,
+            "decision_ms_p95": 0.47356600009607064,
+            "decision_ms_max": 3.0344930000865133
+          },
+          "new": {
+            "score": 178,
+            "errors": 0,
+            "decision_ms_median": 0.20662849993868804,
+            "decision_ms_p95": 0.605930000006083,
+            "decision_ms_max": 3.545819000009942
+          }
+        },
+        {
+          "seed": 9,
+          "old": {
+            "score": 189,
+            "errors": 0,
+            "decision_ms_median": 0.15274300000100993,
+            "decision_ms_p95": 0.54493800007549,
+            "decision_ms_max": 3.6114639999595965
+          },
+          "new": {
+            "score": 174,
+            "errors": 0,
+            "decision_ms_median": 0.1779425000449919,
+            "decision_ms_p95": 0.7161450000694458,
+            "decision_ms_max": 3.6320550000255025
+          }
+        },
+        {
+          "seed": 10,
+          "old": {
+            "score": 183,
+            "errors": 0,
+            "decision_ms_median": 0.15911249994360332,
+            "decision_ms_p95": 0.5868329999429989,
+            "decision_ms_max": 3.1521380000185673
+          },
+          "new": {
+            "score": 180,
+            "errors": 0,
+            "decision_ms_median": 0.20768299998508155,
+            "decision_ms_p95": 0.6879439999920578,
+            "decision_ms_max": 3.728067999986706
+          }
+        },
+        {
+          "seed": 11,
+          "old": {
+            "score": 186,
+            "errors": 0,
+            "decision_ms_median": 0.15710450003325604,
+            "decision_ms_p95": 0.41593900004954776,
+            "decision_ms_max": 2.978320000011081
+          },
+          "new": {
+            "score": 184,
+            "errors": 0,
+            "decision_ms_median": 0.20378149997668515,
+            "decision_ms_p95": 0.6539339999562799,
+            "decision_ms_max": 3.327807000005123
+          }
+        },
+        {
+          "seed": 12,
+          "old": {
+            "score": 174,
+            "errors": 0,
+            "decision_ms_median": 0.1642394999521457,
+            "decision_ms_p95": 0.5229340000596494,
+            "decision_ms_max": 2.641903000039747
+          },
+          "new": {
+            "score": 176,
+            "errors": 0,
+            "decision_ms_median": 0.23033349998513586,
+            "decision_ms_p95": 0.6315509999694768,
+            "decision_ms_max": 3.9941839999073636
+          }
+        },
+        {
+          "seed": 13,
+          "old": {
+            "score": 196,
+            "errors": 0,
+            "decision_ms_median": 0.15106199998626835,
+            "decision_ms_p95": 0.5081880000261663,
+            "decision_ms_max": 2.948877999983779
+          },
+          "new": {
+            "score": 179,
+            "errors": 0,
+            "decision_ms_median": 0.1915289999487868,
+            "decision_ms_p95": 0.8640830000103961,
+            "decision_ms_max": 4.163964999975178
+          }
+        },
+        {
+          "seed": 14,
+          "old": {
+            "score": 189,
+            "errors": 0,
+            "decision_ms_median": 0.15820449999637276,
+            "decision_ms_p95": 0.47087200005080376,
+            "decision_ms_max": 2.7408260000356677
+          },
+          "new": {
+            "score": 172,
+            "errors": 0,
+            "decision_ms_median": 0.2350644999751239,
+            "decision_ms_p95": 0.6336730000384705,
+            "decision_ms_max": 4.0201650000426525
+          }
+        },
+        {
+          "seed": 15,
+          "old": {
+            "score": 174,
+            "errors": 0,
+            "decision_ms_median": 0.1259635000678827,
+            "decision_ms_p95": 0.4539049999721101,
+            "decision_ms_max": 2.484729000002517
+          },
+          "new": {
+            "score": 189,
+            "errors": 0,
+            "decision_ms_median": 0.20803849997719226,
+            "decision_ms_p95": 0.6244300000162184,
+            "decision_ms_max": 3.223004000005858
+          }
+        },
+        {
+          "seed": 16,
+          "old": {
+            "score": 173,
+            "errors": 0,
+            "decision_ms_median": 0.14567099998430422,
+            "decision_ms_p95": 0.4496770000059769,
+            "decision_ms_max": 2.6647209999737242
+          },
+          "new": {
+            "score": 189,
+            "errors": 0,
+            "decision_ms_median": 0.22061950005536346,
+            "decision_ms_p95": 0.6857949999812263,
+            "decision_ms_max": 4.772666999997455
+          }
+        },
+        {
+          "seed": 17,
+          "old": {
+            "score": 183,
+            "errors": 0,
+            "decision_ms_median": 0.14937000003101275,
+            "decision_ms_p95": 0.5062099999122438,
+            "decision_ms_max": 3.2611750000342
+          },
+          "new": {
+            "score": 168,
+            "errors": 0,
+            "decision_ms_median": 0.1904270000068209,
+            "decision_ms_p95": 0.6266110000296976,
+            "decision_ms_max": 3.005017999953452
+          }
+        },
+        {
+          "seed": 18,
+          "old": {
+            "score": 189,
+            "errors": 0,
+            "decision_ms_median": 0.15228400002342823,
+            "decision_ms_p95": 0.48740599993379874,
+            "decision_ms_max": 3.024686000003385
+          },
+          "new": {
+            "score": 181,
+            "errors": 0,
+            "decision_ms_median": 0.19784199997729957,
+            "decision_ms_p95": 0.576098000010461,
+            "decision_ms_max": 3.3157990000063364
+          }
+        },
+        {
+          "seed": 19,
+          "old": {
+            "score": 166,
+            "errors": 0,
+            "decision_ms_median": 0.1469689999566981,
+            "decision_ms_p95": 0.5231220000041503,
+            "decision_ms_max": 3.1639759999961825
+          },
+          "new": {
+            "score": 185,
+            "errors": 0,
+            "decision_ms_median": 0.2467590000492237,
+            "decision_ms_p95": 0.7466880000492893,
+            "decision_ms_max": 3.130542000008063
+          }
+        }
+      ],
+      "old_mean": 183.8,
+      "new_mean": 183,
+      "mean_delta": -0.8,
+      "wins": 9,
+      "ties": 0,
+      "losses": 11
+    },
+    {
+      "engine": "minisim_protocol",
+      "store": "hard",
+      "games": [
+        {
+          "seed": 0,
+          "old": {
+            "score": 227,
+            "errors": 0,
+            "decision_ms_median": 0.22482150001224,
+            "decision_ms_p95": 0.9398999999348234,
+            "decision_ms_max": 7.409906000020783
+          },
+          "new": {
+            "score": 217,
+            "errors": 0,
+            "decision_ms_median": 0.33199400002104085,
+            "decision_ms_p95": 1.4938350000193168,
+            "decision_ms_max": 6.223424000040723
+          }
+        },
+        {
+          "seed": 1,
+          "old": {
+            "score": 208,
+            "errors": 0,
+            "decision_ms_median": 0.2782024999987698,
+            "decision_ms_p95": 0.9450150000702706,
+            "decision_ms_max": 6.294688000025417
+          },
+          "new": {
+            "score": 195,
+            "errors": 0,
+            "decision_ms_median": 0.3447375000291686,
+            "decision_ms_p95": 1.1843649999718764,
+            "decision_ms_max": 6.914914999924804
+          }
+        },
+        {
+          "seed": 2,
+          "old": {
+            "score": 231,
+            "errors": 0,
+            "decision_ms_median": 0.21059750002905275,
+            "decision_ms_p95": 0.8057789999611487,
+            "decision_ms_max": 10.343320999936623
+          },
+          "new": {
+            "score": 220,
+            "errors": 0,
+            "decision_ms_median": 0.338596000005964,
+            "decision_ms_p95": 1.2112329999354188,
+            "decision_ms_max": 6.813750999981494
+          }
+        },
+        {
+          "seed": 3,
+          "old": {
+            "score": 215,
+            "errors": 0,
+            "decision_ms_median": 0.2673364999736805,
+            "decision_ms_p95": 0.8705789999794433,
+            "decision_ms_max": 6.567799999970703
+          },
+          "new": {
+            "score": 215,
+            "errors": 0,
+            "decision_ms_median": 0.29064449995530595,
+            "decision_ms_p95": 1.1428979998981958,
+            "decision_ms_max": 7.130471999971633
+          }
+        },
+        {
+          "seed": 4,
+          "old": {
+            "score": 201,
+            "errors": 0,
+            "decision_ms_median": 0.2471200000400131,
+            "decision_ms_p95": 0.890518999995038,
+            "decision_ms_max": 5.3338749999056745
+          },
+          "new": {
+            "score": 200,
+            "errors": 0,
+            "decision_ms_median": 0.3568740000332582,
+            "decision_ms_p95": 1.5517829999680544,
+            "decision_ms_max": 6.236284000010528
+          }
+        },
+        {
+          "seed": 5,
+          "old": {
+            "score": 206,
+            "errors": 0,
+            "decision_ms_median": 0.27141649991335726,
+            "decision_ms_p95": 1.187981000043692,
+            "decision_ms_max": 6.4443879999771525
+          },
+          "new": {
+            "score": 211,
+            "errors": 0,
+            "decision_ms_median": 0.3519210000035855,
+            "decision_ms_p95": 1.4192500000262953,
+            "decision_ms_max": 7.277016999978514
+          }
+        },
+        {
+          "seed": 6,
+          "old": {
+            "score": 204,
+            "errors": 0,
+            "decision_ms_median": 0.25448150000784153,
+            "decision_ms_p95": 0.9888739999723839,
+            "decision_ms_max": 6.375523000087924
+          },
+          "new": {
+            "score": 208,
+            "errors": 0,
+            "decision_ms_median": 0.34350300001051437,
+            "decision_ms_p95": 1.3902809999990495,
+            "decision_ms_max": 7.810655999946903
+          }
+        },
+        {
+          "seed": 7,
+          "old": {
+            "score": 215,
+            "errors": 0,
+            "decision_ms_median": 0.2396235000219349,
+            "decision_ms_p95": 1.1163379999743483,
+            "decision_ms_max": 6.258565999928578
+          },
+          "new": {
+            "score": 204,
+            "errors": 0,
+            "decision_ms_median": 0.3429229999483141,
+            "decision_ms_p95": 1.4797979999912059,
+            "decision_ms_max": 6.188993000023402
+          }
+        },
+        {
+          "seed": 8,
+          "old": {
+            "score": 201,
+            "errors": 0,
+            "decision_ms_median": 0.21936849998382968,
+            "decision_ms_p95": 0.875738999980058,
+            "decision_ms_max": 6.624189999911323
+          },
+          "new": {
+            "score": 201,
+            "errors": 0,
+            "decision_ms_median": 0.369191999936902,
+            "decision_ms_p95": 1.2573079999356196,
+            "decision_ms_max": 5.7345019999957
+          }
+        },
+        {
+          "seed": 9,
+          "old": {
+            "score": 207,
+            "errors": 0,
+            "decision_ms_median": 0.2653849999774138,
+            "decision_ms_p95": 1.0668820000319101,
+            "decision_ms_max": 6.448008000006666
+          },
+          "new": {
+            "score": 195,
+            "errors": 0,
+            "decision_ms_median": 0.3228424999406343,
+            "decision_ms_p95": 1.4403440000023693,
+            "decision_ms_max": 7.0780910000394215
+          }
+        },
+        {
+          "seed": 10,
+          "old": {
+            "score": 215,
+            "errors": 0,
+            "decision_ms_median": 0.250383000036436,
+            "decision_ms_p95": 0.906908000047224,
+            "decision_ms_max": 6.575507999968977
+          },
+          "new": {
+            "score": 207,
+            "errors": 0,
+            "decision_ms_median": 0.3819264999833649,
+            "decision_ms_p95": 1.3284169999678852,
+            "decision_ms_max": 15.040266000028168
+          }
+        },
+        {
+          "seed": 11,
+          "old": {
+            "score": 202,
+            "errors": 0,
+            "decision_ms_median": 0.23191050001969415,
+            "decision_ms_p95": 0.9568279999712104,
+            "decision_ms_max": 5.699724999999489
+          },
+          "new": {
+            "score": 196,
+            "errors": 0,
+            "decision_ms_median": 0.337469000044166,
+            "decision_ms_p95": 1.336831000003258,
+            "decision_ms_max": 7.96277300003112
+          }
+        },
+        {
+          "seed": 12,
+          "old": {
+            "score": 218,
+            "errors": 0,
+            "decision_ms_median": 0.25314600003412124,
+            "decision_ms_p95": 1.0048550000192336,
+            "decision_ms_max": 5.916812000009486
+          },
+          "new": {
+            "score": 210,
+            "errors": 0,
+            "decision_ms_median": 0.35714699993150134,
+            "decision_ms_p95": 1.4219240000556965,
+            "decision_ms_max": 6.853169999999409
+          }
+        },
+        {
+          "seed": 13,
+          "old": {
+            "score": 208,
+            "errors": 0,
+            "decision_ms_median": 0.2358275000347021,
+            "decision_ms_p95": 0.8916550000321877,
+            "decision_ms_max": 6.78849399992032
+          },
+          "new": {
+            "score": 199,
+            "errors": 0,
+            "decision_ms_median": 0.3970184999388948,
+            "decision_ms_p95": 1.205562999984977,
+            "decision_ms_max": 6.351735999942321
+          }
+        },
+        {
+          "seed": 14,
+          "old": {
+            "score": 198,
+            "errors": 0,
+            "decision_ms_median": 0.23051950006447441,
+            "decision_ms_p95": 1.1818420000508922,
+            "decision_ms_max": 5.722649999938767
+          },
+          "new": {
+            "score": 220,
+            "errors": 0,
+            "decision_ms_median": 0.3058204999888403,
+            "decision_ms_p95": 1.2110080000411472,
+            "decision_ms_max": 7.245606999958909
+          }
+        },
+        {
+          "seed": 15,
+          "old": {
+            "score": 211,
+            "errors": 0,
+            "decision_ms_median": 0.24063649999561676,
+            "decision_ms_p95": 0.7686569999805215,
+            "decision_ms_max": 8.101175000092553
+          },
+          "new": {
+            "score": 216,
+            "errors": 0,
+            "decision_ms_median": 0.3484144999674754,
+            "decision_ms_p95": 1.0799830000678412,
+            "decision_ms_max": 8.032627999909892
+          }
+        },
+        {
+          "seed": 16,
+          "old": {
+            "score": 216,
+            "errors": 0,
+            "decision_ms_median": 0.24930450001647841,
+            "decision_ms_p95": 0.8233739999923273,
+            "decision_ms_max": 9.494335999988834
+          },
+          "new": {
+            "score": 211,
+            "errors": 0,
+            "decision_ms_median": 0.35169449995464674,
+            "decision_ms_p95": 1.0183939999706126,
+            "decision_ms_max": 7.8428960000564985
+          }
+        },
+        {
+          "seed": 17,
+          "old": {
+            "score": 200,
+            "errors": 0,
+            "decision_ms_median": 0.2253174999964358,
+            "decision_ms_p95": 1.1236820000704029,
+            "decision_ms_max": 6.67022300001463
+          },
+          "new": {
+            "score": 202,
+            "errors": 0,
+            "decision_ms_median": 0.2871635000474271,
+            "decision_ms_p95": 1.3250970000626694,
+            "decision_ms_max": 9.98395299995991
+          }
+        },
+        {
+          "seed": 18,
+          "old": {
+            "score": 197,
+            "errors": 0,
+            "decision_ms_median": 0.2200774999892019,
+            "decision_ms_p95": 0.7811369999899398,
+            "decision_ms_max": 5.702777000010428
+          },
+          "new": {
+            "score": 191,
+            "errors": 0,
+            "decision_ms_median": 0.34426750005422946,
+            "decision_ms_p95": 1.0765230000515658,
+            "decision_ms_max": 5.702581000036844
+          }
+        },
+        {
+          "seed": 19,
+          "old": {
+            "score": 209,
+            "errors": 0,
+            "decision_ms_median": 0.26032699997813324,
+            "decision_ms_p95": 1.239899999973204,
+            "decision_ms_max": 5.552880999971421
+          },
+          "new": {
+            "score": 204,
+            "errors": 0,
+            "decision_ms_median": 0.37848650003979856,
+            "decision_ms_p95": 1.3937900000655645,
+            "decision_ms_max": 7.626515999959338
+          }
+        }
+      ],
+      "old_mean": 209.45,
+      "new_mean": 206.1,
+      "mean_delta": -3.35,
+      "wins": 5,
+      "ties": 2,
+      "losses": 13
+    },
+    {
+      "engine": "minisim_protocol",
+      "store": "expert",
+      "games": [
+        {
+          "seed": 0,
+          "old": {
+            "score": 265,
+            "errors": 0,
+            "decision_ms_median": 0.7775319999723251,
+            "decision_ms_p95": 2.986975999988317,
+            "decision_ms_max": 15.368078000051355
+          },
+          "new": {
+            "score": 237,
+            "errors": 0,
+            "decision_ms_median": 1.029973000015616,
+            "decision_ms_p95": 5.895663999922363,
+            "decision_ms_max": 23.093880000033096
+          }
+        },
+        {
+          "seed": 1,
+          "old": {
+            "score": 256,
+            "errors": 0,
+            "decision_ms_median": 0.6214369999497649,
+            "decision_ms_p95": 3.6194809999869904,
+            "decision_ms_max": 15.145887000016955
+          },
+          "new": {
+            "score": 248,
+            "errors": 0,
+            "decision_ms_median": 1.2091909999867312,
+            "decision_ms_p95": 6.258693000063431,
+            "decision_ms_max": 31.90312799995354
+          }
+        },
+        {
+          "seed": 2,
+          "old": {
+            "score": 240,
+            "errors": 0,
+            "decision_ms_median": 0.7540359999893553,
+            "decision_ms_p95": 4.592282000089654,
+            "decision_ms_max": 19.510623999963173
+          },
+          "new": {
+            "score": 227,
+            "errors": 0,
+            "decision_ms_median": 1.1524310000368132,
+            "decision_ms_p95": 7.63778700002149,
+            "decision_ms_max": 17.782917000090492
+          }
+        },
+        {
+          "seed": 3,
+          "old": {
+            "score": 254,
+            "errors": 0,
+            "decision_ms_median": 0.8751815000209717,
+            "decision_ms_p95": 4.822493000006034,
+            "decision_ms_max": 20.020993999992243
+          },
+          "new": {
+            "score": 232,
+            "errors": 0,
+            "decision_ms_median": 1.1094674999867493,
+            "decision_ms_p95": 5.138947000091321,
+            "decision_ms_max": 17.796514999986357
+          }
+        },
+        {
+          "seed": 4,
+          "old": {
+            "score": 246,
+            "errors": 0,
+            "decision_ms_median": 0.6488020000006145,
+            "decision_ms_p95": 4.060549999962859,
+            "decision_ms_max": 18.26688199992077
+          },
+          "new": {
+            "score": 265,
+            "errors": 0,
+            "decision_ms_median": 1.067624500024067,
+            "decision_ms_p95": 5.256551000002219,
+            "decision_ms_max": 17.973177999920154
+          }
+        },
+        {
+          "seed": 5,
+          "old": {
+            "score": 247,
+            "errors": 0,
+            "decision_ms_median": 0.8830624999518477,
+            "decision_ms_p95": 4.776737999918623,
+            "decision_ms_max": 17.988316000014493
+          },
+          "new": {
+            "score": 228,
+            "errors": 0,
+            "decision_ms_median": 1.1409955000090122,
+            "decision_ms_p95": 6.738317999975152,
+            "decision_ms_max": 26.805012999943756
+          }
+        },
+        {
+          "seed": 6,
+          "old": {
+            "score": 231,
+            "errors": 0,
+            "decision_ms_median": 0.9492495000245071,
+            "decision_ms_p95": 4.015421999952196,
+            "decision_ms_max": 33.1305260000363
+          },
+          "new": {
+            "score": 234,
+            "errors": 0,
+            "decision_ms_median": 1.159392500028389,
+            "decision_ms_p95": 6.230277999975442,
+            "decision_ms_max": 22.4239489999718
+          }
+        },
+        {
+          "seed": 7,
+          "old": {
+            "score": 246,
+            "errors": 0,
+            "decision_ms_median": 0.9517899999877955,
+            "decision_ms_p95": 3.9438300000256277,
+            "decision_ms_max": 20.660872999997082
+          },
+          "new": {
+            "score": 231,
+            "errors": 0,
+            "decision_ms_median": 1.317986000003657,
+            "decision_ms_p95": 6.86424800005625,
+            "decision_ms_max": 33.72291799996674
+          }
+        },
+        {
+          "seed": 8,
+          "old": {
+            "score": 243,
+            "errors": 0,
+            "decision_ms_median": 0.8026210000480205,
+            "decision_ms_p95": 4.654690000052142,
+            "decision_ms_max": 30.630862000066372
+          },
+          "new": {
+            "score": 231,
+            "errors": 0,
+            "decision_ms_median": 1.204337499984831,
+            "decision_ms_p95": 5.654047999996692,
+            "decision_ms_max": 17.828875999953198
+          }
+        },
+        {
+          "seed": 9,
+          "old": {
+            "score": 235,
+            "errors": 0,
+            "decision_ms_median": 0.9179365000022699,
+            "decision_ms_p95": 4.3271470000263434,
+            "decision_ms_max": 19.031748000088555
+          },
+          "new": {
+            "score": 227,
+            "errors": 0,
+            "decision_ms_median": 1.378637500010882,
+            "decision_ms_p95": 7.236539000018638,
+            "decision_ms_max": 22.83922200001598
+          }
+        },
+        {
+          "seed": 10,
+          "old": {
+            "score": 250,
+            "errors": 0,
+            "decision_ms_median": 0.8599539999636363,
+            "decision_ms_p95": 4.62513900004069,
+            "decision_ms_max": 364.30667799993444
+          },
+          "new": {
+            "score": 237,
+            "errors": 0,
+            "decision_ms_median": 1.0383615000364443,
+            "decision_ms_p95": 7.253496999965137,
+            "decision_ms_max": 52.51998400001412
+          }
+        },
+        {
+          "seed": 11,
+          "old": {
+            "score": 237,
+            "errors": 0,
+            "decision_ms_median": 0.7007644999816875,
+            "decision_ms_p95": 5.024753000043347,
+            "decision_ms_max": 17.50016999994841
+          },
+          "new": {
+            "score": 221,
+            "errors": 0,
+            "decision_ms_median": 0.8662935000529615,
+            "decision_ms_p95": 7.70402400007697,
+            "decision_ms_max": 20.25448199992752
+          }
+        },
+        {
+          "seed": 12,
+          "old": {
+            "score": 252,
+            "errors": 0,
+            "decision_ms_median": 0.6438544999696205,
+            "decision_ms_p95": 3.5795969999981025,
+            "decision_ms_max": 17.44399999995494
+          },
+          "new": {
+            "score": 220,
+            "errors": 0,
+            "decision_ms_median": 1.0060364999731064,
+            "decision_ms_p95": 5.04822300001706,
+            "decision_ms_max": 15.36041900010332
+          }
+        },
+        {
+          "seed": 13,
+          "old": {
+            "score": 246,
+            "errors": 0,
+            "decision_ms_median": 0.6177609999440392,
+            "decision_ms_p95": 2.59959099992102,
+            "decision_ms_max": 16.44497900008446
+          },
+          "new": {
+            "score": 226,
+            "errors": 0,
+            "decision_ms_median": 0.8782229999724223,
+            "decision_ms_p95": 4.6649470000375,
+            "decision_ms_max": 16.406478000021707
+          }
+        },
+        {
+          "seed": 14,
+          "old": {
+            "score": 248,
+            "errors": 0,
+            "decision_ms_median": 0.6581824999898345,
+            "decision_ms_p95": 2.682883000034053,
+            "decision_ms_max": 13.846185999909721
+          },
+          "new": {
+            "score": 237,
+            "errors": 0,
+            "decision_ms_median": 1.1276785000404743,
+            "decision_ms_p95": 4.219720000037341,
+            "decision_ms_max": 14.882805999945958
+          }
+        },
+        {
+          "seed": 15,
+          "old": {
+            "score": 247,
+            "errors": 0,
+            "decision_ms_median": 0.6645765000143911,
+            "decision_ms_p95": 2.739105000046038,
+            "decision_ms_max": 13.73957300006623
+          },
+          "new": {
+            "score": 243,
+            "errors": 0,
+            "decision_ms_median": 0.8744485000420354,
+            "decision_ms_p95": 4.483603000039693,
+            "decision_ms_max": 16.666045999954804
+          }
+        },
+        {
+          "seed": 16,
+          "old": {
+            "score": 247,
+            "errors": 0,
+            "decision_ms_median": 0.6330585000569044,
+            "decision_ms_p95": 2.414392999980919,
+            "decision_ms_max": 13.690053999994234
+          },
+          "new": {
+            "score": 232,
+            "errors": 0,
+            "decision_ms_median": 1.0367900000005648,
+            "decision_ms_p95": 3.6551690000123926,
+            "decision_ms_max": 15.528741000025548
+          }
+        },
+        {
+          "seed": 17,
+          "old": {
+            "score": 238,
+            "errors": 0,
+            "decision_ms_median": 0.7030715000269083,
+            "decision_ms_p95": 3.571395999983906,
+            "decision_ms_max": 13.99204799997733
+          },
+          "new": {
+            "score": 253,
+            "errors": 0,
+            "decision_ms_median": 0.9539089999748285,
+            "decision_ms_p95": 5.686212999989948,
+            "decision_ms_max": 16.154519999986405
+          }
+        },
+        {
+          "seed": 18,
+          "old": {
+            "score": 245,
+            "errors": 0,
+            "decision_ms_median": 0.8220839999921736,
+            "decision_ms_p95": 2.6249830000324437,
+            "decision_ms_max": 15.037397000014607
+          },
+          "new": {
+            "score": 253,
+            "errors": 0,
+            "decision_ms_median": 1.6816594999795598,
+            "decision_ms_p95": 7.714119999945979,
+            "decision_ms_max": 30.733871000052204
+          }
+        },
+        {
+          "seed": 19,
+          "old": {
+            "score": 264,
+            "errors": 0,
+            "decision_ms_median": 1.0272645000100056,
+            "decision_ms_p95": 7.5145870000596915,
+            "decision_ms_max": 34.58378800007722
+          },
+          "new": {
+            "score": 233,
+            "errors": 0,
+            "decision_ms_median": 0.8305994999773247,
+            "decision_ms_p95": 4.96187800001735,
+            "decision_ms_max": 28.7829190000366
+          }
+        }
+      ],
+      "old_mean": 246.85,
+      "new_mean": 235.75,
+      "mean_delta": -11.1,
+      "wins": 4,
+      "ties": 0,
+      "losses": 16
+    },
+    {
+      "engine": "minisim_protocol",
+      "store": "nightmare",
+      "games": [
+        {
+          "seed": 0,
+          "old": {
+            "score": 568,
+            "errors": 0,
+            "decision_ms_median": 1.602517000037551,
+            "decision_ms_p95": 9.380566999993789,
+            "decision_ms_max": 30.120709000016177
+          },
+          "new": {
+            "score": 596,
+            "errors": 0,
+            "decision_ms_median": 2.4273619999917173,
+            "decision_ms_p95": 9.75547899997764,
+            "decision_ms_max": 31.423442999994222
+          }
+        },
+        {
+          "seed": 1,
+          "old": {
+            "score": 607,
+            "errors": 0,
+            "decision_ms_median": 1.5298249999773361,
+            "decision_ms_p95": 7.169859999976325,
+            "decision_ms_max": 25.76308400000471
+          },
+          "new": {
+            "score": 574,
+            "errors": 0,
+            "decision_ms_median": 3.7260055000274406,
+            "decision_ms_p95": 14.782754999941972,
+            "decision_ms_max": 31.55607799999416
+          }
+        },
+        {
+          "seed": 2,
+          "old": {
+            "score": 595,
+            "errors": 0,
+            "decision_ms_median": 3.0902039999887165,
+            "decision_ms_p95": 14.725025999950958,
+            "decision_ms_max": 53.21807500001796
+          },
+          "new": {
+            "score": 544,
+            "errors": 0,
+            "decision_ms_median": 4.70653150000544,
+            "decision_ms_p95": 18.182114999945043,
+            "decision_ms_max": 62.718032000020685
+          }
+        },
+        {
+          "seed": 3,
+          "old": {
+            "score": 570,
+            "errors": 0,
+            "decision_ms_median": 3.1072020000806333,
+            "decision_ms_p95": 15.563326000005873,
+            "decision_ms_max": 49.864947000060056
+          },
+          "new": {
+            "score": 567,
+            "errors": 0,
+            "decision_ms_median": 4.634146000057626,
+            "decision_ms_p95": 21.375053999918237,
+            "decision_ms_max": 75.13743699996667
+          }
+        },
+        {
+          "seed": 4,
+          "old": {
+            "score": 581,
+            "errors": 0,
+            "decision_ms_median": 3.071967499920447,
+            "decision_ms_p95": 17.029156000035073,
+            "decision_ms_max": 54.8271149999664
+          },
+          "new": {
+            "score": 538,
+            "errors": 0,
+            "decision_ms_median": 4.352699499975188,
+            "decision_ms_p95": 23.54913800002123,
+            "decision_ms_max": 58.916104999980234
+          }
+        },
+        {
+          "seed": 5,
+          "old": {
+            "score": 557,
+            "errors": 0,
+            "decision_ms_median": 3.0960785000502256,
+            "decision_ms_p95": 16.3051209999594,
+            "decision_ms_max": 49.37763899999936
+          },
+          "new": {
+            "score": 561,
+            "errors": 0,
+            "decision_ms_median": 4.806401499990898,
+            "decision_ms_p95": 22.45815499998116,
+            "decision_ms_max": 54.14878600004158
+          }
+        },
+        {
+          "seed": 6,
+          "old": {
+            "score": 570,
+            "errors": 0,
+            "decision_ms_median": 3.3600009999759095,
+            "decision_ms_p95": 15.641260999927908,
+            "decision_ms_max": 118.26564499995129
+          },
+          "new": {
+            "score": 557,
+            "errors": 0,
+            "decision_ms_median": 4.756590999932087,
+            "decision_ms_p95": 22.78955099995983,
+            "decision_ms_max": 64.62466300001779
+          }
+        },
+        {
+          "seed": 7,
+          "old": {
+            "score": 573,
+            "errors": 0,
+            "decision_ms_median": 3.2286520000184282,
+            "decision_ms_p95": 14.013438999995742,
+            "decision_ms_max": 43.320424000057756
+          },
+          "new": {
+            "score": 556,
+            "errors": 0,
+            "decision_ms_median": 4.126938999945651,
+            "decision_ms_p95": 17.82006899998123,
+            "decision_ms_max": 97.9599770000732
+          }
+        },
+        {
+          "seed": 8,
+          "old": {
+            "score": 569,
+            "errors": 0,
+            "decision_ms_median": 3.2659440000202267,
+            "decision_ms_p95": 14.116801999989548,
+            "decision_ms_max": 49.073093999936646
+          },
+          "new": {
+            "score": 535,
+            "errors": 0,
+            "decision_ms_median": 3.9603854999654686,
+            "decision_ms_p95": 22.17453400010072,
+            "decision_ms_max": 64.28469600007247
+          }
+        },
+        {
+          "seed": 9,
+          "old": {
+            "score": 537,
+            "errors": 0,
+            "decision_ms_median": 3.61032000000705,
+            "decision_ms_p95": 22.233361000076002,
+            "decision_ms_max": 62.00095099995906
+          },
+          "new": {
+            "score": 543,
+            "errors": 0,
+            "decision_ms_median": 4.309709999915867,
+            "decision_ms_p95": 24.720970000089437,
+            "decision_ms_max": 77.7856319999728
+          }
+        },
+        {
+          "seed": 10,
+          "old": {
+            "score": 602,
+            "errors": 0,
+            "decision_ms_median": 3.26564499999904,
+            "decision_ms_p95": 17.273709999926723,
+            "decision_ms_max": 62.97655499997745
+          },
+          "new": {
+            "score": 554,
+            "errors": 0,
+            "decision_ms_median": 4.537911499994607,
+            "decision_ms_p95": 23.68903500007491,
+            "decision_ms_max": 61.72255000001314
+          }
+        },
+        {
+          "seed": 11,
+          "old": {
+            "score": 622,
+            "errors": 0,
+            "decision_ms_median": 3.442464499983089,
+            "decision_ms_p95": 14.404605999970954,
+            "decision_ms_max": 51.47360299997672
+          },
+          "new": {
+            "score": 539,
+            "errors": 0,
+            "decision_ms_median": 5.209356499960904,
+            "decision_ms_p95": 17.4976239999296,
+            "decision_ms_max": 68.88559800006533
+          }
+        },
+        {
+          "seed": 12,
+          "old": {
+            "score": 559,
+            "errors": 0,
+            "decision_ms_median": 2.9965455000251495,
+            "decision_ms_p95": 16.659849000006943,
+            "decision_ms_max": 57.9098979999344
+          },
+          "new": {
+            "score": 521,
+            "errors": 0,
+            "decision_ms_median": 4.414596999993137,
+            "decision_ms_p95": 25.49937400010549,
+            "decision_ms_max": 63.09909300000527
+          }
+        },
+        {
+          "seed": 13,
+          "old": {
+            "score": 647,
+            "errors": 0,
+            "decision_ms_median": 3.2864734999975553,
+            "decision_ms_p95": 18.19355700001779,
+            "decision_ms_max": 56.5088039999182
+          },
+          "new": {
+            "score": 554,
+            "errors": 0,
+            "decision_ms_median": 5.4269485000304485,
+            "decision_ms_p95": 24.312903999998525,
+            "decision_ms_max": 70.17380800004958
+          }
+        },
+        {
+          "seed": 14,
+          "old": {
+            "score": 594,
+            "errors": 0,
+            "decision_ms_median": 3.252893500018672,
+            "decision_ms_p95": 19.9270630000683,
+            "decision_ms_max": 58.51191400006428
+          },
+          "new": {
+            "score": 549,
+            "errors": 0,
+            "decision_ms_median": 2.439510499982589,
+            "decision_ms_p95": 25.417859999947723,
+            "decision_ms_max": 65.29526500003158
+          }
+        },
+        {
+          "seed": 15,
+          "old": {
+            "score": 598,
+            "errors": 0,
+            "decision_ms_median": 1.7314894999458375,
+            "decision_ms_p95": 7.2598470000002635,
+            "decision_ms_max": 24.08237100007682
+          },
+          "new": {
+            "score": 550,
+            "errors": 0,
+            "decision_ms_median": 2.6691930000311004,
+            "decision_ms_p95": 10.955174000059742,
+            "decision_ms_max": 32.900482999934866
+          }
+        },
+        {
+          "seed": 16,
+          "old": {
+            "score": 601,
+            "errors": 0,
+            "decision_ms_median": 1.7508154999745784,
+            "decision_ms_p95": 7.451529000036317,
+            "decision_ms_max": 27.098812999952315
+          },
+          "new": {
+            "score": 545,
+            "errors": 0,
+            "decision_ms_median": 2.4665729999924224,
+            "decision_ms_p95": 9.71290699999372,
+            "decision_ms_max": 27.74019200001021
+          }
+        },
+        {
+          "seed": 17,
+          "old": {
+            "score": 598,
+            "errors": 0,
+            "decision_ms_median": 1.6383139999902596,
+            "decision_ms_p95": 7.348900000010872,
+            "decision_ms_max": 25.330212999961077
+          },
+          "new": {
+            "score": 575,
+            "errors": 0,
+            "decision_ms_median": 2.165489499986961,
+            "decision_ms_p95": 11.946323000074699,
+            "decision_ms_max": 29.244358000028114
+          }
+        },
+        {
+          "seed": 18,
+          "old": {
+            "score": 594,
+            "errors": 0,
+            "decision_ms_median": 1.6793140000004314,
+            "decision_ms_p95": 7.17342899997675,
+            "decision_ms_max": 27.072383000017908
+          },
+          "new": {
+            "score": 579,
+            "errors": 0,
+            "decision_ms_median": 2.289820999976655,
+            "decision_ms_p95": 10.790940000106275,
+            "decision_ms_max": 33.523681999895416
+          }
+        },
+        {
+          "seed": 19,
+          "old": {
+            "score": 561,
+            "errors": 0,
+            "decision_ms_median": 1.6829385000391994,
+            "decision_ms_p95": 7.797665999987657,
+            "decision_ms_max": 23.9468830000078
+          },
+          "new": {
+            "score": 569,
+            "errors": 0,
+            "decision_ms_median": 2.2690884999860828,
+            "decision_ms_p95": 11.460392000003594,
+            "decision_ms_max": 31.722133000016584
+          }
+        }
+      ],
+      "old_mean": 585.15,
+      "new_mean": 555.3,
+      "mean_delta": -29.85,
+      "wins": 4,
+      "ties": 0,
+      "losses": 16
+    }
+  ]
+}

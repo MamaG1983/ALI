@@ -1,0 +1,5 @@
+schema_version = 1
+
+# grocerybot v2: fleet AI (all trucks, all robots, batched orders, fast routes).
+[grocerybot]
+command = ["python3", "-u", "ai_fleet.py"]

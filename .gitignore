@@ -2,3 +2,6 @@ __pycache__/
 *.pyc
 .grocerybot-credential*
 .grocerybot-v2/
+/grocerybot/results/**/cli-data/
+/grocerybot/results/**/cli-config/
+.venv/

@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "data": {
+    "schema_version": 1,
+    "suite": "evaluation-v1",
+    "suite_hash": "f9e3760a43c9081cb84b95ad534865574b3c70c9582dc4287567f680ae9041f2",
+    "ruleset": "trucks-5249cb9ed78446a2",
+    "cli_version": "0.1.0a1",
+    "timing_mode": "sequential",
+    "cases": [
+      {
+        "store": "easy",
+        "map_seed": 101,
+        "order_seed": 1101,
+        "score": 116,
+        "failure": null,
+        "end_reason": "completed",
+        "response_p95_ms": 6.095023999989735
+      },
+      {
+        "store": "easy",
+        "map_seed": 317,
+        "order_seed": 1317,
+        "score": 128,
+        "failure": null,
+        "end_reason": "completed",
+        "response_p95_ms": 6.214033999981439
+      },
+      {
+        "store": "easy",
+        "map_seed": 991,
+        "order_seed": 1991,
+        "score": 122,
+        "failure": null,
+        "end_reason": "completed",
+        "response_p95_ms": 5.9049770000001445
+      },
+      {
+        "store": "medium",
+        "map_seed": 101,
+        "order_seed": 1101,
+        "score": 164,
+        "failure": null,
+        "end_reason": "completed",
+        "response_p95_ms": 18.734545000029357
+      },
+      {
+        "store": "medium",
+        "map_seed": 317,
+        "order_seed": 1317,
+        "score": 137,
+        "failure": null,
+        "end_reason": "completed",
+        "response_p95_ms": 10.102781000000505
+      },
+      {
+        "store": "medium",
+        "map_seed": 991,
+        "order_seed": 1991,
+        "score": 172,
+        "failure": null,
+        "end_reason": "completed",
+        "response_p95_ms": 9.536655000033534
+      },
+      {
+        "store": "hard",
+        "map_seed": 101,
+        "order_seed": 1101,
+        "score": 183,
+        "failure": null,
+        "end_reason": "completed",
+        "response_p95_ms": 9.509393999962867
+      },
+      {
+        "store": "hard",
+        "map_seed": 317,
+        "order_seed": 1317,
+        "score": 183,
+        "failure": null,
+        "end_reason": "completed",
+        "response_p95_ms": 11.124176000009811
+      },
+      {
+        "store": "hard",
+        "map_seed": 991,
+        "order_seed": 1991,
+        "score": 189,
+        "failure": null,
+        "end_reason": "completed",
+        "response_p95_ms": 37.776504000021305
+      },
+      {
+        "store": "expert",
+        "map_seed": 101,
+        "order_seed": 1101,
+        "score": 177,
+        "failure": null,
+        "end_reason": "completed",
+        "response_p95_ms": 39.817717999994784
+      },
+      {
+        "store": "expert",
+        "map_seed": 317,
+        "order_seed": 1317,
+        "score": 153,
+        "failure": null,
+        "end_reason": "completed",
+        "response_p95_ms": 41.70119699995212
+      },
+      {
+        "store": "expert",
+        "map_seed": 991,
+        "order_seed": 1991,
+        "score": 188,
+        "failure": null,
+        "end_reason": "completed",
+        "response_p95_ms": 55.9084819999498
+      },
+      {
+        "store": "nightmare",
+        "map_seed": 101,
+        "order_seed": 1101,
+        "score": 68,
+        "failure": null,
+        "end_reason": "completed",
+        "response_p95_ms": 44.6725309999465
+      },
+      {
+        "store": "nightmare",
+        "map_seed": 317,
+        "order_seed": 1317,
+        "score": 213,
+        "failure": null,
+        "end_reason": "completed",
+        "response_p95_ms": 33.74704199995904
+      },
+      {
+        "store": "nightmare",
+        "map_seed": 991,
+        "order_seed": 1991,
+        "score": 158,
+        "failure": null,
+        "end_reason": "completed",
+        "response_p95_ms": 36.960510999961116
+      }
+    ],
+    "stores": {
+      "easy": {
+        "mean": 122,
+        "median": 122,
+        "min": 116,
+        "cases": 3,
+        "failures": 0
+      },
+      "expert": {
+        "mean": 172.66666666666666,
+        "median": 177,
+        "min": 153,
+        "cases": 3,
+        "failures": 0
+      },
+      "medium": {
+        "mean": 157.66666666666666,
+        "median": 164,
+        "min": 137,
+        "cases": 3,
+        "failures": 0
+      },
+      "hard": {
+        "mean": 185,
+        "median": 183,
+        "min": 183,
+        "cases": 3,
+        "failures": 0
+      },
+      "nightmare": {
+        "mean": 146.33333333333334,
+        "median": 158,
+        "min": 68,
+        "cases": 3,
+        "failures": 0
+      }
+    },
+    "bot_command": [
+      "python3",
+      "-u",
+      "/workspace/work/nightmare-review/bot_queue_v1.py"
+    ],
+    "source_revision": null,
+    "source_dirty": null
+  }
+}

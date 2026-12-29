@@ -1,0 +1,306 @@
+{
+ "format": "grocerybot-benchmark-v1",
+ "command": [
+  "python3",
+  "-u",
+  "ai.py"
+ ],
+ "v1": false,
+ "baseline": "reference",
+ "ticks": null,
+ "town": "kongsberg",
+ "difficulties": [
+  "medium"
+ ],
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10
+ ],
+ "rows": [
+  {
+   "difficulty": "medium",
+   "seed": 1,
+   "ticks": 600,
+   "score": 991,
+   "delivered": 7,
+   "onTime": 7,
+   "satisfaction": 88,
+   "missedTicks": 0,
+   "botExited": false,
+   "insights": [
+    "Most time over the customers' expectations went to picking and loading: 14 ticks in total.",
+    "Trucks left with 1.0 orders per trip on average (capacity 5).",
+    "Trucks spent 10% of the match on the road; robots acted in 2% of robot-ticks (20 robots).",
+    "Empty trucks sat at the shop for 2407 truck-ticks while orders were open.",
+    "1 claimed orders were never delivered (\u221250)."
+   ],
+   "baseline": {
+    "controller": "reference",
+    "score": 8811,
+    "delivered": 72,
+    "onTime": 41,
+    "satisfaction": 88
+   }
+  },
+  {
+   "difficulty": "medium",
+   "seed": 2,
+   "ticks": 600,
+   "score": 956,
+   "delivered": 7,
+   "onTime": 7,
+   "satisfaction": 88,
+   "missedTicks": 0,
+   "botExited": false,
+   "insights": [
+    "Most time over the customers' expectations went to driving (route and stop order): 6 ticks in total.",
+    "Trucks left with 1.0 orders per trip on average (capacity 5).",
+    "Trucks spent 10% of the match on the road; robots acted in 2% of robot-ticks (20 robots).",
+    "Empty trucks sat at the shop for 2407 truck-ticks while orders were open.",
+    "1 claimed orders were never delivered (\u221250)."
+   ],
+   "baseline": {
+    "controller": "reference",
+    "score": 9274,
+    "delivered": 76,
+    "onTime": 35,
+    "satisfaction": 89
+   }
+  },
+  {
+   "difficulty": "medium",
+   "seed": 3,
+   "ticks": 600,
+   "score": 1048,
+   "delivered": 8,
+   "onTime": 8,
+   "satisfaction": 89,
+   "missedTicks": 0,
+   "botExited": false,
+   "insights": [
+    "Trucks left with 1.0 orders per trip on average (capacity 5).",
+    "Trucks spent 10% of the match on the road; robots acted in 2% of robot-ticks (20 robots).",
+    "Empty trucks sat at the shop for 2408 truck-ticks while orders were open.",
+    "1 claimed orders were never delivered (\u221250)."
+   ],
+   "baseline": {
+    "controller": "reference",
+    "score": 9070,
+    "delivered": 72,
+    "onTime": 36,
+    "satisfaction": 91
+   }
+  },
+  {
+   "difficulty": "medium",
+   "seed": 4,
+   "ticks": 600,
+   "score": 1021,
+   "delivered": 7,
+   "onTime": 6,
+   "satisfaction": 99,
+   "missedTicks": 0,
+   "botExited": false,
+   "insights": [
+    "Most time over the customers' expectations went to picking and loading: 10 ticks in total.",
+    "Late deliveries cost 7 points (1 of 7 deliveries late, 11 s on average).",
+    "Trucks left with 1.0 orders per trip on average (capacity 5).",
+    "Trucks spent 10% of the match on the road; robots acted in 2% of robot-ticks (20 robots).",
+    "Empty trucks sat at the shop for 2406 truck-ticks while orders were open."
+   ],
+   "baseline": {
+    "controller": "reference",
+    "score": 8308,
+    "delivered": 68,
+    "onTime": 25,
+    "satisfaction": 87
+   }
+  },
+  {
+   "difficulty": "medium",
+   "seed": 5,
+   "ticks": 600,
+   "score": 1068,
+   "delivered": 7,
+   "onTime": 7,
+   "satisfaction": 100,
+   "missedTicks": 0,
+   "botExited": false,
+   "insights": [
+    "Most time over the customers' expectations went to picking and loading: 8 ticks in total.",
+    "Trucks left with 1.0 orders per trip on average (capacity 5).",
+    "Trucks spent 10% of the match on the road; robots acted in 2% of robot-ticks (20 robots).",
+    "Empty trucks sat at the shop for 2406 truck-ticks while orders were open."
+   ],
+   "baseline": {
+    "controller": "reference",
+    "score": 8814,
+    "delivered": 69,
+    "onTime": 34,
+    "satisfaction": 93
+   }
+  },
+  {
+   "difficulty": "medium",
+   "seed": 6,
+   "ticks": 600,
+   "score": 991,
+   "delivered": 7,
+   "onTime": 7,
+   "satisfaction": 88,
+   "missedTicks": 0,
+   "botExited": false,
+   "insights": [
+    "Most time over the customers' expectations went to driving (route and stop order): 6 ticks in total.",
+    "Trucks left with 1.0 orders per trip on average (capacity 5).",
+    "Trucks spent 10% of the match on the road; robots acted in 2% of robot-ticks (20 robots).",
+    "Empty trucks sat at the shop for 2407 truck-ticks while orders were open.",
+    "1 claimed orders were never delivered (\u221250)."
+   ],
+   "baseline": {
+    "controller": "reference",
+    "score": 8729,
+    "delivered": 71,
+    "onTime": 30,
+    "satisfaction": 91
+   }
+  },
+  {
+   "difficulty": "medium",
+   "seed": 7,
+   "ticks": 600,
+   "score": 1107,
+   "delivered": 8,
+   "onTime": 8,
+   "satisfaction": 89,
+   "missedTicks": 0,
+   "botExited": false,
+   "insights": [
+    "Most time over the customers' expectations went to driving (route and stop order): 5 ticks in total.",
+    "Trucks left with 1.0 orders per trip on average (capacity 5).",
+    "Trucks spent 10% of the match on the road; robots acted in 2% of robot-ticks (20 robots).",
+    "Empty trucks sat at the shop for 2408 truck-ticks while orders were open.",
+    "1 claimed orders were never delivered (\u221250)."
+   ],
+   "baseline": {
+    "controller": "reference",
+    "score": 9197,
+    "delivered": 75,
+    "onTime": 34,
+    "satisfaction": 91
+   }
+  },
+  {
+   "difficulty": "medium",
+   "seed": 8,
+   "ticks": 600,
+   "score": 1040,
+   "delivered": 8,
+   "onTime": 7,
+   "satisfaction": 89,
+   "missedTicks": 0,
+   "botExited": false,
+   "insights": [
+    "Most time over the customers' expectations went to picking and loading: 11 ticks in total.",
+    "Trucks left with 1.0 orders per trip on average (capacity 5).",
+    "Trucks spent 8% of the match on the road; robots acted in 3% of robot-ticks (20 robots).",
+    "Empty trucks sat at the shop for 2408 truck-ticks while orders were open.",
+    "1 claimed orders were never delivered (\u221250)."
+   ],
+   "baseline": {
+    "controller": "reference",
+    "score": 9106,
+    "delivered": 72,
+    "onTime": 34,
+    "satisfaction": 90
+   }
+  },
+  {
+   "difficulty": "medium",
+   "seed": 9,
+   "ticks": 600,
+   "score": 977,
+   "delivered": 7,
+   "onTime": 7,
+   "satisfaction": 88,
+   "missedTicks": 0,
+   "botExited": false,
+   "insights": [
+    "Most time over the customers' expectations went to picking and loading: 9 ticks in total.",
+    "Trucks left with 1.0 orders per trip on average (capacity 5).",
+    "Trucks spent 10% of the match on the road; robots acted in 2% of robot-ticks (20 robots).",
+    "Empty trucks sat at the shop for 2407 truck-ticks while orders were open.",
+    "1 claimed orders were never delivered (\u221250)."
+   ],
+   "baseline": {
+    "controller": "reference",
+    "score": 8997,
+    "delivered": 75,
+    "onTime": 36,
+    "satisfaction": 89
+   }
+  },
+  {
+   "difficulty": "medium",
+   "seed": 10,
+   "ticks": 600,
+   "score": 1141,
+   "delivered": 9,
+   "onTime": 8,
+   "satisfaction": 90,
+   "missedTicks": 0,
+   "botExited": false,
+   "insights": [
+    "Most time over the customers' expectations went to driving (route and stop order): 7 ticks in total.",
+    "Trucks left with 1.0 orders per trip on average (capacity 5).",
+    "Trucks spent 8% of the match on the road; robots acted in 3% of robot-ticks (20 robots).",
+    "Empty trucks sat at the shop for 2409 truck-ticks while orders were open.",
+    "1 claimed orders were never delivered (\u221250)."
+   ],
+   "baseline": {
+    "controller": "reference",
+    "score": 9016,
+    "delivered": 73,
+    "onTime": 35,
+    "satisfaction": 90
+   }
+  }
+ ],
+ "totals": {
+  "medium": {
+   "runs": 10,
+   "score": 10340,
+   "delivered": 75,
+   "onTime": 72,
+   "meanScore": 1034.0,
+   "meanSatisfaction": 90.8,
+   "baselineScore": 89322,
+   "meanBaselineScore": 8932.2
+  }
+ },
+ "insights": [
+  {
+   "insight": "Most time over the customers' expectations went to picking and loading: 14 ticks in total.",
+   "runs": 5,
+   "first": 5
+  },
+  {
+   "insight": "Most time over the customers' expectations went to driving (route and stop order): 6 ticks in total.",
+   "runs": 4,
+   "first": 4
+  },
+  {
+   "insight": "Trucks left with 1.0 orders per trip on average (capacity 5).",
+   "runs": 10,
+   "first": 1
+  }
+ ]
+}

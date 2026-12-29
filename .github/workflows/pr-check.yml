@@ -1,0 +1,29 @@
+name: PR-sjekk
+# Offline checks for pull requests. No secrets, no network play: it can never take the ranked seat.
+on:
+  pull_request:
+    branches:
+      - claude/grocerybot-install-script-sz1wnv
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Hash-lås
+        run: sha256sum --check .github/ranked-bot.sha256
+      - name: Boten kompilerer
+        run: python3 -m py_compile grocerybot_v2_town/town_ai.py
+      - name: Tester for skriptene
+        run: python3 -m unittest discover -s .github/scripts
+      - name: Tester for bekreftelsesverktøyet
+        run: python3 -m unittest discover grocerybot_v2_lab/bekreft

@@ -314,6 +314,9 @@ class Bot:
             for bid in sorted(bots):
                 action = self.robot(bid, pos, inv, occupied, docked, turn)
                 if action:
+                    if turn and bid not in moved:
+                        # keep this in the engine's second round, as planned here
+                        actions.append({"bot": bid, "action": "wait"})
                     actions.append(action)
                     moved.add(bid)
         for bid in bots:

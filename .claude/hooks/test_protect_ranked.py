@@ -153,6 +153,14 @@ class HookTest(unittest.TestCase):
                 with self.subTest(cmd=cmd, at=at):
                     self.assertEqual(self.decision_at(cmd, *at), ["ask"])
 
+    def test_claude_dispatch_at_all_five_check_ins(self):
+        # Actions chains matches independently. Only two Claude starts are unattended.
+        for match_hour in (11, 13, 15, 19, 21):
+            with self.subTest(match_hour=match_hour):
+                expected = [] if match_hour in (15, 19) else ["ask"]
+                self.assertEqual(self.decision_at(START, match_hour - 1, 45), expected)
+                self.assertEqual(self.decision_at("gh run rerun 123", match_hour - 1, 45), ["ask"])
+
     def test_other_starts_ask_in_the_window_too(self):
         for cmd in (START.replace(R, "work"), START.replace(f" -f ref={R}", ""), f"{START} -f 'inputs[seeds]=1'",
                     f"{START} --input body.json", f"{START} --hostname example.com", f"{API} --input body.json",

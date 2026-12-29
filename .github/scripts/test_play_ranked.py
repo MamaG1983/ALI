@@ -27,6 +27,16 @@ NETWORK = (1, "Could not load the ranked schedule. Check https://grocerybot.no/#
 DROPPED = (1, CHECKED + "Could not reconnect for 120 seconds. Run this command again to rejoin your seat.")
 
 
+def no_seat(slot, before=""):
+    """The log of 29.12 15:11: the 15:00 slot was still open for other lobbies after our match."""
+    return (1, f"Ranked lobby: https://grocerybot.no/lobby?slot=scheduled-{int(slot.timestamp() * 1000)}\n" + MOVED + before
+            + "Connection closed (4003): You do not have an open seat in this ranked slot.")
+
+
+OSLO = ZoneInfo("Europe/Oslo")
+SLOT_15 = datetime(2026, 12, 20, 15, 0, tzinfo=OSLO)
+
+
 class PlayRanked(unittest.TestCase):
     def run_script(self, *script, start_wall=None, waits=None, clock_scale=1):
         """Return (exit code, number of client starts)."""
@@ -64,6 +74,25 @@ class PlayRanked(unittest.TestCase):
     def test_final_refusal_is_not_retried(self):
         for code in (1000, 4003):
             self.assertEqual(self.run_script((0, f"Connection closed ({code}): Seat taken."), PLAYED), (1, 1))
+
+    def test_previous_slot_still_running_waits_for_the_next(self):
+        waits = []
+        self.assertEqual(self.run_script(no_seat(SLOT_15), no_seat(SLOT_15), EARLY, PLAYED, waits=waits,
+                                         start_wall=datetime(2026, 12, 20, 15, 11, tzinfo=OSLO)), (0, 4))
+        self.assertEqual(waits, [60, 60, 3 * 60 * 60 + 32 * 60 + 2])
+
+    def test_no_seat_in_a_slot_that_has_not_started_is_final(self):
+        self.assertEqual(self.run_script(no_seat(SLOT_15), PLAYED,
+                                         start_wall=datetime(2026, 12, 20, 14, 50, tzinfo=OSLO)), (1, 1))
+
+    def test_no_seat_after_our_own_checkin_is_final(self):
+        start = datetime(2026, 12, 20, 15, 1, tzinfo=OSLO)
+        self.assertEqual(self.run_script(no_seat(SLOT_15, CHECKED), PLAYED, start_wall=start), (1, 1))
+        self.assertEqual(self.run_script(DROPPED, no_seat(SLOT_15), PLAYED, start_wall=start), (1, 2))
+
+    def test_slot_that_never_closes_ends(self):
+        code, starts = self.run_script(no_seat(SLOT_15), start_wall=datetime(2026, 12, 20, 15, 11, tzinfo=OSLO))
+        self.assertEqual((code, starts), (1, 50))
 
     def test_exit_zero_without_a_match_is_a_failure(self):
         self.assertEqual(self.run_script((0, "Ranked is disabled or no slot is scheduled.")), (1, 1))

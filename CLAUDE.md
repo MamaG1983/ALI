@@ -6,7 +6,7 @@
 
 ## Prosjektet
 Grocery Bot v2 (grocerybot.no), en ranked bot-konkurranse.
-- Kampene spilles kl. 15:00 og 19:00 Oslo-tid, og innsjekking åpner 15 minutter før.
+- Kampene spilles kl. 11:00, 13:00, 15:00, 19:00 og 21:00 Oslo-tid (fra 29.12), og innsjekking åpner 15 minutter før.
 - Målet er topp 3.
 - Ranked-boten ligger i `grocerybot_v2_town/` (`town_ai.py` og `grocerybot.toml`).
 - Den spilles fra grenen `claude/grocerybot-install-script-sz1wnv`, som er standardgrenen.
@@ -27,7 +27,7 @@ Grocery Bot v2 (grocerybot.no), en ranked bot-konkurranse.
    - Be aldri om nøkler i chat, og skriv dem aldri i filer, logger eller commits.
    - Repoet er offentlig: Actions-logger (også `DIAG`), grener og commits kan leses av rivalene.
 5. **Start ranked bare i vinduet.**
-   - Workflowen hopper over planlagte kjøringer som starter utenfor 14:45–19:00 Oslo-tid.
+   - Workflowen hopper over planlagte kjøringer som starter utenfor 06:45–21:00 Oslo-tid.
    - Manuell dispatch (`practice=false`) bør starte ca. 14:35–14:50 eller 18:35–18:50.
    - `play_ranked.py` venter til innsjekkingen når den er inntil 4 timer unna, og gir opp med en gang ellers.
    - `.github/scripts/play_ranked.py` prøver igjen ved midlertidige feil, men aldri ved ugyldig nøkkel eller endelig avvisning.

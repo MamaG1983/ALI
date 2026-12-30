@@ -28,7 +28,9 @@ Grocery Bot v2 (grocerybot.no), en ranked bot-konkurranse.
    - Repoet er offentlig: Actions-logger (også `DIAG`), grener og commits kan leses av rivalene.
 5. **Start ranked bare i vinduet.**
    - Workflowen hopper over planlagte kjøringer som starter utenfor 06:45–21:00 Oslo-tid.
-   - Manuell dispatch (`practice=false`) bør starte ca. 14:35–14:50 eller 18:35–18:50.
+   - Hver spilte kamp starter kjøringen for neste kamp samme dag. Dagens første må startes av planen eller manuelt.
+   - Manuell dispatch (`practice=false`) bør starte 25–10 minutter før kampen, for eksempel 10:35–10:50 til kampen kl. 11.
+     Sjekk først at ingen kjøring allerede venter.
    - `play_ranked.py` venter til innsjekkingen når den er inntil 4 timer unna, og gir opp med en gang ellers.
    - `.github/scripts/play_ranked.py` prøver igjen ved midlertidige feil, men aldri ved ugyldig nøkkel eller endelig avvisning.
      Unntak: «no open seat» i en runde som alt har startet, betyr at andre lobbyer fortsatt spiller. Da venter den på neste runde.

@@ -1,0 +1,53 @@
+{
+  "navn": "hjem",
+  "laast": "2026-12-30T13:40:03+00:00",
+  "kontroll": false,
+  "kandidat": "grocerybot_v2_lab/homeward/town_ai.py",
+  "kandidat_sha256": "b357bf1dcf4021c7092dec7990cec7adc2840a1cdc9a0dc10261b2973230cf7c",
+  "ranked_sha256": "ab8a3132c1a6329dbc037a356a0a715fbf22cab1a16b4a313508ee44367416b0",
+  "klient_sha256": "974111109173084a99ad628aba794b55d9f0e6967f1af8d8ec11817010da719d",
+  "kart_sha256": {
+    "bergen": "d41b8b7ce599a53765425d4578f16a22bfa4629f9056c4f3532755f8f37eea21",
+    "bodo": "f4c5db774daf4935ed50b8a39bf3d2da5596be819ce7ac22302e4f4c69af7bd2",
+    "grimstad": "3adcbc1dd95b2579c5a17b97d1851e3230581808686b5eb75233197a70701c1f",
+    "molde": "7a09e8067858ab6f14599cafb9110b3401e704c497be2b2844a1c4578d6c3efd",
+    "oslo": "65ac1352e205b20da40cad5fa2a0c069db1cd0899005dddac4d84fc84b371d39",
+    "tromso": "712ae5317a9aea2cf9db20c87ab82f417cff59ad9a786c2fbd5b8810bb7df21e",
+    "trondheim": "65ba603c3c71b47254bbcddf32c03376a3a842deea34fc672bbc9e7b2dedf8e4"
+  },
+  "testkode_sha256": "180d4be1e50a9305de766adaba0650ccaca9d588db59c3a77e6f67ab22e51dcc",
+  "seeds": {
+    "kopier9": [
+      323906,
+      467077,
+      510538,
+      554715,
+      768887,
+      950677
+    ],
+    "kopier5": [
+      248467,
+      430332,
+      603728,
+      725854
+    ],
+    "blandet": [
+      115380,
+      510055,
+      625270,
+      920551
+    ],
+    "omvendt": [
+      216811,
+      422415,
+      646275,
+      869407
+    ]
+  },
+  "uten_omvendt": null,
+  "krav": {
+    "1": "kopier samlet: minst +300 og minst 2 SE, og ikke under 0 med 5 eller 9 spillere",
+    "2": "blandet liga: ikke under 0",
+    "3": "omvendt test: ikke under 0"
+  }
+}

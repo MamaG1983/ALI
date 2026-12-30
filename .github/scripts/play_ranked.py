@@ -4,8 +4,9 @@ Usage: python3 play_ranked.py CLIENT.pyz     (from the bot folder, GROCERYBOT_AP
 
 Exit 0 only when the client reported "Game over". Temporary failures are retried, one client at a
 time. Final refusals (invalid token, seat taken, closed on purpose) are never retried: the protocol
-says so, and two clients would fight over the seat. The one exception is "no open seat" in a slot that
-has already started: our match there is over but other lobbies still play, so we wait for the next slot.
+says so, and two clients would fight over the seat. The one exception is "no open seat" or "outside
+the check-in window" in a slot that has already started: our match there is over but other lobbies still
+play, so we wait for the next slot.
 """
 import json
 import os
@@ -21,7 +22,8 @@ MAX_CHECKIN_WAIT = 4 * 60 * 60  # do not keep a runner alive overnight
 CHECKIN_LEAD = 15 * 60      # check-in opens 15 minutes before the scheduled slot
 TEMPORARY_CODES = {1001, 1006, 1012, 1013}      # the client's own retry codes, and a dropped socket
 SLOT_OPEN = 60 * 60         # a started slot may stay open this long while its other lobbies finish
-NO_SEAT = "(4003): You do not have an open seat"
+# Exact texts: 4003 is also used when another client holds the seat, and that must stay final.
+NOT_OURS = ("(4003): You do not have an open seat", "(4003): Outside the ranked check-in window")
 SLOT_START = re.compile(r"^Ranked lobby: \S*slot=scheduled-(\d{13})\b", re.M)
 CLOSED = re.compile(r"Connection closed \((\d+)\)")
 NEXT_SLOT = re.compile(r"^Next ranked slot:\s*(\S+)", re.M)
@@ -79,7 +81,7 @@ def seconds_until_checkin(log, wall_time):
 def slot_still_running(log, wall_time):
     """True if we were refused only because the client tried a slot that started before we joined."""
     starts = SLOT_START.findall(log)
-    if not starts or NO_SEAT not in log or "Checked in" in log:
+    if not starts or not any(text in log for text in NOT_OURS) or "Checked in" in log:
         return False
     return 0 <= wall_time - int(starts[-1]) / 1000 < SLOT_OPEN
 

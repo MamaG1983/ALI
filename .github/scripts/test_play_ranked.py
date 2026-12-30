@@ -33,6 +33,12 @@ def no_seat(slot, before=""):
             + "Connection closed (4003): You do not have an open seat in this ranked slot.")
 
 
+def outside_window(slot):
+    """The log of 30.12 11:11: same situation after the 11:00 match, but another text."""
+    return (1, no_seat(slot)[1].replace("You do not have an open seat in this ranked slot.",
+                                        "Outside the ranked check-in window. See /api/ranked for the next slot."))
+
+
 OSLO = ZoneInfo("Europe/Oslo")
 SLOT_15 = datetime(2026, 12, 20, 15, 0, tzinfo=OSLO)
 
@@ -80,6 +86,22 @@ class PlayRanked(unittest.TestCase):
         self.assertEqual(self.run_script(no_seat(SLOT_15), no_seat(SLOT_15), EARLY, PLAYED, waits=waits,
                                          start_wall=datetime(2026, 12, 20, 15, 11, tzinfo=OSLO)), (0, 4))
         self.assertEqual(waits, [60, 60, 3 * 60 * 60 + 32 * 60 + 2])
+
+    def test_outside_window_in_a_started_slot_waits_for_the_next(self):
+        waits = []
+        self.assertEqual(self.run_script(outside_window(SLOT_15), no_seat(SLOT_15), EARLY, PLAYED, waits=waits,
+                                         start_wall=datetime(2026, 12, 20, 15, 11, tzinfo=OSLO)), (0, 4))
+        self.assertEqual(waits, [60, 60, 3 * 60 * 60 + 32 * 60 + 2])
+
+    def test_outside_window_before_the_slot_starts_is_final(self):
+        self.assertEqual(self.run_script(outside_window(SLOT_15), PLAYED,
+                                         start_wall=datetime(2026, 12, 20, 14, 50, tzinfo=OSLO)), (1, 1))
+
+    def test_seat_held_by_another_client_in_a_started_slot_is_final(self):
+        taken = (1, no_seat(SLOT_15)[1].replace("You do not have an open seat in this ranked slot.",
+                                                "This seat's AI is already connected."))
+        self.assertEqual(self.run_script(taken, PLAYED,
+                                         start_wall=datetime(2026, 12, 20, 15, 11, tzinfo=OSLO)), (1, 1))
 
     def test_no_seat_in_a_slot_that_has_not_started_is_final(self):
         self.assertEqual(self.run_script(no_seat(SLOT_15), PLAYED,

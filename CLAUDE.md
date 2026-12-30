@@ -33,7 +33,7 @@ Grocery Bot v2 (grocerybot.no), en ranked bot-konkurranse.
      Sjekk først at ingen kjøring allerede venter.
    - `play_ranked.py` venter til innsjekkingen når den er inntil 4 timer unna, og gir opp med en gang ellers.
    - `.github/scripts/play_ranked.py` prøver igjen ved midlertidige feil, men aldri ved ugyldig nøkkel eller endelig avvisning.
-     Unntak: «no open seat» i en runde som alt har startet, betyr at andre lobbyer fortsatt spiller. Da venter den på neste runde.
+     Unntak: «no open seat» eller «outside the check-in window» i en runde som alt har startet, betyr at andre lobbyer fortsatt spiller. Da venter den på neste runde.
      Jobben blir grønn bare når en kamp er spilt.
    - Kanseller ikke en kjøring som allerede står i «Meld på og spill ranked».
 

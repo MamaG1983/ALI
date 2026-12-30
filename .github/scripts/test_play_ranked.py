@@ -39,6 +39,12 @@ def outside_window(slot):
                                         "Outside the ranked check-in window. See /api/ranked for the next slot."))
 
 
+def inactive_room(slot):
+    """The log of 30.12 19:10: same situation after the 19:00 match, with 4001 and a third text."""
+    return (1, no_seat(slot)[1].replace("(4003): You do not have an open seat in this ranked slot.",
+                                        "(4001): Use the command from Connect your AI in an active room."))
+
+
 OSLO = ZoneInfo("Europe/Oslo")
 SLOT_15 = datetime(2026, 12, 20, 15, 0, tzinfo=OSLO)
 
@@ -92,6 +98,27 @@ class PlayRanked(unittest.TestCase):
         self.assertEqual(self.run_script(outside_window(SLOT_15), no_seat(SLOT_15), EARLY, PLAYED, waits=waits,
                                          start_wall=datetime(2026, 12, 20, 15, 11, tzinfo=OSLO)), (0, 4))
         self.assertEqual(waits, [60, 60, 3 * 60 * 60 + 32 * 60 + 2])
+
+    def test_inactive_room_in_a_started_slot_waits_for_the_next(self):
+        waits = []
+        self.assertEqual(self.run_script(inactive_room(SLOT_15), no_seat(SLOT_15), EARLY, PLAYED, waits=waits,
+                                         start_wall=datetime(2026, 12, 20, 15, 11, tzinfo=OSLO)), (0, 4))
+        self.assertEqual(waits, [60, 60, 3 * 60 * 60 + 32 * 60 + 2])
+
+    def test_inactive_room_before_the_slot_starts_is_final(self):
+        self.assertEqual(self.run_script(inactive_room(SLOT_15), PLAYED,
+                                         start_wall=datetime(2026, 12, 20, 14, 50, tzinfo=OSLO)), (1, 1))
+
+    def test_inactive_room_after_our_own_checkin_is_final(self):
+        checked = (1, inactive_room(SLOT_15)[1].replace(MOVED, MOVED + CHECKED))
+        self.assertEqual(self.run_script(checked, PLAYED,
+                                         start_wall=datetime(2026, 12, 20, 15, 1, tzinfo=OSLO)), (1, 1))
+
+    def test_bad_token_or_closed_on_purpose_in_a_started_slot_is_final(self):
+        lobby = no_seat(SLOT_15)[1].split("Connection closed (4003)")[0]
+        for text in (TOKEN[1], "Connection closed (1000): Closed on purpose."):
+            self.assertEqual(self.run_script((1, lobby + text), PLAYED,
+                                             start_wall=datetime(2026, 12, 20, 15, 11, tzinfo=OSLO)), (1, 1))
 
     def test_outside_window_before_the_slot_starts_is_final(self):
         self.assertEqual(self.run_script(outside_window(SLOT_15), PLAYED,

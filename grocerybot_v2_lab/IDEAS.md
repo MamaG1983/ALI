@@ -32,6 +32,8 @@
 | «Forsvar eget område» bare med 7 eller flere spillere | Forkastet | −11 ± 160 (30 par, 9 spillere), +335 ± 131 dagen før var støy | `KONTROLL.md`, 26.12 |
 | Reservebil for nære ordrer | Forkastet uten bygging | Tak ~9 ordrer per kamp; boten velger dem bort selv, og «forsvar eget område» ga ingenting | `KONTROLL.md`, 26.12 |
 | Gi tilbake ulastede ordrer på siste tick | Forkastet uten bygging | +14 ± 2 per kamp (56 kamper, eksakt kontrafaktisk), bedre plass i 4 av 440 | Meldt av økta «Grocerybot v2 AI» 27.12, seeds 3601–3608 |
+| Mindre kresen bare for biler på vei hjem (`min_trip` −240 på hjemveien, −80 ved kaia) | Forkastet | +5 ± 304 mot kopier (10 par, bare sortering): fullere, men færre turer, og like mange leveringer | grenen `claude/ideer-svak-forsteordre`, seeds 9001–9002 |
+| Samme, men en fortsatt svak tur gis tilbake når bilen er hjemme (5 poeng per ordre) | Forkastet | Kopier +268 ± 245, blandet liga −583 ± 237 (10 par hver, bare sortering), samlet −158 ± 193. Kravet var +150 samlet og ingen liga under 0 | grenen `claude/ideer-svak-forsteordre`, seeds 9101–9102 og 9111–9112 |
 | Robotvalg etter hvilken kai varen skal til (`bay`), også med kortere venting på full bil, 5 → 3 tikk (`bayr3`) | Forkastet | Blandet liga +45 ± 183 og +19 ± 163 (28 par hver), alene −74 ± 115 og +14 ± 98 (35 par hver) | PR #32, grenen `cursor/pick-bay-aware-66cc`, mot boten fra 23.12 |
 
 ## Rushtid (26.12)

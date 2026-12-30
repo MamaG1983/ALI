@@ -1,14 +1,14 @@
 name: Grocery Bot ranked
 on:
-  # Ranked slots start at 15:00 and 19:00 Oslo time; check-in opens 15 minutes before.
-  # UTC cron candidates cover CET/CEST; a delayed afternoon run may wait for today's evening check-in.
+  # Ranked slots start at 11:00, 13:00, 15:00, 19:00 and 21:00 Oslo time; check-in opens 15 minutes before.
+  # Each played match starts the run for the next slot the same day (last step), so one start per
+  # morning is enough. The hourly cron is the backup: GitHub often runs it hours late or not at all.
   # The gate and helper never wait overnight.
   # This workflow is the ONLY client that should use the API token: do not also run
   # grocerybot ranked from a Codespace or laptop, two clients fight over the seat.
   schedule:
-    # These UTC schedule windows cover both CET and CEST; the gate accepts same-day starts only.
-    - cron: '50 12-14 * * *'
-    - cron: '50 16-18 * * *'
+    # UTC. The gate below accepts 06:45-21:00 Oslo time only.
+    - cron: '23 4-19 * * *'
   workflow_dispatch:
     inputs:
       practice:
@@ -22,6 +22,7 @@ on:
 
 permissions:
   contents: read
+  actions: write   # only used by the last step, to start the run for the next slot
 
 concurrency:
   group: grocerybot-ranked
@@ -82,11 +83,11 @@ jobs:
           hour="${current%:*}"
           minute="${current#*:}"
           now=$((10#$hour * 60 + 10#$minute))
-          if (( now >= 885 && now < 1140 )); then
+          if (( now >= 405 && now < 1260 )); then
             echo "run=true" >> "$GITHUB_OUTPUT"
           else
             echo "run=false" >> "$GITHUB_OUTPUT"
-            echo "UTC-planlagt kjøring startet utenfor dagens ranked-vindu 14:45–19:00 Oslo-tid ($current). Hopper over."
+            echo "UTC-planlagt kjøring startet utenfor dagens ranked-vindu 06:45–21:00 Oslo-tid ($current). Hopper over."
           fi
       - name: Benchmark i alle ranked-byene
         if: github.event_name == 'workflow_dispatch' && inputs.practice
@@ -135,3 +136,19 @@ jobs:
           cd "$RUNNER_TEMP/bot/grocerybot-v2"
           # Retries temporary failures, stops on an invalid token, and succeeds only if a match was played.
           python3 -u "$GITHUB_WORKSPACE/.github/scripts/play_ranked.py" "$RUNNER_TEMP/grocerybot.pyz"
+      - name: Start kjøringen for neste kamp i dag
+        # Only after a played match (the step above fails otherwise), and never after the 21:00 slot.
+        if: success() && ((github.event_name == 'workflow_dispatch' && !inputs.practice) || (github.event_name == 'schedule' && steps.window.outputs.run == 'true'))
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TZ: Europe/Oslo
+        run: |
+          set -euo pipefail
+          if [ "$(date '+%H%M')" -ge 2045 ] || [ "$(date '+%H%M')" -lt 0645 ]; then
+            echo "Dagens siste kamp er spilt. Neste kjøring må startes i morgen tidlig."
+            exit 0
+          fi
+          # Waits in the concurrency group until this run is finished, so two clients never overlap.
+          gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/grocerybot-ranked.yml/dispatches" \
+            -f ref="$GITHUB_REF_NAME" -f 'inputs[practice]=false'
+          echo "Kjøringen for neste kamp er startet."

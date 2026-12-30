@@ -5,6 +5,7 @@ Uses only the public match_start/state messages. Standard library only.
 import heapq
 import json
 import math
+import random
 import sys
 import threading
 import time
@@ -230,6 +231,11 @@ class Policy:
         self.park_cells = [(x, y) for y in (sh.h - 2, sh.h - 3) for x in range(1, sh.w - 1) if sh.free((x, y)) and (x, y) != sh.spawn]
         self.park_key = tuple(sorted(self.park_cells))
         self.togo_cache = {}
+        self.leg_sets = {}
+        self.tries = 8            # extra rounds of planning with the latest robot moved up
+        self.shuffles = 10        # then this many rounds with a random held-up robot moved up
+        self.look = 6             # robot steps planned ahead (2 per tick)
+        self.retries = 6          # rounds of planning before the one-step fallback
 
     # ---------- time estimates (ticks) ----------
     def mult(self, rush):
@@ -666,6 +672,206 @@ class Policy:
         return v
 
     def floor(self, tick, bots, tmap, need, prio):
+        """Plan every robot's walk `look` steps ahead (cooperative A*), most urgent robot first, and play the
+        first steps. A robot that is boxed in goes first in a new round; if that never works out, floor_greedy
+        moves everybody one step at a time instead."""
+        plan = self.walks(bots, tmap, need, prio, tick)
+        if plan is None:
+            self.fallbacks = getattr(self, "fallbacks", 0) + 1
+            return self.floor_greedy(tick, bots, tmap, need, prio)
+        acts = []
+        left_need = {tid: Counter(c) for tid, c in need.items()}
+        inv = {bid: list(b["inventory"]) for bid, b in bots.items()}
+        for s in range(self.rules.get("bot_actions_per_tick", 2)):
+            for bid in sorted(bots):
+                a, b, act = plan[bid][s]
+                task = self.tasks.get(bid)
+                if act and task and task["picks"]:
+                    iid, tp = task["picks"].pop(0)
+                    inv[bid].append(tp)
+                    acts.append({"bot": bid, "action": "pick_up", "item_id": iid})
+                elif act and task:
+                    acts.append({"bot": bid, "action": "load", "truck": task["truck"]})
+                    useful, rest = left_need.get(task["truck"], Counter()), []
+                    for x in inv[bid]:
+                        if useful[x] > 0:
+                            useful[x] -= 1
+                        else:
+                            rest.append(x)
+                    inv[bid] = rest
+                    del self.tasks[bid]
+                elif a == b:
+                    acts.append({"bot": bid, "action": "wait"})
+                else:
+                    acts.append({"bot": bid, "action": NAMES[(b[0] - a[0], b[1] - a[1])]})
+        return acts
+
+    def walks(self, bots, tmap, need, prio, seed):
+        """{robot: [(cell, next cell, acts here?), ...]} without conflicts, or None."""
+        shop = self.shop
+        cells_of = {iid: tuple(c) for lst in shop.by_type.values() for iid, c in lst}
+        legs, order, done_at = {}, [], {}
+        for bid in sorted(bots):
+            task = self.tasks.get(bid)
+            inv = bots[bid]["inventory"]
+            if task and len(inv) >= 3:
+                task["picks"] = []
+            if task and not task["picks"] and not any(need.get(task["truck"], {}).get(x, 0) > 0 for x in inv):
+                del self.tasks[bid]
+                task = None
+            if not task:
+                legs[bid], done_at[bid] = (self.park_key,), 99
+                order.append(((3, 0), 0, bid))
+                continue
+            tid = task["truck"]
+            work = tuple(cells_of[i] for i, _ in task["picks"]) + (tuple(shop.bays[tid]),)
+            order.append((prio.get(tid, (2, 0)), self.to_go(work).get(tuple(bots[bid]["position"]), 999), bid))
+            # A docked truck: load, then walk off. A truck on its way: wait at the bay.
+            docked = tid in tmap and tmap[tid]["status"] == "docked"
+            legs[bid], done_at[bid] = (work + (self.park_key,), len(work)) if docked else (work, 99)
+        start = {bid: tuple(b["position"]) for bid, b in bots.items()}
+        ids = [b for _, _, b in sorted(order)]
+        plan = self.together(ids, start, legs, done_at)
+        if plan is None or not self.tries:
+            return plan
+        truck = {b: self.tasks[b]["truck"] for b in ids if b in self.tasks}
+        free = {b: self.to_go(legs[b][:done_at[b]]).get(start[b], 999) for b in truck}
+
+        def score(plan):
+            """Per truck when its last robot is done, and the robot that is held up most on the way there."""
+            late, worst = {}, None
+            seen = []
+            for b, tid in truck.items():
+                p = plan[b]
+                k = sum(a for _, _, a in p)
+                n = next((s for s, x in enumerate(p) if k >= done_at[b] and sum(a for _, _, a in p[:s + 1]) == k), len(p))
+                f = n if k >= done_at[b] else len(p) + self.to_go(legs[b][k:done_at[b]]).get(p[-1][1], 999)
+                late.setdefault(tid, []).append((f, f - free[b], b))
+                if f > free[b]:
+                    seen.append(b)
+            total = 0.0
+            for tid, xs in late.items():
+                w = 1.0 if prio.get(tid, (2, 0))[0] == 0 else 0.3
+                f, d, b = max(xs)
+                total += w * (f + 0.1 * sum(x[0] for x in xs) / len(xs))
+                if d > 0 and (worst is None or w * d > worst[0]) and b not in moved:
+                    worst = (w * d, b)
+            return total, worst, seen
+        moved = set()
+        best, worst, held = score(plan)
+        for _ in range(self.tries):
+            if worst is None:
+                break
+            b = worst[1]
+            moved.add(b)
+            ids2 = [b] + [x for x in ids if x != b]
+            p2 = self.together(ids2, start, legs, done_at)
+            if p2 is None:
+                _, worst, _ = score(plan)
+                continue
+            s2, w2, h2 = score(p2)
+            if s2 < best - 1e-9:
+                best, plan, ids, worst, held = s2, p2, ids2, w2, h2
+            else:
+                _, worst, _ = score(plan)
+        rnd = random.Random(seed)
+        for _ in range(self.shuffles):
+            if not held:
+                break
+            ids2 = list(ids)
+            b = rnd.choice(held)
+            i = ids2.index(b)
+            ids2.insert(rnd.randrange(i) if i else 0, ids2.pop(i))
+            p2 = self.together(ids2, start, legs, done_at)
+            if p2 is None:
+                continue
+            s2, _, h2 = score(p2)
+            if s2 <= best + 1e-9:
+                best, plan, ids, held = s2, p2, ids2, h2
+        return plan
+
+    def together(self, ids, start, legs, done_at):
+        ids = list(ids)
+        for _ in range(self.retries):
+            at = [{} for _ in range(self.look + 1)]      # step -> cell -> robots there at that moment
+            plan, stuck = {}, None
+            for bid in ids:
+                p = self.walk(bid, start, legs[bid], done_at[bid], at)
+                if p is None:
+                    stuck = bid
+                    break
+                plan[bid] = p
+                for s, (a, b, _) in enumerate(p):
+                    at[s].setdefault(a, []).append(bid)
+                at[len(p)].setdefault(p[-1][1], []).append(bid)
+            if stuck is None:
+                return plan
+            ids.remove(stuck)
+            ids.insert(0, stuck)
+        return None
+
+    def walk(self, bid, start, legs, done_at, at):
+        shop, spawn, look = self.shop, self.shop.spawn, self.look
+        h = [self.to_go(legs[k:]) for k in range(len(legs))]
+        first = {c: b for b, c in start.items() if b > bid and c != spawn}     # still standing there when we move
+        s0 = (0, start[bid], 0)
+        best, prev = {s0: 0.0}, {}
+        q = [(h[0].get(start[bid], 999), 0, start[bid], 0)]
+        end = None
+        while q:
+            f, nt, cell, k = heapq.heappop(q)
+            t = -nt
+            key = (t, cell, k)
+            if key in prev and prev[key][2]:
+                continue
+            if key in prev:
+                prev[key][2] = True
+            if t >= look or (k >= done_at and t >= 2):
+                end = key
+                break
+            g = best[key]
+            here = at[t].get(cell, ())
+            x, y = cell
+            opts = []
+            if cell in h[k] and k < len(legs) - 1 and cell in self.leg_set(legs[k]):
+                opts.append((cell, k + 1, 1.0))
+            opts.append((cell, k, 1.0))
+            for dx, dy in MOVES.values():
+                c = (x + dx, y + dy)
+                if shop.free(c):
+                    opts.append((c, k, 1.001))
+            nxt = at[t + 1]
+            for c, k2, cost in opts:
+                if c != spawn:
+                    if nxt.get(c):
+                        continue
+                    if c != cell and (any(o > bid for o in at[t].get(c, ())) or (t == 0 and c in first)):
+                        continue
+                if cell != spawn and any(o < bid and o not in here for o in nxt.get(cell, ())):
+                    continue             # a lower id steps onto our cell before we have left it
+                n2 = (t + 1, c, k2)
+                g2 = g + cost
+                if g2 < best.get(n2, 1e9):
+                    best[n2] = g2
+                    prev[n2] = [key, k2 != k, False]
+                    heapq.heappush(q, (g2 + h[k2].get(c, 999), -(t + 1), c, k2))
+        if end is None:
+            return None
+        path = []
+        while end != s0:
+            before, act, _ = prev[end]
+            path.append((before[1], end[1], act))
+            end = before
+        path.reverse()
+        return path
+
+    def leg_set(self, leg):
+        v = self.leg_sets.get(leg)
+        if v is None:
+            v = self.leg_sets[leg] = frozenset(leg)
+        return v
+
+    def floor_greedy(self, tick, bots, tmap, need, prio):
         """Move everybody with priority inheritance: a robot in the way of a more urgent one is
         pushed on, and a step is only taken when the whole chain works out. Robots act in id
         order within a step, so a cell can be entered at once only if a lower id leaves it."""
@@ -809,12 +1015,166 @@ class Fleets:
                 f" first departures {'/'.join(map(str, first)) or '-'}, gained per 150 ticks {'/'.join(str(b - a) for a, b in zip(sc, sc[1:]))}")
 
 
+class Stops:
+    """Which orders each player delivers, worked out from what the game shows everybody. An order leaves the list when
+    it is claimed. When a player's score goes up, the delivered orders are the claimed ones that player's trucks can have
+    passed in that tick and whose rewards add up to exactly that. An estimate, used by Diag only, never by the policy."""
+    LIMIT = 1500                       # search steps per player and tick, so that the time is bounded
+
+    def __init__(self, start, roads):
+        self.roads = roads             # read only
+        self.homes = dict(start.get("shops") or {})
+        self.far = {}                  # player -> free-flow seconds from their shop to every node
+        self.open, self.gone = {}, {}  # order id -> (node, reward, expires or claim tick), while open / once claimed
+        self.ours = set()
+        self.me = start["you"]
+        self.trip = {}                 # (player, truck) -> [back at the shop, departure or None, last stop, last status, last place]
+        self.reach = {}                # node -> (seconds to the nodes close after it, seconds from the nodes close before it)
+        self.score, self.rush = {}, False
+        self.seen = {}                 # player -> [(node, metres from the last stop, claim to departure or None if unsure, claimed on the way home, order id)]
+
+    def around(self, node):
+        """Free-flow driving seconds from the node (10 s, the truck stands still the other 10) and to it (20 s)."""
+        if node not in self.reach:
+            both = []
+            for adj, most in ((self.roads.fwd, 11), (self.roads.rev, 21)):
+                dist, q = {node: 0.0}, [(0.0, node)]
+                while q:
+                    c, n = heapq.heappop(q)
+                    if c > dist[n]:
+                        continue
+                    for b, s in adj.get(n, ()):
+                        if c + s < min(most, dist.get(b, 1e9)):
+                            dist[b] = c + s
+                            heapq.heappush(q, (c + s, b))
+                both.append(dist)
+            self.reach[node] = both
+        return self.reach[node]
+
+    def passed(self, node, old, new):
+        """Seconds since the truck can have left the customer, or None if it cannot have been there in this tick."""
+        after, before = self.around(node)
+        if (old[1][1] if old[1] else old[0]) not in before and not (old[1] and old[1][0] == node):
+            return None
+        a = new[1][0] if new[1] else new[0]
+        if a in after:
+            secs = after[a] + (new[2] * self.roads.base.get(tuple(new[1]), 0) if new[1] else 0)
+            return secs if secs <= 11 else None
+        return None
+
+    def update(self, st):
+        tick, rush, scores = st["tick"], bool(st.get("rush_hour")), st["scores"]
+        now = {o["id"]: (o["node"], o["reward"], o["expires_tick"]) for o in st["orders"] if o["status"] == "open"}
+        mine = {o["id"] for o in st["orders"] if o["status"] != "open"}
+        for oid, o in self.open.items():
+            if oid not in now and (oid in mine or tick < o[2]):
+                self.gone[oid] = o[:2] + (tick - 1,)
+                if oid in mine:
+                    self.ours.add(oid)
+        for oid in [oid for oid in now if oid in self.gone]:   # handed back
+            del self.gone[oid]
+        self.open = now
+        near = {}                      # player -> [(truck, [(seconds since it was there, order id)])]
+        for t in st["trucks"]:
+            pid, key = t["owner"], (t["owner"], t["id"])
+            place = (t["node"], t["edge"], t["progress"])
+            trip = self.trip.setdefault(key, [0, None, None, "docked", place])
+            was, old, trip[3], trip[4] = trip[3], trip[4], t["status"], place
+            if t["status"] == "docked":
+                if was != "docked":
+                    self.trip[key] = [tick, None, None, "docked", place]
+                continue
+            if was == "docked":
+                trip[1] = tick
+            if was != "returning" and scores.get(pid, 0) > self.score.get(pid, 0) - 5:
+                found = []
+                for oid, o in self.gone.items():
+                    if o[2] < trip[1] - 1 and (oid in self.ours) == (pid == self.me):
+                        secs = self.passed(o[0], old, place)
+                        if secs is not None:
+                            found.append((secs, oid))
+                if found:
+                    near.setdefault(pid, []).append((key, sorted(found)[:4]))
+        for pid, trucks in near.items():
+            trucks = [(key, [f for f in found if f[1] in self.gone]) for key, found in trucks]
+            for key, oid in self.explain(scores[pid] - self.score.get(pid, 0), trucks, {rush, self.rush}):
+                node, _, claim = self.gone.pop(oid)
+                sure = all(o[0] != node for o in self.gone.values())   # several orders at one address look the same
+                trip = self.trip[key]
+                leg = self.roads.hav(trip[2], node) if trip[2] is not None else None
+                self.seen.setdefault(pid, []).append((node, leg, trip[1] - 1 - claim if sure else None, claim < trip[0], oid))
+                trip[2] = node
+        self.score, self.rush = dict(scores), rush
+        # One shop per tick, late in the match and after our reply: a search over the map takes some hundredths of a second.
+        if tick >= 300 and len(self.far) < len(self.homes):
+            pid = next(p for p in self.homes if p not in self.far)
+            self.far[pid] = self.roads._dijkstra(self.homes[pid])
+
+    def explain(self, gain, trucks, rushes):
+        """The most likely [(truck, order id)] whose points add up to gain: on time and close by first."""
+        best, steps = [1e9, []], [0]
+
+        def points(oid, most):
+            out = {}
+            for late in range(most + 1):
+                p = math.floor(self.gone[oid][1] * max(0.0, 1 - 0.05 * late))
+                for r in rushes:
+                    out.setdefault(p + (math.floor(p * 0.2) if r else 0), late)
+            return out
+
+        def go(i, left, cost, used):
+            steps[0] += 1
+            if cost >= best[0] or steps[0] > self.LIMIT:
+                return
+            if left == 0 and used:
+                best[:] = [cost, used]
+                return
+            if i == len(trucks) or left <= 0:
+                return
+            key, found = trucks[i]
+            go(i + 1, left, cost, used)
+            for m, oid in found:
+                if any(o == oid for _, o in used):
+                    continue
+                for p, late in worth[oid].items():
+                    if 0 < p <= left:
+                        c = cost + 1 + late + m / 10
+                        go(i + 1, left - p, c, used + [(key, oid)])
+                        if sum(k == key for k, _ in used) == 0:   # two customers next to each other in one tick
+                            go(i, left - p, c + 1, used + [(key, oid)])
+
+        for most, fee in ((0, 0), (2, 0), (0, 5), (0, 10), (19, 0)):   # on time first; an order handed back costs 5 points
+            worth = {oid: points(oid, most) for _, found in trucks for _, oid in found}
+            steps[0] = 0
+            go(0, gain + fee, 0.0, [])
+            if best[1]:
+                break
+        return best[1]
+
+    def report(self, results, me):
+        for r in results:
+            pid = r["id"]
+            rows, far = self.seen.get(pid), self.far.get(pid)
+            if not rows or not far:
+                continue
+            n, secs = len(rows), [far.get(row[0], 1e9) for row in rows]
+            legs = sorted(row[1] for row in rows if row[1] is not None)
+            sure = [row for row in rows if row[2] is not None]
+            k = len(sure) or 1
+            name = " ".join(str(r.get("name")).split())
+            log(f"DIAG stops #{r.get('placement')} {name}{' (us)' if pid == me else ''}: {n} of {r['delivered']} deliveries seen,"
+                f" from their shop <200s {100 * sum(s < 200 for s in secs) / n:.0f}% 200-400s {100 * sum(200 <= s < 400 for s in secs) / n:.0f}%"
+                f" >400s {100 * sum(s >= 400 for s in secs) / n:.0f}%,"
+                f" next stop {f'{legs[len(legs) // 2]:.0f}' if legs else '-'} m away (median), claim to departure ~{sum(row[2] for row in sure) / k:.1f} ticks,"
+                f" claimed on the way home ~{100 * sum(row[3] for row in sure) / k:.0f}%")
+
+
 class Diag:
     """Read-only match statistics, printed to stderr at game over. Never affects play:
     it runs after each reply is sent, and any error just switches it off."""
     BUCKETS = (200, 400, 700)          # free-flow seconds from our shop
 
-    def __init__(self, start):
+    def __init__(self, start, roads=None):
         self.me = start["you"]
         self.open = {}                 # order id -> (released_tick, drive_seconds) while open
         self.fate = Counter()          # (bucket, ours|rival|expired)
@@ -836,6 +1196,16 @@ class Diag:
         self.stay = {}                 # truck id -> [arrival, last new order, all picked]
         self.stays = []                # finished dock stays: (arrival, last new order, all picked, departure)
         self.fleets = Fleets()         # the same for every player, from what the game shows of their trucks
+        try:
+            self.stops = Stops(start, roads) if roads is not None else None   # and where they deliver
+        except Exception:
+            self.stops = None
+        self.sites = {}                # player id -> (shop site id, home node): the site explains most of the spread between equal bots
+        try:
+            site_of = {s["node"]: s.get("id", "?") for s in (start.get("map") or {}).get("shops") or [] if isinstance(s, dict) and "node" in s}
+            self.sites = {pid: (site_of.get(node, "?"), node) for pid, node in (start.get("shops") or {}).items()}
+        except Exception:
+            self.sites = {}
 
     def bucket(self, secs):
         return sum(secs >= b for b in self.BUCKETS)
@@ -918,6 +1288,15 @@ class Diag:
             except Exception as exc:  # keep the other statistics
                 log(f"DIAG fleets off: {exc!r}")
                 self.fleets = None
+        if self.stops is not None:
+            try:
+                t0 = time.perf_counter()
+                self.stops.update(st)
+                if time.perf_counter() - t0 > 0.3:   # normally below 0.03 s: never let logging delay the next tick
+                    raise TimeoutError(f"{time.perf_counter() - t0:.2f} s in tick {tick}")
+            except Exception as exc:
+                log(f"DIAG stops off: {exc!r}")
+                self.stops = None
 
     def report(self, msg):
         def med(xs):
@@ -989,6 +1368,12 @@ class Diag:
             log("DIAG results: " + "  ".join(f"{r.get('name')}: {r.get('delivered')} del/{r.get('onTime')} on time/{r.get('score')}" for r in res))
             if self.fleets is not None:
                 self.fleets.report(res, self.me, self.curve)
+            if self.sites:
+                log(f"DIAG sites ({self.town}): " + "  ".join(
+                    f"#{r.get('placement')} {' '.join(str(r.get('name')).split())}{' (us)' if r.get('id') == self.me else ''}:"
+                    f" {self.sites.get(r.get('id'), ('?', '?'))[0]} (node {self.sites.get(r.get('id'), ('?', '?'))[1]})" for r in res))
+            if self.stops is not None:     # last, so that an error here costs no other line
+                self.stops.report(res, self.me)
 
 
 def main():
@@ -1000,7 +1385,7 @@ def main():
         if kind == "match_start":
             policy = Policy(msg)
             try:
-                diag = Diag(msg)
+                diag = Diag(msg, policy.roads)
             except Exception:
                 diag = None
         elif kind == "state":

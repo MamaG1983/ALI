@@ -4,7 +4,9 @@ Usage: python3 play_ranked.py CLIENT.pyz     (from the bot folder, GROCERYBOT_AP
 
 Exit 0 only when the client reported "Game over". Temporary failures are retried, one client at a
 time. Final refusals (invalid token, seat taken, closed on purpose) are never retried: the protocol
-says so, and two clients would fight over the seat.
+says so, and two clients would fight over the seat. The one exception is "no open seat" or "outside
+the check-in window" in a slot that has already started: our match there is over but other lobbies still
+play, so we wait for the next slot.
 """
 import json
 import os
@@ -19,6 +21,10 @@ RETRY_WINDOW = 5 * 60 * 60  # allow waiting for a later same-day check-in and pl
 MAX_CHECKIN_WAIT = 4 * 60 * 60  # do not keep a runner alive overnight
 CHECKIN_LEAD = 15 * 60      # check-in opens 15 minutes before the scheduled slot
 TEMPORARY_CODES = {1001, 1006, 1012, 1013}      # the client's own retry codes, and a dropped socket
+SLOT_OPEN = 60 * 60         # a started slot may stay open this long while its other lobbies finish
+# Exact texts: 4003 is also used when another client holds the seat, and that must stay final.
+NOT_OURS = ("(4003): You do not have an open seat", "(4003): Outside the ranked check-in window")
+SLOT_START = re.compile(r"^Ranked lobby: \S*slot=scheduled-(\d{13})\b", re.M)
 CLOSED = re.compile(r"Connection closed \((\d+)\)")
 NEXT_SLOT = re.compile(r"^Next ranked slot:\s*(\S+)", re.M)
 NO_SLOT = ("Ranked is disabled or no slot", "no longer accepting check-ins")
@@ -72,6 +78,14 @@ def seconds_until_checkin(log, wall_time):
     return slot.timestamp() - CHECKIN_LEAD - wall_time
 
 
+def slot_still_running(log, wall_time):
+    """True if we were refused only because the client tried a slot that started before we joined."""
+    starts = SLOT_START.findall(log)
+    if not starts or not any(text in log for text in NOT_OURS) or "Checked in" in log:
+        return False
+    return 0 <= wall_time - int(starts[-1]) / 1000 < SLOT_OPEN
+
+
 def play(command, sleep=time.sleep, clock=time.monotonic, wall_clock=time.time):
     start, attempt, reached_slot = clock(), 0, False
     while True:
@@ -88,6 +102,8 @@ def play(command, sleep=time.sleep, clock=time.monotonic, wall_clock=time.time):
                          "https://grocerybot.no/account, legg den i Actions-secreten GROCERYBOT_API_KEY "
                          "og start jobben på nytt før kampstart.")
             return 1
+        if result == "refused" and not reached_slot and slot_still_running(log, wall_clock()):
+            result = "slot_running"
         if result == "refused":
             say("error", "Serveren avviste boten for godt (se «Connection closed» i loggen). Ingen fullført kamp. "
                          "Prøver ikke igjen, for en annen klient kan ha plassen.")
@@ -108,6 +124,9 @@ def play(command, sleep=time.sleep, clock=time.monotonic, wall_clock=time.time):
                 return 1
             # Sleep until check-in instead of polling the client every minute for hours.
             wait = int(until_checkin) + 2 if until_checkin > 0 else 60
+        elif result == "slot_running":
+            print("Forrige runde er fortsatt åpen for andre lobbyer. Prøver igjen om 60 sekunder.", flush=True)
+            wait = 60
         else:
             reached_slot = reached_slot or "Waiting for check-in" in log or "Checked in" in log
             wait = min(10 * attempt, 30)

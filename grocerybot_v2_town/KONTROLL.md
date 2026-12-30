@@ -169,6 +169,69 @@ Funn:
   bergen/7 med og uten, og de gamle DIAG-linjene er uendret.
   Merk: t600 i kurven er før straffen for ikke-leverte ordrer, så den kan avvike litt fra sluttpoengene.
 
+---
+
+## 23.12.2026: tid ved kai og plukkdeling (forkastet, ingen endring i boten)
+
+Verktøy: `grocerybot_v2_town/diag/` (blandet liga, `dock_phases.py`, `bottleneck.py`).
+
+### Steg 1: hvor går tiden? (dagens bot, lam 7)
+
+Opphold ved kai, snitt i tick (9 spillere, seed 31):
+
+| | Grimstad (5 seter) | Oslo |
+|---|---|---|
+| Opphold | 18,3 | 20,4 |
+| Ordre i kø ved ankomst / ved avgang | 3,7 / 4,6 | 3,2 / 4,4 |
+| Ankomst → siste ordre kapret | 3,0 | 3,0 |
+| **Siste ordre kapret → alt plukket** | **13,5** | **15,1** |
+| Alt plukket → avgang | 1,8 | 2,3 |
+
+Andel av tiden (Grimstad 31, 5 seter; hele kampen / tick 0–59):
+
+| Robot | Hele | t0–59 | Bil | Hele | t0–59 |
+|---|---|---|---|---|---|
+| går til vare | 16 % | 35 % | på veien | 67 % | 20 % |
+| plukker | 8 % | 10 % | ved kai, plukkes | 28 % | 70 % |
+| går til kai | 22 % | 28 % | ved kai, tom | 1 % | 9 % |
+| ved kai uten å laste | 6 % | 3 % | ved kai, lastetid/klar | 3 % | 1 % |
+| blokkert | 0,5 % | 3,5 % | | | |
+| ledig mens varer mangler | 0,6 % | 0 % | | | |
+| ledig, ingenting å gjøre | 43 % | 15 % | | | |
+
+Oslo 31 med 9 spillere: bilene sto ved kai og plukket 78 % av tick 0–59, og robotene var ledige 51 % av kampen.
+
+Tolkning: oppholdet domineres av plukking av den sist kaprede ordren (~5,5 varer), mens
+halvparten av robotene står ledige. Det er ikke mangel på tildeling (0,6 %), men ventetid på robotturer.
+Rettelse: en første versjon av målingen viste ~10 % «ledig mens varer mangler». Den talte varer som
+ble plukket i samme tick som mangler. Feilen er rettet over.
+
+### Steg 2: plukkdeling (forkastet)
+
+Kandidat: når minst K roboter er ledige, går hver vare til roboten som kan levere den raskest
+til bilens kai (en ledig robot, eller en som allerede plukker til samme bil hvis omveien er kort).
+Ellers brukes dagens grådige plukk (nærmeste robot tar opptil 3 varer).
+
+Parret test i blandet liga (lam 7 ×2, lam 6, Reference, ai13, aggressiv ×2), 7 byer × seeds 31–32
+= 14 par, kandidaten i sete 1, base = dagens bot på samme seeds:
+
+| Kandidat | Poeng mot lam 7 | Bedre i | Plass (base 2,29) |
+|---|---|---|---|
+| K = 8 | −1 206 ± 282 | 2/14 | 3,00 |
+| K = 12 | −1 159 ± 323 | 3/14 | 3,29 |
+| Alltid spre (1 lobby, Grimstad 31) | −1 165 | | |
+
+Kai-tiden gikk opp, ikke ned (Grimstad 31: andel ved kai og plukker 28 % → 32 %). Flere turer med
+én eller to varer gir mer gåing totalt og trengsel ved de tre lastecellene. Tre ulike varianter av
+spredning (20.12 i selvspill, 23.12 to i liga) har alle tapt. Å la hver robot hente opptil 3 varer
+per tur ser ut til å være riktig.
+
+Også prøvd uten effekt: å gi en robot ny oppgave i samme tick som den laster (ingen målbar endring;
+utgangspunktet var målefeilen over). En «raskere start» med færre ordre per tidlig tur ble stoppet
+fordi den var testet og forkastet 22.12.
+
+Seeds brukt: 31 og 32 (alle 7 byer). Kontrollen bør bruke andre seeds.
+
 ## 24.12.2026: trafikkstyring for robotene (byttet inn)
 
 Robotene viker for hverandre etter prioritet, og varer som ikke er plukket, fordeles på nytt hver tick
@@ -266,5 +329,93 @@ Svakheter:
 - **Flere ordrer er uleverte på slutten:** 3,5 → 4,3 per kamp i kontrollen.
 - Kontrollen besto så vidt (+306 mot kravet +300). Den sanne gevinsten kan være under +300. Med 9 spillere er den derimot stabil i alle tre målingene (+507 til +667).
 - Motstanderne er våre egne varianter og ReferenceBot, ikke de ekte rivalene. Én ranked-kamp er støy.
+
+Tilbakerulling: revert bytte-PR-en. Den setter både boten og hash-låsen tilbake.
+
+## 26.12.2026: fire forkastede spor og et funn om flaks (ingen endring i boten)
+
+Ingen av sporene ble byttet inn. Sortering med 10 par overvurderte gevinsten hver gang.
+Under 30 par regnes derfor ikke som et tegn på noe.
+
+| Spor | Måling | Resultat |
+|---|---|---|
+| `robot_cost` 0,1 / 0,6 / 1,0 (i dag 0,3) | sortering, 10 par per liga | kopiliga −123 ± 319 / +107 ± 214 / −190 ± 221, blandet −76 ± 310 / −319 ± 244 / −26 ± 213 |
+| Ledige roboter venter i midtgangen (rad 6), grenen `claude/park-middle` | streng test i bot-økta | kopiliga +34 ± 114 (58 par), 9 spillere −173 ± 166, 5 spillere +255 ± 147, blandet +69 ± 169 (28 par) |
+| «Forsvar eget område» bare med 7 eller flere spillere (PR #39-passet, gulv −40) | sortering, kopiliga, 9 spillere, 30 par | −11 ± 160, bedre i 13 av 30 |
+| Reservebil for nære ordrer | regnet på DIAG, ikke bygget | taket er ~9 ordrer per kamp, brutto ~1 200 før tapte turer |
+
+- **Midtgangen:** sorteringen med 10 par ga +395 og +627. Den strenge testen ga +34 og +69.
+  Oppholdet ved kaia gikk ned fra 19,7 til 18,5 tick, og turene økte fra 58,1 til 60,3.
+  Leverte ordrer ble likevel 162,6 mot 162,7, fordi tilbudet av ordrer begrenser.
+- **«Forsvar eget område» med 9 spillere** målte +335 ± 131 den 25.12, men −11 nå. Gevinsten var støy.
+- **Reservebilen:** de fleste nære ordrene som går til rivalen, går tapt fordi en ledig bil står hjemme
+  og boten velger dem bort. Det er det samme «forsvar eget område» prøvde, og det ga ingenting.
+- **Velg bilen som vinner kampen om ordren:** motoren gir en omstridt ordre til bilen med kortest kjøretid
+  fra der den er nå (ikke fra butikken), så en bil på vei hjem kan vinne ordrer nær seg.
+  Målt med `ctdiag.py` (4 kamper, 9 spillere, kopiliga, seed 4301): vi vant 63–163 og tapte 113–385 slike kamper,
+  men bare 6–20 per kamp (snitt 11) kunne en annen ledig bil av oss ha vunnet. Taket er ~1 300 brutto,
+  og den andre bilen leverer senere. Ikke bygget.
+- **Ordrer rivalen vant, men som en ledig bil av oss ville vunnet** (`ctdiag2.py`, samme 4 kamper):
+  16–54 per kamp (snitt ~35), hvorav ~25 under 400 s fra butikken vår. Boten valgte dem bort selv.
+  «Forsvar eget område» tvang inn slike ordrer og ga ingenting, så taket er ikke en reell gevinst.
+- **Tidsbudsjettet binder ikke:** `act` brukte maks 0,023 s per tick i en hel kamp med 9 spillere
+  (snitt 0,002 s), og kravløkka brøt aldri på budsjettet. Raskere kode gir ikke bedre valg.
+- **Allerede testet tidligere, ikke prøv igjen uten ny grunn:** krav mens bilen er på vei hjem (gjøres allerede),
+  forhåndsplukk (−217 ± 115 over 48 par den 25.12) og raskere start (22.12).
+
+### Funn: gapet til vinneren er stort sett flaks
+
+I sorteringen over spilte alle ni setene samme bot (30 kamper, fem byer).
+
+| | Ni kopier av vår bot (lab) | Ranked, 18 kamper (14.–26.12) |
+|---|---:|---:|
+| Snittplass | 5,33 av 9 | 4,0 (mest 9-spillerlobbyer) |
+| Bak beste rival, snitt | −3 599 | −3 235 |
+| Spredning (SD) | 2 432 | 2 091 |
+
+- En helt lik bot ligger i snitt ~3 600 bak det heldigste setet. I ranked ligger vi ~3 200 bak vinneren.
+  Vinneren er derfor ikke nødvendigvis bedre enn oss, og én kamp sier lite om hvem som har best bot.
+- Det er butikkplassen, ikke bare tilfeldigheter i spillet (`seatvar.py`, Bergen, 9 kopier, seeds 4401–4408):
+  plassen forklarer ~66 % av variansen. Beste plass ligger i snitt +2 696 over kampsnittet og dårligste −1 508,
+  med samme bot. Nettsiden sier at plassene har omtrent lik tilgang til kunder, men det stemmer ikke for vår bot.
+- Ordrer per tur avhenger av setet. Samme bot får 2,0–3,7, og korrelasjonen med poeng er 0,73.
+  At vinneren 26.12 kl. 19 hadde 4,3 ordrer per tur mot våre 3,6, er ikke bevis på en bedre strategi.
+- For å vinne de fleste kampene må boten være flere tusen poeng bedre enn feltet.
+  Ingen kandidat har vist mer enn ±150 over 30 par.
+
+### Ingen kampdata fra nettsiden
+
+- `/game/<id>`, `/api/leaderboard` og `/api/me` krever innlogging i nettleseren.
+  API-nøkkelen gir 401, så workflowen fra PR #46 kan ikke hente topplisten.
+- Rivalenes biler logges i stedet fra de offentlige feltene i spillet: `DIAG fleet` (PR #47).
+
+## 27.12.2026: robotene planlegger gangen sammen (lastekandidaten): bestått, bytte-PR
+
+Robotene blokkerte hverandre på vei til kaien. Nå planlegges gangen for alle robotene samlet, 6 steg fram
+(`walks` i `town_ai.py`). Finnes ingen plan, brukes den gamle gangen (`floor_greedy`). Krav, ruter, avganger og DIAG er uendret.
+
+Den testede kandidaten er `585110e8…` (PR #49), målt mot `f1e279ac…`. Den bygger på boten før PR #50 og #53, så endringen er flettet
+inn i `74c4fda0…`. Ny fil-sha256 er `ab8a3132…`. Den skiller seg fra den testede filen bare med loggingen fra #50 og #53,
+og ga, med loggingen slått på, identiske handlinger i alle tikk i 12 kamper (alle sju byer, 5 og 9 spillere).
+
+| Krav (låst på forhånd) | Bot-økta (PR #49) | Uavhengig kontroll (PR #54) |
+|---|---:|---:|
+| 1. Kopiliga, samlet (58 par) | +374 ± 124 | **+497 ± 111** |
+| – 9 spillere (30 par) | +160 ± 186 | +510 ± 159 |
+| – 5 spillere (28 par) | +604 ± 154 | +484 ± 157 |
+| 2. Blandet liga (28 par) | +601 ± 192 | +650 ± 181 |
+| 3. Omvendt test (28 par) | +74 ± 169 | +259 ± 151 |
+| 4. Oskar Strands v6 (28 par) | – | +612 ± 190 |
+
+I kontrollens kopiliga gikk andelen levert i tide fra 91,3 til 93,0 %, uleverte fra 3,0 til 2,6 og tiden ved kaia fra 20,0 til 17,6 tikk.
+
+Svakheter:
+- **Omvendt test er ikke påvist over 0** i noen av målingene. Bruker alle kandidaten, kan gevinsten være liten.
+- **Den regner mer:** median ca. 29 ms per tikk mot 5 ms, og verste tikk 163 ms mot 114 ms. Målt som eget program på
+  fire innspilte kamper med 9 spillere (2 400 tikk), ikke på Actions-maskinen. Svarvinduet er 750–1 000 ms.
+  Kontrollens 602 ms kom trolig av opprydding i simulatoren, som kjørte i samme prosess.
+  Planleggingen har ingen egen tidsgrense, så følg med på tapte tikk i de første kampene.
+- Gevinsten er rundt 500 poeng per kamp. Avstanden til vinneren i ranked er ofte 3 000–4 000, så dette gir neppe topp 3 alene.
+- Toppen i ranked er ikke testet.
 
 Tilbakerulling: revert bytte-PR-en. Den setter både boten og hash-låsen tilbake.

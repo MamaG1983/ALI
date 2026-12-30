@@ -33,6 +33,8 @@
 | Reservebil for nære ordrer | Forkastet uten bygging | Tak ~9 ordrer per kamp; boten velger dem bort selv, og «forsvar eget område» ga ingenting | `KONTROLL.md`, 26.12 |
 | Gi tilbake ulastede ordrer på siste tick | Forkastet uten bygging | +14 ± 2 per kamp (56 kamper, eksakt kontrafaktisk), bedre plass i 4 av 440 | Meldt av økta «Grocerybot v2 AI» 27.12, seeds 3601–3608 |
 | Robotvalg etter hvilken kai varen skal til (`bay`), også med kortere venting på full bil, 5 → 3 tikk (`bayr3`) | Forkastet | Blandet liga +45 ± 183 og +19 ± 163 (28 par hver), alene −74 ± 115 og +14 ± 98 (35 par hver) | PR #32, grenen `cursor/pick-bay-aware-66cc`, mot boten fra 23.12 |
+| Biler på vei hjem (høyst 10 tikk unna) velger ordrer først | Forkastet 30.12 | Strøk i bekreftelsen: kopier +149 ± 101 (58 par, kravet var +300), blandet +48 ± 142 (28 par). Kaitid ned 0,8 tikk, men like mange leveringer. Sorteringen (45 par) hadde vist +297 ± 126 | `homeward/`, `bekreft/planer/hjem/` |
+| Biler som alt har ordrer, velger før tomme biler (fullere turer) | Forkastet 29.12 | +115 ± 158 (30 par): kopier +321 ± 235, blandet −91 ± 205. Ettordresturer 26 → 6 mot kopier, men levert 168 → 170 og flere tomme biler | Utforskende sortering i kontrolløkta, seeds 92001–92003 |
 
 ## Rushtid (26.12)
 

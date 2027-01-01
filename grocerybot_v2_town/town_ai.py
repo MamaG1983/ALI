@@ -1172,7 +1172,7 @@ class Stops:
 class Lost:
     """Where the nearest rival truck that could claim stood when we lost a contested order. The game never says who won,
     so this is an estimate: free-flow driving time, without traffic. Used by Diag only, never by the policy."""
-    PER_TICK = 1                       # orders looked up per tick, so that the time is bounded; the rest wait their turn
+    QUEUE = 10                         # one order is looked up per tick, two while more than this wait: the time is bounded
 
     def __init__(self, roads, me):
         self.roads, self.me = roads, me   # read only
@@ -1212,14 +1212,15 @@ class Lost:
         if self.sent:
             there = {o["id"] for o in st["orders"] if o["status"] == "open" or o.get("by") == self.me}
             self.todo += [(*self.before, *claim) for oid, claim in self.sent.items() if oid not in there]
-        for tick, trucks, node, ours in self.todo[:self.PER_TICK]:
+        now = 2 if len(self.todo) > self.QUEUE else 1
+        for tick, trucks, node, ours in self.todo[:now]:
             status = {(t["owner"], t["id"]): t["status"] for t in trucks}
             mine, rivals = self.near(node, trucks, ours)
             if mine is not None:
                 best = min(rivals, key=lambda k: (rivals[k], k), default=None)
                 self.rows.append((tick, "none" if best is None else "dock" if status[best] == "docked" else "home",
                                   None if best is None else mine - rivals[best]))
-        del self.todo[:self.PER_TICK]
+        del self.todo[:now]
         nodes = {o["id"]: o["node"] for o in st["orders"] if o["status"] == "open"}
         self.sent = {a["order"]: (nodes[a["order"]], a["truck"]) for a in (reply or {}).get("actions", [])
                      if a.get("type") == "claim" and a.get("order") in nodes}

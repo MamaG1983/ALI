@@ -29,6 +29,12 @@
 | Plukkdeling: varen til roboten som når kaia først (K = 8 / 12 ledige) | Forkastet | −1 206 ± 282 og −1 159 ± 323 (14 par hver) | `KONTROLL.md`, 23.12 (PR #31) |
 | Flerstart (`ms6`): bygg turen fra de seks beste startordrene | Forkastet | Strøk i kontrollen: +239 ± 128 (65 par), 9 spillere −231 ± 216 | `order_value/README.md` (PR #34) |
 | `robot_cost` 0,1 / 0,6 / 1,0 (i dag 0,3) | Forkastet | Ingen variant over 0 i begge ligaer (10 par per liga) | `KONTROLL.md`, 26.12 |
+| Mer kresen igjen: `min_trip` 0, også med 5 tikk venting på full bil | Forkastet | −421 ± 309 og −1 235 ± 193 (12 par hver, Tromsø). Flere ordrer per tur (3,2 mot 2,6), men færre levert (164 mot 174) | Meldt av chatøkt 28.12, seeds 7011–7014, ikke kontrollert her |
+| Krev andrevalget i samme tikk når en rival er nærmere ordren | Forkastet | −170 ± 194 (rival ved egen kai) og −233 ± 211 (også rival på vei hjem), 12 par hver | Meldt av chatøkt 30.12, seeds 7211–7213, ikke kontrollert her |
+| Biler på vei hjem velger ordrer før biler ved kaia | Forkastet | +120 ± 220, så −276 ± 295 på nye seeds (12 par hver, samlet −78 ± 185). Andel krevd på hjemveien steg fra ca. 38 til 57 % uten flere poeng | Meldt av chatøkt 30.12, seeds 7211–7213 og 7221–7223, ikke kontrollert her |
+| Bil på vei hjem tar en svakere førsteordre (`min_trip` −300) | Forkastet | −13 ± 184 (12 par), flere uleverte ordrer ved slutt (5,7 mot 2,8) | Meldt av chatøkt 30.12, seeds 7211–7213, ikke kontrollert her |
+| Tettere turer: ekstra pris (5 per tikk) på kjøring mellom stopp, og biler på vei hjem først | Forkastet | −1 048 ± 335 (12 par) | Meldt av chatøkt 30.12, seeds 7221–7223, ikke kontrollert her |
+| Start turen fra beste ordrepar, og biler på vei hjem først | Forkastet | +166 ± 204 (12 par), så −44 ± 182 på nye seeds (27 par, fem byer) | Meldt av chatøkt 30.12, seeds 7221–7223 og 7301–7303, ikke kontrollert her |
 | «Forsvar eget område» bare med 7 eller flere spillere | Forkastet | −11 ± 160 (30 par, 9 spillere), +335 ± 131 dagen før var støy | `KONTROLL.md`, 26.12 |
 | Reservebil for nære ordrer | Forkastet uten bygging | Tak ~9 ordrer per kamp; boten velger dem bort selv, og «forsvar eget område» ga ingenting | `KONTROLL.md`, 26.12 |
 | Gi tilbake ulastede ordrer på siste tick | Forkastet uten bygging | +14 ± 2 per kamp (56 kamper, eksakt kontrafaktisk), bedre plass i 4 av 440 | Meldt av økta «Grocerybot v2 AI» 27.12, seeds 3601–3608 |

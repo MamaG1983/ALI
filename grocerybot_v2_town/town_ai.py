@@ -1169,6 +1169,79 @@ class Stops:
                 f" claimed on the way home ~{100 * sum(row[3] for row in sure) / k:.0f}%")
 
 
+class Lost:
+    """Where the nearest rival truck that could claim stood when we lost a contested order. The game never says who won,
+    so this is an estimate: free-flow driving time, without traffic. Used by Diag only, never by the policy."""
+    QUEUE = 10                         # one order is looked up per tick, two while more than this wait: the time is bounded
+
+    def __init__(self, roads, me):
+        self.roads, self.me = roads, me   # read only
+        self.sent = {}                 # our claims sent last tick: order -> (node, our truck)
+        self.before = (0, [])          # tick and trucks that those claims were decided on
+        self.todo, self.rows = [], []  # lost orders to look up / (tick, dock|home|none, seconds ahead of our truck)
+
+    def near(self, node, trucks, ours):
+        """(seconds our truck needs to the order, {(player, truck): seconds} for the rivals that are not clearly slower)."""
+        ends, rivals = {}, {}
+        for t in trucks:
+            a, extra = t["node"], 0.0
+            if t["edge"]:
+                a, extra = t["edge"][1], (1 - t["progress"]) * self.roads.base.get(tuple(t["edge"]), 0.0)
+            if t["owner"] != self.me and t["status"] in ("docked", "returning") or (t["owner"], t["id"]) == (self.me, ours):
+                ends.setdefault(a, []).append(((t["owner"], t["id"]), extra))
+        mine, dist, done, q = None, {node: 0.0}, set(), [(0.0, node)]
+        while q:
+            c, n = heapq.heappop(q)
+            if n in done:
+                continue
+            if mine is not None and c > mine + 30:
+                break
+            done.add(n)
+            for key, extra in ends.get(n, ()):
+                if key[0] == self.me:
+                    mine = c + extra
+                else:
+                    rivals[key] = c + extra
+            for b, s in self.roads.rev.get(n, ()):
+                if c + s < dist.get(b, 1e18):
+                    dist[b] = c + s
+                    heapq.heappush(q, (c + s, b))
+        return mine, rivals
+
+    def update(self, st, reply):
+        if self.sent:
+            there = {o["id"] for o in st["orders"] if o["status"] == "open" or o.get("by") == self.me}
+            self.todo += [(*self.before, *claim) for oid, claim in self.sent.items() if oid not in there]
+        now = 2 if len(self.todo) > self.QUEUE else 1
+        for tick, trucks, node, ours in self.todo[:now]:
+            status = {(t["owner"], t["id"]): t["status"] for t in trucks}
+            mine, rivals = self.near(node, trucks, ours)
+            if mine is not None:
+                best = min(rivals, key=lambda k: (rivals[k], k), default=None)
+                self.rows.append((tick, "none" if best is None else "dock" if status[best] == "docked" else "home",
+                                  None if best is None else mine - rivals[best]))
+        del self.todo[:now]
+        nodes = {o["id"]: o["node"] for o in st["orders"] if o["status"] == "open"}
+        self.sent = {a["order"]: (nodes[a["order"]], a["truck"]) for a in (reply or {}).get("actions", [])
+                     if a.get("type") == "claim" and a.get("order") in nodes}
+        self.before = (st["tick"], st["trucks"])
+
+    def report(self):
+        def line(rows):
+            lead = sorted(r[2] for r in rows if r[2] is not None)
+            kinds = Counter(r[1] for r in rows)
+            return (f"{len(rows)} lost, dock {kinds['dock']} home {kinds['home']} none {kinds['none']},"
+                    f" ahead by {f'{lead[len(lead) // 2]:.0f}' if lead else '-'} s")
+        if not self.rows:
+            return
+        late = f" ({len(self.todo)} more not looked up)" if self.todo else ""
+        log(f"DIAG lost claims, nearest rival truck that could claim (estimate, median seconds ahead of our truck): {line(self.rows)}{late}")
+        wins = {}
+        for r in self.rows:
+            wins.setdefault(r[0] // 30, []).append(r)
+        log("DIAG lost claims per 30 ticks: " + "  ".join(f"t{30 * w}: {line(rows)}" for w, rows in sorted(wins.items())))
+
+
 class Diag:
     """Read-only match statistics, printed to stderr at game over. Never affects play:
     it runs after each reply is sent, and any error just switches it off."""
@@ -1200,6 +1273,7 @@ class Diag:
             self.stops = Stops(start, roads) if roads is not None else None   # and where they deliver
         except Exception:
             self.stops = None
+        self.lead = Lost(roads, self.me) if roads is not None else None   # who stood closer when we lost an order
         self.sites = {}                # player id -> (shop site id, home node): the site explains most of the spread between equal bots
         try:
             site_of = {s["node"]: s.get("id", "?") for s in (start.get("map") or {}).get("shops") or [] if isinstance(s, dict) and "node" in s}
@@ -1288,6 +1362,15 @@ class Diag:
             except Exception as exc:  # keep the other statistics
                 log(f"DIAG fleets off: {exc!r}")
                 self.fleets = None
+        if self.lead is not None:
+            try:
+                t0 = time.perf_counter()
+                self.lead.update(st, reply)
+                if time.perf_counter() - t0 > 0.3:   # never let logging delay the next tick
+                    raise TimeoutError(f"{time.perf_counter() - t0:.2f} s in tick {tick}")
+            except Exception as exc:
+                log(f"DIAG lost claims off: {exc!r}")
+                self.lead = None
         if self.stops is not None:
             try:
                 t0 = time.perf_counter()
@@ -1319,6 +1402,11 @@ class Diag:
         log("DIAG score vs best rival: " + "  ".join(f"t{k}: {a}/{b}" for k, (a, b) in sorted(self.scores.items())))
         self.curves()
         self.states()
+        if self.lead is not None:
+            try:
+                self.lead.report()
+            except Exception as exc:
+                log(f"DIAG lost claims off: {exc!r}")
         self.done = True
         self.results(msg)
 

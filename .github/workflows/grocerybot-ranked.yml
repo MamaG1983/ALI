@@ -69,9 +69,11 @@ jobs:
       - name: Last ned og kontroller spillklienten
         run: |
           cd "$RUNNER_TEMP"
-          sha=974111109173084a99ad628aba794b55d9f0e6967f1af8d8ec11817010da719d
+          # Official CLI 0.1.0+18eea09b000d, engine grocerybot-s2.0.
+          sha=97f89071fe36f8571e3164bbf4a2cbd04aad758aa112a62a73beb904fb0267aa
           curl -fsS --retry 3 --max-time 60 "https://grocerybot.no/grocerybot.pyz?sha256=$sha" -o grocerybot.pyz
           echo "$sha  grocerybot.pyz" | sha256sum --check
+          python3 grocerybot.pyz --version
       - name: Kontroller norsk planlagt tid
         id: window
         if: github.event_name == 'schedule'

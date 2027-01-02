@@ -23,6 +23,8 @@ jobs:
         run: sha256sum --check .github/ranked-bot.sha256
       - name: Boten kompilerer
         run: python3 -m py_compile grocerybot_v2_town/town_ai.py
+      - name: Tester for Season 2-planlegging
+        run: python3 -m unittest discover -s grocerybot_v2_town
       - name: Tester for skriptene
         run: python3 -m unittest discover -s .github/scripts
       - name: Tester for bekreftelsesverktøyet

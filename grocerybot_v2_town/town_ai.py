@@ -405,11 +405,15 @@ class Policy:
         cands.sort(key=lambda o: o.get("drive_seconds", 1e9))
         cands = cands[:self.max_cands]
         taken = set()
+        # Share the tick's claim allowance across trucks while building batches,
+        # so the planner never reserves work that will be trimmed by the server.
+        claims_left = self.rules.get("max_claims_per_tick", 5 * len(trucks))
         for tid in sorted(plans, key=lambda k: (plans[k]["dep"], k)):
-            if time.time() - t_start > self.budget:
+            if claims_left <= 0 or time.time() - t_start > self.budget:
                 break
             p = plans[tid]
-            if p["slots"] <= 0:
+            slots = min(p["slots"], claims_left)
+            if slots <= 0:
                 continue
             pool = [o for o in cands if o["id"] not in taken]
             if not pool:
@@ -437,7 +441,7 @@ class Policy:
                 cur = seed_v
             else:
                 cur = base
-            while len(seq) < len(p["seq"]) + p["slots"] and len(seq) < 5:
+            while len(seq) < len(p["seq"]) + slots and len(seq) < 5:
                 best = None
                 for o in pool:
                     if o["id"] in added:
@@ -462,6 +466,7 @@ class Policy:
             for oid in added:
                 actions.append({"type": "claim", "order": oid, "truck": tid})
                 taken.add(oid)
+            claims_left -= len(added)
             p["seq"] = seq
 
         # ---- shop robots ----

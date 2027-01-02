@@ -404,12 +404,18 @@ class Policy:
         cands = [o for o in orders.values() if o["status"] == "open" and o["expires_tick"] > tick + 1]
         cands.sort(key=lambda o: o.get("drive_seconds", 1e9))
         cands = cands[:self.max_cands]
+        # Count submitted claims, including those that may lose a contest.
+        claim_limit = min(10, self.rules.get("max_claims_per_tick", 10))
         taken = set()
         for tid in sorted(plans, key=lambda k: (plans[k]["dep"], k)):
             if time.time() - t_start > self.budget:
                 break
             p = plans[tid]
-            if p["slots"] <= 0:
+            remaining = claim_limit - len(taken)
+            if remaining <= 0:
+                break
+            slots = min(p["slots"], remaining)
+            if slots <= 0:
                 continue
             pool = [o for o in cands if o["id"] not in taken]
             if not pool:
@@ -437,7 +443,7 @@ class Policy:
                 cur = seed_v
             else:
                 cur = base
-            while len(seq) < len(p["seq"]) + p["slots"] and len(seq) < 5:
+            while len(seq) < len(p["seq"]) + slots and len(seq) < 5:
                 best = None
                 for o in pool:
                     if o["id"] in added:

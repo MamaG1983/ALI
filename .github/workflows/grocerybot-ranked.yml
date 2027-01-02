@@ -2,13 +2,15 @@ name: Grocery Bot ranked
 on:
   # Ranked slots start at 11:00, 13:00, 15:00, 19:00 and 21:00 Oslo time; check-in opens 15 minutes before.
   # Each played match starts the run for the next slot the same day (last step), so one start per
-  # morning is enough. The hourly cron is the backup: GitHub often runs it hours late or not at all.
+  # morning is enough. The per-slot cron attempts below are independent backups if that chain breaks.
   # The gate and helper never wait overnight.
   # This workflow is the ONLY client that should use the API token: do not also run
   # grocerybot ranked from a Codespace or laptop, two clients fight over the seat.
   schedule:
-    # UTC. The gate below accepts 06:45-21:00 Oslo time only.
-    - cron: '23 4-19 * * *'
+    # Start 43, 23 and 12 minutes before each regular slot, including a backup after check-in opens.
+    # Oslo timezone follows summer/winter time; a delayed cron still uses the gate below.
+    - cron: '17,37,48 10,12,14,18,20 * * *'
+      timezone: 'Europe/Oslo'
   workflow_dispatch:
     inputs:
       practice:
